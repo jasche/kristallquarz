@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KristallquarzManifest",
+  "description": "Schema for Kristallquarz modular root manifest (manifest.json).",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "mode",
+    "total_entities",
+    "sources_summary",
+    "observability_summary",
+    "geo_coverage",
+    "territory_files"
+  ],
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["modular", "monolith"]
+    },
+    "total_entities": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sources_summary": {
+      "type": "object"
+    },
+    "observability_summary": {
+      "type": "object",
+      "required": ["total_territories", "scanned_territories"],
+      "properties": {
+        "total_territories": { "type": "integer", "minimum": 0 },
+        "scanned_territories": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "geo_coverage": {
+      "type": "object",
+      "required": ["by_state", "by_kreis", "by_ags"],
+      "properties": {
+        "by_state": { "type": "object" },
+        "by_kreis": { "type": "object" },
+        "by_ags": { "type": "object" }
+      }
+    },
+    "territory_files": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "recent_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "typ", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "typ": { "type": "string" },
+          "name": { "type": "string" },
+          "quelle_id": { "type": "string" },
+          "status": { "type": "string" },
+          "konfidenz": { "type": "number", "minimum": 0, "maximum": 1 },
+          "ags": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"] },
+          "bundesland": { "type": ["string", "null"] },
+          "kreis": { "type": ["string", "null"] },
+          "props": { "type": "object" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

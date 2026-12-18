@@ -1,0 +1,736 @@
+{
+  "ags": "06440000",
+  "body_to_orgs": {
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8"
+    ]
+  },
+  "entities": {
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Stadt Bad Vilbel",
+      "props": {
+        "hat_name": "Stadt Bad Vilbel"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1",
+      "status": "verified",
+      "typ": "body"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Magistrat (30. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-06T16:15:00+01:00",
+        "hat_name": "Magistrat (30. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Magistrat (31. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-20T16:15:00+01:00",
+        "hat_name": "Magistrat (31. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Stadtverordnetenversammlung (13. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-14T18:00:00+01:00",
+        "hat_name": "Stadtverordnetenversammlung (13. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Planungs-, Bau- und Umweltausschuss (12. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-07T19:00:00+01:00",
+        "hat_name": "Planungs-, Bau- und Umweltausschuss (12. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Kultur- und Sozialausschuss (11. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-08T19:00:00+01:00",
+        "hat_name": "Kultur- und Sozialausschuss (11. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Haupt- und Finanzausschuss (13. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-09T19:00:00+01:00",
+        "hat_name": "Haupt- und Finanzausschuss (13. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Massenheim (11. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-03T18:00:00+01:00",
+        "hat_name": "Ortsbeirat Massenheim (11. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Heilsberg (11. Sitzung)",
+      "props": {
+        "hat_datum": "2027-12-02T19:00:00+01:00",
+        "hat_name": "Ortsbeirat Heilsberg (11. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Magistrat",
+      "props": {
+        "hat_name": "Magistrat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Betriebskommission des Eigenbetriebs der Stadtwerke Bad Vilbel",
+      "props": {
+        "hat_name": "Betriebskommission des Eigenbetriebs der Stadtwerke Bad Vilbel"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ausländerbeirat",
+      "props": {
+        "hat_name": "Ausländerbeirat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Stadtverordnetenversammlung",
+      "props": {
+        "hat_name": "Stadtverordnetenversammlung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Kultur- und Sozialausschuss",
+      "props": {
+        "hat_name": "Kultur- und Sozialausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Seniorenbeirat",
+      "props": {
+        "hat_name": "Seniorenbeirat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Bürgerversammlung",
+      "props": {
+        "hat_name": "Bürgerversammlung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ältestenrat",
+      "props": {
+        "hat_name": "Ältestenrat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Bürgerinformationsveranstaltung",
+      "props": {
+        "hat_name": "Bürgerinformationsveranstaltung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Kernstadt",
+      "props": {
+        "hat_name": "Ortsbeirat Kernstadt"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Wahlvorbereitungsausschuss",
+      "props": {
+        "hat_name": "Wahlvorbereitungsausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen",
+      "props": {
+        "hat_name": "Verwaltungsanfragen"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verkehrskommission",
+      "props": {
+        "hat_name": "Verkehrskommission"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Haupt- und Finanzausschuss",
+      "props": {
+        "hat_name": "Haupt- und Finanzausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Kommission für Umweltschutz, Land- und Forstwirtschaft",
+      "props": {
+        "hat_name": "Kommission für Umweltschutz, Land- und Forstwirtschaft"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen OBK",
+      "props": {
+        "hat_name": "Verwaltungsanfragen OBK"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen OBD",
+      "props": {
+        "hat_name": "Verwaltungsanfragen OBD"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen OBH",
+      "props": {
+        "hat_name": "Verwaltungsanfragen OBH"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen OBG",
+      "props": {
+        "hat_name": "Verwaltungsanfragen OBG"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Verwaltungsanfragen OBM",
+      "props": {
+        "hat_name": "Verwaltungsanfragen OBM"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Planungs-, Bau- und Umweltausschuss",
+      "props": {
+        "hat_name": "Planungs-, Bau- und Umweltausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Dortelweil",
+      "props": {
+        "hat_name": "Ortsbeirat Dortelweil"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Gronau",
+      "props": {
+        "hat_name": "Ortsbeirat Gronau"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Heilsberg",
+      "props": {
+        "hat_name": "Ortsbeirat Heilsberg"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Änderung der Hauptsatzung der Stadt Bad Vilbel;\nhier: Neuregelung des § 8 (Öffentliche Bekanntmachungen)",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/240",
+        "hat_titel": "Änderung der Hauptsatzung der Stadt Bad Vilbel;\nhier: Neuregelung des § 8 (Öffentliche Bekanntmachungen)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Gewährung eines Zuschusses für den Tennisclub Dortelweil e.V.\nbetr. Grundhafte Sanierung der beiden Tennisplätze",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/242",
+        "hat_titel": "Gewährung eines Zuschusses für den Tennisclub Dortelweil e.V.\nbetr. Grundhafte Sanierung der beiden Tennisplätze"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Antrag der Fraktion FDP vom 10.11.2026\nbetr. Durchsetzung des Konnexitätsprinzips",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/36 AT",
+        "hat_titel": "Antrag der Fraktion FDP vom 10.11.2026\nbetr. Durchsetzung des Konnexitätsprinzips"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Antrag der Fraktion FDP vom 10.11.2026\nbetr. Presseinformationen für Stadtverordnete",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/37 AT",
+        "hat_titel": "Antrag der Fraktion FDP vom 10.11.2026\nbetr. Presseinformationen für Stadtverordnete"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Antrag der Fraktion AfD vom 11.11.2026\nbetr. Schaffung eines Buchungsportals für städtische Räume und Säle",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/38 AT",
+        "hat_titel": "Antrag der Fraktion AfD vom 11.11.2026\nbetr. Schaffung eines Buchungsportals für städtische Räume und Säle"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Antrag der Fraktion Bündnis 90 / DIE GRÜNEN vom 22.11.2026\nbetr. Jährlicher Waldzustandsbericht für den Bad Vilbeler Stadtwald",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/39 AT",
+        "hat_titel": "Antrag der Fraktion Bündnis 90 / DIE GRÜNEN vom 22.11.2026\nbetr. Jährlicher Waldzustandsbericht für den Bad Vilbeler Stadtwald"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Gewährung eines Zuschusses für den FC Hessen Massenheim\nbetr. Sanierung und Trockenlegung des Vereinsheims",
+      "props": {
+        "hat_datum": "2026-12-15",
+        "hat_referenz": "2026/233-A",
+        "hat_titel": "Gewährung eines Zuschusses für den FC Hessen Massenheim\nbetr. Sanierung und Trockenlegung des Vereinsheims"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280",
+      "status": "verified",
+      "typ": "paper"
+    }
+  },
+  "meeting_to_papers": {},
+  "org_to_meetings": {
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435"
+    ],
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440"
+    ],
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450"
+    ],
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455"
+    ],
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445"
+    ],
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480"
+    ]
+  },
+  "org_to_persons": {},
+  "paper_to_originators": {},
+  "sources": {
+    "oparl:rim.ekom21.de": {
+      "body": [
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1"
+      ],
+      "datensatz": [],
+      "file": [],
+      "meeting": [
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480"
+      ],
+      "organization": [
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8"
+      ],
+      "ortsbezirk": [],
+      "paper": [
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280"
+      ],
+      "person": []
+    }
+  },
+  "total_entities": 40
+}

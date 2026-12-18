@@ -1,0 +1,7 @@
+{
+  "actor_id": "example-civic",
+  "display_name": "Example Civic Oversight Group (Ring-3 Overlay Demo)",
+  "kind": "civic_ngo",
+  "ontology_version_pin": "0.1.0",
+  "requires_human_signoff": true
+}

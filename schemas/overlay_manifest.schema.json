@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeraffelsteinOverlayManifest",
+  "description": "Schema for actor overlay manifest (overlay.json) in overlays/<actor_id>/.",
+  "type": "object",
+  "required": [
+    "actor_id",
+    "display_name",
+    "kind",
+    "ontology_version_pin",
+    "requires_human_signoff"
+  ],
+  "properties": {
+    "actor_id": { "type": "string" },
+    "display_name": { "type": "string" },
+    "kind": { "type": "string", "enum": ["party_chapter", "parliamentary_group", "civic_ngo", "academic", "individual_auditor", "custom"] },
+    "ontology_version_pin": { "type": "string" },
+    "requires_human_signoff": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

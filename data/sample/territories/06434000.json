@@ -1,0 +1,750 @@
+{
+  "ags": "06434000",
+  "body_to_orgs": {
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-29",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-30",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-31",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-32",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-34",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-35",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-43",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-44",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-45",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-48",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-55",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-58",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-59",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-16",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-19",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-20",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32"
+    ]
+  },
+  "entities": {
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Stadt Königstein",
+      "props": {
+        "hat_name": "Stadt Königstein"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1",
+      "status": "verified",
+      "typ": "body"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5637": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Stadtverordnetenversammlung (7. Sitzung)",
+      "props": {
+        "hat_datum": "2026-12-10T19:00:00+01:00",
+        "hat_name": "Stadtverordnetenversammlung (7. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5637",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Haupt- und Finanzausschuss (7. Sitzung)",
+      "props": {
+        "hat_datum": "2026-11-26T20:00:00+01:00",
+        "hat_name": "Haupt- und Finanzausschuss (7. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Haupt- und Finanzausschuss (8. Sitzung)",
+      "props": {
+        "hat_datum": "2026-12-03T20:00:00+01:00",
+        "hat_name": "Haupt- und Finanzausschuss (8. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bau- und Umweltausschuss (5. Sitzung)",
+      "props": {
+        "hat_datum": "2026-12-02T20:00:00+01:00",
+        "hat_name": "Bau- und Umweltausschuss (5. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Kultur-, Jugend- und Sozialausschuss (5. Sitzung)",
+      "props": {
+        "hat_datum": "2026-11-25T20:00:00+01:00",
+        "hat_name": "Kultur-, Jugend- und Sozialausschuss (5. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "OB Mammolshain (5. Sitzung)",
+      "props": {
+        "hat_datum": "2026-11-30T20:00:00+01:00",
+        "hat_name": "OB Mammolshain (5. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "OB Schneidhain (5. Sitzung)",
+      "props": {
+        "hat_datum": "2026-11-23T20:00:00+01:00",
+        "hat_name": "OB Schneidhain (5. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Ausländerbeirat (5. Sitzung)",
+      "props": {
+        "hat_datum": "2026-12-01T18:30:00+01:00",
+        "hat_name": "Ausländerbeirat (5. Sitzung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-29": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Stadtverordnetenversammlung",
+      "props": {
+        "hat_name": "Stadtverordnetenversammlung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-29",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-30": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Magistrat",
+      "props": {
+        "hat_name": "Magistrat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-30",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-31": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Kultur-, Jugend- und Sozialausschuss",
+      "props": {
+        "hat_name": "Kultur-, Jugend- und Sozialausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-31",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-32": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "OB Falkenstein",
+      "props": {
+        "hat_name": "OB Falkenstein"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-32",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-34": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bau- und Umweltausschuss",
+      "props": {
+        "hat_name": "Bau- und Umweltausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-34",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-35": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Betriebskommission Stadtwerke",
+      "props": {
+        "hat_name": "Betriebskommission Stadtwerke"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-35",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "OB Mammolshain",
+      "props": {
+        "hat_name": "OB Mammolshain"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "OB Schneidhain",
+      "props": {
+        "hat_name": "OB Schneidhain"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Haupt- und Finanzausschuss",
+      "props": {
+        "hat_name": "Haupt- und Finanzausschuss"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-43": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "AR Kur-GmbH",
+      "props": {
+        "hat_name": "AR Kur-GmbH"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-43",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-44": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "AR Königsteiner Grundstücks- und  Verwaltungsgesellschaft mbH",
+      "props": {
+        "hat_name": "AR Königsteiner Grundstücks- und  Verwaltungsgesellschaft mbH"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-44",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-45": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "AR HdB-Betriebs-GmbH",
+      "props": {
+        "hat_name": "AR HdB-Betriebs-GmbH"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-45",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-48": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Ausländerbeirat",
+      "props": {
+        "hat_name": "Ausländerbeirat"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-48",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-55": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bürgerversammlung",
+      "props": {
+        "hat_name": "Bürgerversammlung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-55",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-58": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Aufsichtsrat der Hochtaunus-Kliniken Sankt-Josef-Krankenhaus-Betriebs-GmbH",
+      "props": {
+        "hat_name": "Aufsichtsrat der Hochtaunus-Kliniken Sankt-Josef-Krankenhaus-Betriebs-GmbH"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-58",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-59": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Akteneinsichtausschuss \"Flüchtlingsheim Kaltenborn\"",
+      "props": {
+        "hat_name": "Akteneinsichtausschuss \"Flüchtlingsheim Kaltenborn\""
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-59",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-16": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Gremien / Vergabe / Ehrungen",
+      "props": {
+        "hat_name": "Fachdienst Gremien / Vergabe / Ehrungen"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-16",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Finanzverwaltung",
+      "props": {
+        "hat_name": "Fachdienst Finanzverwaltung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-19": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Steuerangelegenheiten",
+      "props": {
+        "hat_name": "Fachdienst Steuerangelegenheiten"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-19",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-20": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Sicherheit/Ordnung",
+      "props": {
+        "hat_name": "Fachdienst Sicherheit/Ordnung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-20",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Planen",
+      "props": {
+        "hat_name": "Fachdienst Planen"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Straßenbau",
+      "props": {
+        "hat_name": "Fachdienst Straßenbau"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bürgermeisterin",
+      "props": {
+        "hat_name": "Bürgermeisterin"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Immobilienmanagement",
+      "props": {
+        "hat_name": "Fachdienst Immobilienmanagement"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)",
+      "props": {
+        "hat_referenz": "3345/2007",
+        "hat_titel": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Verteilung der Zuschüsse an Verbände, Vereine und andere Organisationen",
+      "props": {
+        "hat_referenz": "3466/2007",
+        "hat_titel": "Verteilung der Zuschüsse an Verbände, Vereine und andere Organisationen"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bauantrag Claus Blumenauer Immobilien-Consulting GmbH + Co. KG, Frankfurter Straße 5, 61462 Königstein im Taunus für das Anwesen Frankfurter Straße 5, Königstein, Gemarkung Königstein, Flur 12, Flurstück 66/27\nBauvorhaben: Errichtung eines Werbeschaukastens",
+      "props": {
+        "hat_referenz": "3479/2007-1.Ergänzung",
+        "hat_titel": "Bauantrag Claus Blumenauer Immobilien-Consulting GmbH + Co. KG, Frankfurter Straße 5, 61462 Königstein im Taunus für das Anwesen Frankfurter Straße 5, Königstein, Gemarkung Königstein, Flur 12, Flurstück 66/27\nBauvorhaben: Errichtung eines Werbeschaukastens"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Anpassung der Benutzungsgebühren für das Balkonzimmer",
+      "props": {
+        "hat_titel": "Anpassung der Benutzungsgebühren für das Balkonzimmer"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7437": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Vorstellung der Planungen der Verwaltung zum Fortgbestand des Hauses der begegnung",
+      "props": {
+        "hat_referenz": "3788/2008",
+        "hat_titel": "Vorstellung der Planungen der Verwaltung zum Fortgbestand des Hauses der begegnung"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7437",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7500": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Bauantrag der Familie Giese, bevollmächtigt Frau Andrea Giese,\nDreikönigstraße 31a in Zürich/Schweiz für das Anwesen Hardtberg 1,\nGemarkung Königstein, Flur 8, Flurstück 70/1\nBauvorhaben: Nutzungsänderung von Garage in Wohnräume, Aufteilungsänderung\nder Wohnungen in WE und Errichtung einer Tiefgarage",
+      "props": {
+        "hat_referenz": "3566/2008-A",
+        "hat_titel": "Bauantrag der Familie Giese, bevollmächtigt Frau Andrea Giese,\nDreikönigstraße 31a in Zürich/Schweiz für das Anwesen Hardtberg 1,\nGemarkung Königstein, Flur 8, Flurstück 70/1\nBauvorhaben: Nutzungsänderung von Garage in Wohnräume, Aufteilungsänderung\nder Wohnungen in WE und Errichtung einer Tiefgarage"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7500",
+      "status": "verified",
+      "typ": "paper"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7678": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Beschlussfassung zur Feststellung des Rechnungsergebnisses 2007",
+      "props": {
+        "hat_referenz": "3608/2008-A",
+        "hat_titel": "Beschlussfassung zur Feststellung des Rechnungsergebnisses 2007"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7678",
+      "status": "verified",
+      "typ": "paper"
+    }
+  },
+  "meeting_to_papers": {},
+  "org_to_meetings": {
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-29": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5637"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-31": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-34": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-48": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699"
+    ]
+  },
+  "org_to_persons": {},
+  "paper_to_originators": {
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7437": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-16"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7500": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23"
+    ],
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7678": [
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18"
+    ]
+  },
+  "sources": {
+    "oparl:rim.ekom21.de": {
+      "body": [
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1"
+      ],
+      "datensatz": [],
+      "file": [],
+      "meeting": [
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5637",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699"
+      ],
+      "organization": [
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-29",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-30",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-31",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-32",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-34",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-35",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-43",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-44",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-45",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-48",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-55",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-58",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-59",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-16",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-18",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-19",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-20",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32"
+      ],
+      "ortsbezirk": [],
+      "paper": [
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7437",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7500",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7678"
+      ],
+      "person": []
+    }
+  },
+  "total_entities": 40
+}

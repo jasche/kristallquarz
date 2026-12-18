@@ -1,0 +1,14 @@
+{
+  "axes": [
+    {
+      "id": "transparency",
+      "name": "Transparenz & Open Data",
+      "weight_default": 1.0
+    },
+    {
+      "id": "fiscal_prudence",
+      "name": "Haushaltskonsolidierung & Investitionssicherheit",
+      "weight_default": 1.0
+    }
+  ]
+}

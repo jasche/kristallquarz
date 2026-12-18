@@ -1,0 +1,3780 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kristallquarz · Civic Situation Room</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <style>
+        :root {
+            --bg-root: #060a11;
+            --bg-panel: #0c1320;
+            --bg-card: #111a2b;
+            --bg-elevated: #172338;
+            --border: #1e2d45;
+            --border-bright: #2a3f5f;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #10b981;
+            --accent-teal: #2dd4bf;
+            --accent-muted-teal: #0d9488;
+            --accent-glow: rgba(16, 185, 129, 0.22);
+            --accent-blue: #38bdf8;
+            --accent-amber: #f59e0b;
+            --accent-purple: #a78bfa;
+            --accent-rose: #fb7185;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg-root);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 18px;
+            background: linear-gradient(180deg, #0e1726 0%, #0a101b 100%);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-pulse {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.88); }
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            color: #f8fafc;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+        }
+
+        .stats-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .stat-val {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--accent-teal);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .topbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            color: var(--text-primary);
+            padding: 6px 11px;
+            border-radius: 6px;
+            width: 250px;
+            font-size: 12.5px;
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            font-size: 11px;
+            font-family: var(--font-mono);
+        }
+
+        .btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-bright);
+            color: var(--text-primary);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            border-color: var(--accent);
+            color: #ffffff;
+            background: #1d2d47;
+        }
+        .btn-accent {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: var(--accent);
+            color: #6ee7b7;
+        }
+        .btn-accent:hover {
+            background: rgba(16, 185, 129, 0.28);
+        }
+        .btn-sm { padding: 3px 8px; font-size: 11px; }
+
+        /* Error Overlay */
+        .error-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 13, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .error-overlay.visible { display: flex; }
+        .error-card {
+            max-width: 560px;
+            background: var(--bg-panel);
+            border: 1px solid #dc2626;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            border-radius: 10px;
+            padding: 24px;
+        }
+        .error-card h2 {
+            margin: 0 0 10px;
+            color: #fda4af;
+            font-size: 17px;
+        }
+        .error-card p { color: var(--text-secondary); margin: 0 0 12px; }
+        .error-card pre {
+            background: var(--bg-root);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: var(--accent-teal);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            overflow-x: auto;
+        }
+
+        /* Situation Room Main Grid */
+        .workspace {
+            display: grid;
+            grid-template-columns: 275px minmax(0, 1fr) 365px;
+            grid-template-rows: minmax(540px, 66vh) auto;
+            gap: 12px;
+            padding: 12px 16px 18px;
+            flex: 1;
+        }
+        .workspace.table-collapsed {
+            grid-template-rows: minmax(620px, calc(100vh - 135px)) auto;
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 13px;
+            background: rgba(17, 26, 43, 0.9);
+            border-bottom: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .panel-body {
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Left Filters */
+        .filter-group { margin-bottom: 16px; }
+        .filter-group-title {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .chip:hover { border-color: var(--border-bright); color: var(--text-primary); }
+        .chip.active {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: var(--accent);
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 8px;
+            margin-bottom: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .toggle-item:hover { border-color: var(--border-bright); }
+        .toggle-item label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 0;
+        }
+        .toggle-label-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .toggle-item input[type="checkbox"] { accent-color: var(--accent); }
+        .count-badge {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--text-muted);
+            background: var(--bg-root);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .region-filter-pill {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            margin-bottom: 12px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            color: #a7f3d0;
+            font-size: 12px;
+        }
+        .region-filter-pill.visible { display: flex; }
+
+        /* Center Map */
+        .map-panel { position: relative; }
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 440px;
+            background: radial-gradient(circle at center, #0e1726 0%, #060a11 100%);
+        }
+        .map-overlay-controls {
+            position: absolute;
+            top: 46px;
+            left: 10px;
+            right: 52px;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            pointer-events: none;
+        }
+        .map-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            pointer-events: auto;
+        }
+        .map-jump-input {
+            background: rgba(12, 19, 32, 0.92);
+            border: 1px solid var(--border-bright);
+            color: var(--text-primary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            width: 215px;
+            font-size: 11.5px;
+            outline: none;
+        }
+        .map-jump-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+        .map-zoom-badge {
+            pointer-events: auto;
+            background: rgba(12, 19, 32, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        .map-legend {
+            position: absolute;
+            bottom: 12px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(12, 19, 32, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 11px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .legend-swatch {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: -1px;
+        }
+
+        .maplibregl-ctrl-top-right {
+            top: 46px !important;
+            z-index: 15 !important;
+        }
+        .maplibregl-ctrl-group {
+            background: rgba(12, 19, 32, 0.92) !important;
+            border: 1px solid var(--border-bright) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+        }
+        .maplibregl-ctrl-group button + button {
+            border-top: 1px solid var(--border) !important;
+        }
+        .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+            filter: invert(88%) sepia(8%) saturate(350%) hue-rotate(175deg);
+        }
+
+        .maplibregl-popup {
+            z-index: 30 !important;
+        }
+        .maplibregl-popup-content {
+            background: #0f172a !important;
+            color: #e2e8f0 !important;
+            border: 1px solid var(--accent) !important;
+            border-radius: 8px !important;
+            padding: 12px 14px !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65) !important;
+            font-family: var(--font-sans) !important;
+            min-width: 245px;
+            max-width: 320px;
+            max-height: min(320px, calc(100vh - 220px));
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--accent) !important; }
+        .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--accent) !important; }
+        .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--accent) !important; }
+        .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--accent) !important; }
+        .maplibregl-popup-close-button { color: #94a3b8 !important; font-size: 16px !important; }
+        .popup-title { font-weight: 700; font-size: 13.5px; color: #6ee7b7; margin-bottom: 2px; padding-right: 14px; }
+        .popup-sub { font-size: 11px; color: #94a3b8; font-family: var(--font-mono); margin-bottom: 8px; }
+        .popup-counts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 10px;
+            background: rgba(6, 10, 17, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 7px 9px;
+            margin-bottom: 8px;
+            font-size: 11.5px;
+        }
+        .popup-counts b { font-family: var(--font-mono); color: #f8fafc; }
+        .popup-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: rgba(6, 10, 17, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 6px 8px;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+        .popup-layer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .popup-layer-name {
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+        }
+        .popup-notice {
+            font-size: 11px;
+            color: #cbd5e1;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 5px 8px;
+            margin-top: 6px;
+        }
+        .mat-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .mat-l3 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .mat-l2 { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .mat-l1 { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
+        .mat-l0 { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+        .mat-unscanned { background: rgba(30, 41, 59, 0.7); color: #94a3b8; border: 1px solid #334155; }
+        .popup-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        /* Right Inspector & Graph */
+        .inspector-empty {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 30px 12px;
+        }
+
+        .inspector-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin: 0 0 8px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+        .status-attested, .status-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #10b981;
+        }
+        .status-extracted {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: rgba(34, 211, 238, 0.16);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            color: #22d3ee;
+        }
+        .status-hypothesis {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #f59e0b;
+        }
+        .status-disputed {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #f43f5e;
+        }
+        .status-rejected, .status-superseded {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            background: rgba(71, 85, 105, 0.2);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #94a3b8;
+        }
+
+        .kv-grid {
+            display: grid;
+            grid-template-columns: 95px minmax(0, 1fr);
+            gap: 6px 10px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        .kv-key {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .kv-val {
+            color: var(--text-primary);
+            word-break: break-word;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+        }
+        .kv-val a { color: var(--accent-blue); text-decoration: none; }
+        .kv-val a:hover { text-decoration: underline; }
+
+        .graph-box {
+            margin-top: 12px;
+            background: var(--bg-root);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+        }
+        .graph-title {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        #relationGraph {
+            width: 100%;
+            height: 210px;
+            display: block;
+        }
+        .graph-node { cursor: pointer; }
+        .graph-node:hover circle { stroke: #ffffff; stroke-width: 2.2; }
+
+        /* Bottom Panel & Tabs */
+        .bottom-panel {
+            grid-column: 1 / -1;
+        }
+        .bottom-panel.collapsed #documentsView,
+        .bottom-panel.collapsed #inventoryView,
+        .bottom-panel.collapsed #docsTableControls {
+            display: none !important;
+        }
+        .panel-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .tab-btn:hover {
+            border-color: var(--border-bright);
+            color: var(--text-primary);
+        }
+        .tab-btn.active {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: var(--accent);
+            color: #6ee7b7;
+        }
+
+        .table-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 13px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            background: rgba(12, 19, 32, 0.7);
+            user-select: none;
+        }
+        tbody tr { cursor: pointer; transition: background 0.12s; }
+        tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+        tbody tr.selected-row { background: rgba(16, 185, 129, 0.14); }
+        tbody tr.inv-source-row {
+            background: rgba(17, 26, 43, 0.82);
+            font-weight: 600;
+        }
+        tbody tr.inv-source-row:hover {
+            background: rgba(23, 35, 56, 0.95);
+        }
+        tbody tr.inv-body-row {
+            background: rgba(6, 10, 17, 0.55);
+            font-size: 12px;
+        }
+        tbody tr.inv-body-row:hover {
+            background: rgba(16, 185, 129, 0.09);
+        }
+        .num-cell {
+            font-family: var(--font-mono);
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+        }
+        .badge-antrag { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-vorlage { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .badge-sitzung { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+        .badge-gremium { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-body { background: rgba(45, 212, 191, 0.15); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35); }
+        .badge-ortsbezirk { background: rgba(251, 113, 133, 0.15); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+        .badge-file { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        select.dark-select {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-bright);
+            color: var(--text-primary);
+            border-radius: 5px;
+            padding: 4px 8px;
+            font-size: 11.5px;
+        }
+
+        @media (max-width: 1180px) {
+            .workspace {
+                grid-template-columns: 265px minmax(0, 1fr);
+                grid-template-rows: auto auto auto;
+            }
+            .inspector-panel { grid-column: 1 / -1; }
+        }
+        @media (max-width: 820px) {
+            .workspace { grid-template-columns: 1fr; }
+            .search-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-pulse"></span>
+            <div>
+                <div class="brand-title">Kristallquarz · Civic Situation Room</div>
+                <div class="brand-sub" id="generatedAtSub">Initialisiere Fact-Store-Ansicht...</div>
+            </div>
+        </div>
+
+        <div class="stats-strip">
+            <div class="stat-pill"><span class="stat-val" id="statBodies">0</span><span class="stat-lbl">Körperschaften</span></div>
+            <div class="stat-pill"><span class="stat-val" id="statDistricts">0</span><span class="stat-lbl">Ortsbezirke</span></div>
+            <div class="stat-pill"><span class="stat-val" id="statOrgs">0</span><span class="stat-lbl">Gremien</span></div>
+            <div class="stat-pill"><span class="stat-val" id="statMeetings">0</span><span class="stat-lbl">Sitzungen</span></div>
+            <div class="stat-pill"><span class="stat-val" id="statPapers">0</span><span class="stat-lbl">Drucksachen</span></div>
+        </div>
+
+        <div class="topbar-controls">
+            <input type="search" id="globalSearch" class="search-input" placeholder="Suche Titel, Kommune, Kreis, Land, Ref...">
+            <span class="sync-pill" id="syncStatus">● Daten-Sync Live</span>
+            <button class="btn" id="exportCsvBtn">Export CSV</button>
+            <button class="btn btn-accent" id="exportJsonBtn">Export JSON</button>
+        </div>
+    </header>
+
+    <div id="errorOverlay" class="error-overlay" role="alert">
+        <div class="error-card">
+            <h2 id="errorTitle">Lokaler HTTP-Server erforderlich</h2>
+            <p id="errorDesc"></p>
+            <pre id="errorCmd">python -m src.reporting.generate_report
+python -m http.server 8000</pre>
+            <p style="font-size: 12px; color: #94a3b8;">Öffne anschließend <code>http://localhost:8000/report.html</code> im Browser.</p>
+        </div>
+    </div>
+
+    <main class="workspace">
+        <!-- Left Panel -->
+        <aside class="panel">
+            <div class="panel-header">
+                <span>Ebenen &amp; Filter</span>
+                <button class="btn btn-sm" id="resetFiltersBtn">Reset</button>
+            </div>
+            <div class="panel-body">
+                <div id="regionFilterPill" class="region-filter-pill">
+                    <span id="regionFilterLabel"></span>
+                    <button class="btn btn-sm" id="clearRegionBtn" title="Regionsfilter zurücksetzen">✕</button>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Zeitfenster</div>
+                    <div class="chip-row" id="timeChips">
+                        <button class="chip" data-time="14d">Nächste 14d</button>
+                        <button class="chip" data-time="30d">30d</button>
+                        <button class="chip" data-time="90d">90d</button>
+                        <button class="chip" data-time="wp">Wahlperiode 2021-2026</button>
+                        <button class="chip active" data-time="all">Alle</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Karten- &amp; Daten-Ebenen</div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerKreise" checked> <span class="toggle-label-text">Landkreise &amp; Städte (400 BKG)</span></label>
+                        <span class="count-badge" id="layerCountKreise">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerStates" checked> <span class="toggle-label-text">Bundesländer-Rahmen</span></label>
+                        <span class="count-badge" id="layerCountStates">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerDistricts" checked> <span class="toggle-label-text">Wiesbaden Ortsbezirke</span></label>
+                        <span class="count-badge" id="layerCountDistricts">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerMeetings" checked> <span class="toggle-label-text">Sitzungen</span></label>
+                        <span class="count-badge" id="layerCountMeetings">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerPapers" checked> <span class="toggle-label-text">Anträge &amp; Drucksachen</span></label>
+                        <span class="count-badge" id="layerCountPapers">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="layerOrgs"> <span class="toggle-label-text">Gremien (in Tabelle)</span></label>
+                        <span class="count-badge" id="layerCountOrgs">0</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Konfidenz / Status</div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="confVerified" checked> <span class="toggle-label-text">Verifiziert</span></label>
+                        <span class="count-badge" id="countVerified">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="confHypothesis" checked> <span class="toggle-label-text">Hypothese</span></label>
+                        <span class="count-badge" id="countHypothesis">0</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Datenquellen</div>
+                    <div id="sourcesFilterList"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Panel: Map -->
+        <section class="panel map-panel">
+            <div class="panel-header">
+                <span>Administrative Abdeckungskarte Deutschland · Kreise · Wiesbaden</span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-teal);" id="mapStatus">MapLibre GL JS</span>
+            </div>
+            <div class="map-overlay-controls">
+                <div class="map-btn-group">
+                    <button class="btn btn-sm btn-accent" id="focusGermanyBtn">Deutschland (400 Kreise)</button>
+                    <button class="btn btn-sm" id="focusActiveStatesBtn">Aktive Gebiete</button>
+                    <button class="btn btn-sm" id="focusWiesbadenBtn">Wiesbaden (Ortsbezirke)</button>
+                    <input type="search" id="kreisJumpInput" list="kreisJumpList" class="map-jump-input" placeholder="Kreis / AGS (z. B. 06436000)...">
+                    <datalist id="kreisJumpList"></datalist>
+                </div>
+                <span class="map-zoom-badge" id="zoomLevelBadge">Zoom 5.4 · Deutschland (400 Kreise)</span>
+            </div>
+            <div id="map"></div>
+            <div class="map-legend">
+                <span><span class="legend-swatch" style="background:#10b981; box-shadow:0 0 6px rgba(16,185,129,0.65);"></span>L3 / Aktiv (Dokumente)</span>
+                <span><span class="legend-swatch" style="background:#f59e0b;"></span>L2 / Basisdaten</span>
+                <span><span class="legend-swatch" style="background:#f97316;"></span>L1 Silo / PDF</span>
+                <span><span class="legend-swatch" style="background:#ef4444;"></span>L0 Blind (Lücke)</span>
+                <span><span class="legend-swatch" style="background:#1e293b; border:1px solid #334155;"></span>UNSCANNED (400 Kreise)</span>
+            </div>
+        </section>
+
+        <!-- Right Panel: Entity Inspector & Graph -->
+        <aside class="panel inspector-panel">
+            <div class="panel-header">
+                <span>Entitäts-Inspektor &amp; Graph</span>
+                <span id="inspectorTypeBadge" class="badge badge-body">BEREIT</span>
+            </div>
+            <div class="panel-body" id="inspectorBody">
+                <div class="inspector-empty">
+                    Klicke auf ein hervorgehobenes Bundesland, einen Landkreis, einen Wiesbadener Ortsbezirk oder einen Tabelleneintrag, um verifizierte Fakten und Relationen zu inspizieren.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Bottom Panel: Tabs (Filtered Documents & Source/Municipality Inventory) -->
+        <section class="panel bottom-panel">
+            <div class="panel-header">
+                <div class="panel-tabs">
+                    <button class="tab-btn active" id="tabDocsBtn" data-tab="documents">
+                        Drucksachen &amp; Sitzungen <span id="tableTotalLabel" style="font-family: var(--font-mono); margin-left: 5px;"></span>
+                    </button>
+                    <button class="tab-btn" id="tabInventoryBtn" data-tab="inventory">
+                        Bestandsaufnahme (Kommunen &amp; Quellen) <span id="inventoryTotalLabel" style="font-family: var(--font-mono); margin-left: 5px;"></span>
+                    </button>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div id="docsTableControls" style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:11px; text-transform:none; letter-spacing:0;">Sortierung:</label>
+                        <select id="sortSelect" class="dark-select">
+                            <option value="date_desc">Datum (neueste zuerst)</option>
+                            <option value="date_asc">Datum (älteste zuerst)</option>
+                            <option value="relevance">Relevanz / Titel</option>
+                        </select>
+                        <select id="pageSizeSelect" class="dark-select">
+                            <option value="25">25 / Seite</option>
+                            <option value="50">50 / Seite</option>
+                            <option value="100">100 / Seite</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-sm" id="toggleBottomPanelBtn" title="Tabellenbereich ein-/ausklappen">▾ Einklappen</button>
+                </div>
+            </div>
+
+            <!-- Tab 1: Drucksachen & Sitzungen -->
+            <div id="documentsView">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 105px;">Typ</th>
+                                <th style="width: 145px;">ID / Ref</th>
+                                <th>Titel / Name</th>
+                                <th style="width: 115px;">Datum</th>
+                                <th style="width: 190px;">Region / Kreis</th>
+                                <th style="width: 200px;">Gremium / Quelle</th>
+                                <th style="width: 120px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="table-toolbar">
+                    <span id="pageInfo" style="color: var(--text-secondary); font-size: 12px;">0 Einträge</span>
+                    <div class="pagination">
+                        <button class="btn btn-sm" id="prevPageBtn">◀ Zurück</button>
+                        <span id="pageNumbers" style="font-family: var(--font-mono);">1 / 1</span>
+                        <button class="btn btn-sm" id="nextPageBtn">Weiter ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Bestandsaufnahme (Kommunen & Quellen) -->
+            <div id="inventoryView" style="display: none;">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Quelle / Körperschaft (Kommune)</th>
+                                <th style="width: 185px;">Bundesland</th>
+                                <th style="width: 195px;">Kreis / Stadtkreis</th>
+                                <th class="num-cell" style="width: 90px;">Bodies</th>
+                                <th class="num-cell" style="width: 95px;">Gremien</th>
+                                <th class="num-cell" style="width: 95px;">Personen</th>
+                                <th class="num-cell" style="width: 95px;">Sitzungen</th>
+                                <th class="num-cell" style="width: 110px;">Drucksachen</th>
+                                <th style="width: 130px;">Aktion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const GERMANY_VIEW = { center: [10.3, 51.15], zoom: 5.4 };
+        const WIESBADEN_VIEW = { center: [8.255, 50.078], zoom: 11.2 };
+
+        // Präzises Fallback-Verzeichnis der 26 Wiesbadener Ortsbezirke (nur falls Fetch von wiesbaden_ortsbezirke.geo.json fehlschlägt)
+        const WIESBADEN_DISTRICTS_FALLBACK = [
+            { nr: "01", name: "Mitte", lon: 8.2388, lat: 50.0800, rx: 0.011, ry: 0.008 },
+            { nr: "02", name: "Nordost", lon: 8.2211, lat: 50.1087, rx: 0.016, ry: 0.012 },
+            { nr: "03", name: "Südost", lon: 8.2553, lat: 50.0688, rx: 0.015, ry: 0.010 },
+            { nr: "04", name: "Amöneburg", lon: 8.2636, lat: 50.0340, rx: 0.014, ry: 0.010 },
+            { nr: "05", name: "Kastel", lon: 8.2853, lat: 50.0244, rx: 0.018, ry: 0.013 },
+            { nr: "06", name: "Rheingauviertel, Hollerborn", lon: 8.2176, lat: 50.0786, rx: 0.013, ry: 0.009 },
+            { nr: "07", name: "Klarenthal", lon: 8.1870, lat: 50.1008, rx: 0.016, ry: 0.012 },
+            { nr: "08", name: "Westend, Bleichstraße", lon: 8.2287, lat: 50.0816, rx: 0.010, ry: 0.007 },
+            { nr: "09", name: "Kostheim", lon: 8.3111, lat: 50.0122, rx: 0.017, ry: 0.012 },
+            { nr: "10", name: "Schierstein", lon: 8.1910, lat: 50.0474, rx: 0.019, ry: 0.012 },
+            { nr: "11", name: "Sonnenberg", lon: 8.2527, lat: 50.1157, rx: 0.016, ry: 0.012 },
+            { nr: "12", name: "Bierstadt", lon: 8.2865, lat: 50.0843, rx: 0.016, ry: 0.011 },
+            { nr: "13", name: "Erbenheim", lon: 8.3008, lat: 50.0549, rx: 0.020, ry: 0.014 },
+            { nr: "14", name: "Biebrich", lon: 8.2372, lat: 50.0481, rx: 0.021, ry: 0.014 },
+            { nr: "15", name: "Frauenstein", lon: 8.1435, lat: 50.0760, rx: 0.020, ry: 0.014 },
+            { nr: "16", name: "Dotzheim", lon: 8.1718, lat: 50.0875, rx: 0.018, ry: 0.013 },
+            { nr: "17", name: "Heßloch", lon: 8.2936, lat: 50.1091, rx: 0.013, ry: 0.010 },
+            { nr: "18", name: "Igstadt", lon: 8.3308, lat: 50.0862, rx: 0.015, ry: 0.011 },
+            { nr: "19", name: "Kloppenheim", lon: 8.3118, lat: 50.0980, rx: 0.014, ry: 0.010 },
+            { nr: "20", name: "Medenbach", lon: 8.3442, lat: 50.1091, rx: 0.016, ry: 0.012 },
+            { nr: "21", name: "Rambach", lon: 8.2685, lat: 50.1289, rx: 0.016, ry: 0.012 },
+            { nr: "22", name: "Naurod", lon: 8.3021, lat: 50.1330, rx: 0.018, ry: 0.013 },
+            { nr: "23", name: "Delkenheim", lon: 8.3442, lat: 50.0402, rx: 0.017, ry: 0.013 },
+            { nr: "24", name: "Nordenstadt", lon: 8.3417, lat: 50.0627, rx: 0.016, ry: 0.011 },
+            { nr: "25", name: "Breckenheim", lon: 8.3689, lat: 50.0852, rx: 0.017, ry: 0.013 },
+            { nr: "26", name: "Auringen", lon: 8.3259, lat: 50.1237, rx: 0.015, ry: 0.011 },
+        ];
+
+        // Identische GADM->Kanonisch-Regeln wie in src/reporting/geo_resolver.py
+        const GADM_CITY_EXONYMS = {
+            "Cologne": "Köln",
+            "Munich": "München",
+            "Nuremberg": "Nürnberg",
+            "Koblenz Coblenz": "Koblenz",
+            "Speyer Spires": "Speyer",
+            "Heilbronn city": "Heilbronn",
+            "Frankfurt am Oder": "Frankfurt (Oder)",
+            "Mülheim": "Mülheim an der Ruhr",
+        };
+
+        const GADM_RURAL_OVERRIDES = {
+            "Nordrhein-Westfalen|Aachen": "Städteregion Aachen",
+            "Nordrhein-Westfalen|Cleves": "Kreis Kleve",
+            "Nordrhein-Westfalen|Rhein-Sieg": "Rhein-Sieg-Kreis",
+            "Nordrhein-Westfalen|Ennepe-Ruhr": "Ennepe-Ruhr-Kreis",
+            "Rheinland-Pfalz|Rhein-Hunsrück": "Rhein-Hunsrück-Kreis",
+            "Rheinland-Pfalz|Rhein-Lahn": "Rhein-Lahn-Kreis",
+            "Saarland|Saarpfalz": "Saarpfalz-Kreis",
+            "Mecklenburg-Vorpommern|Ludwigslust": "Ludwigslust-Parchim",
+            "Mecklenburg-Vorpommern|Parchim": "Ludwigslust-Parchim",
+            "Niedersachsen|Hanover": "Region Hannover",
+            "Niedersachsen|Hamelin-Pyrmont": "Hameln-Pyrmont",
+            "Schleswig-Holstein|Lauenburg": "Herzogtum Lauenburg",
+        };
+
+        const state = {
+            mode: "monolith",
+            manifest: null,
+            loadedTerritories: {},
+            loadingTerritories: {},
+            payload: null,
+            rawGeo: {
+                states: null,
+                kreise: null,
+                districts: null,
+                cityCollisionNames: new Set(),
+            },
+            activeCoverage: { by_state: {}, by_kreis: {}, by_ags: {}, by_district: {} },
+            records: [],
+            filtered: [],
+            selectedId: null,
+            search: "",
+            timeRange: "all",
+            regionFilter: null, // { level: 'state'|'kreis'|'ortsbezirk', state, kreis?, ags?, nr?, name?, label }
+            activeSources: new Set(),
+            layers: {
+                states: true,
+                kreise: true,
+                district: true,
+                meeting: true,
+                paper: true,
+                organization: false,
+            },
+            confidence: { verified: true, hypothesis: true },
+            activeTab: "documents",
+            expandedSources: new Set(),
+            sort: "date_desc",
+            page: 1,
+            pageSize: 25,
+            map: null,
+            popup: null,
+            hoveredFeature: null, // { source, id }
+            reverseMeetingsForPaper: {},
+            reverseOrgsForMeeting: {},
+            reverseBodyForOrg: {},
+            parentBodyForEntity: {},
+        };
+
+        function normalizeAgs8(raw) {
+            const digits = String(raw || "").replace(/\D+/g, "");
+            return digits.length >= 5 ? `${digits.slice(0, 5)}000` : "";
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return "";
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showErrorOverlay(title, desc) {
+            document.getElementById("errorTitle").textContent = title;
+            document.getElementById("errorDesc").innerHTML = desc;
+            document.getElementById("errorOverlay").classList.add("visible");
+            document.getElementById("syncStatus").textContent = "● Offline / Fehler";
+            document.getElementById("syncStatus").style.color = "#fda4af";
+        }
+
+        function formatSourceShort(qId) {
+            return String(qId || "unbekannt")
+                .replace(/^oparl:/, "")
+                .replace(/^manuell:/, "")
+                .replace(/^piwi:/, "piwi:")
+                .replace(/^piveau:/, "");
+        }
+
+        function canonicalizeKreisFeature(props, cityCollisionNames) {
+            // 1. Primärer Pfad: Amtliche BKG-VG2500-Properties
+            if (props.bundesland_name || props.kreis_ags || props.ebene) {
+                const bundesland = String(props.bundesland_name || "").trim();
+                const rawName = String(props.name || "").trim();
+                const bez = String(props.bez || "").trim();
+                const ebene = String(props.ebene || "").trim();
+
+                if (ebene === "kreisfreie_stadt" || bez === "Kreisfreie Stadt" || bez === "Stadtkreis") {
+                    return { state: bundesland, kreis: rawName };
+                }
+                if (bundesland === "Nordrhein-Westfalen") {
+                    const lower = rawName.toLowerCase();
+                    if (lower.includes("kreis") || lower.includes("region")) {
+                        return { state: bundesland, kreis: rawName };
+                    }
+                    return { state: bundesland, kreis: `Kreis ${rawName}` };
+                }
+                if (cityCollisionNames && cityCollisionNames.has(rawName.toLowerCase()) && !rawName.toLowerCase().includes("kreis")) {
+                    return { state: bundesland, kreis: `Landkreis ${rawName}` };
+                }
+                return { state: bundesland, kreis: rawName };
+            }
+
+            // 2. Legacy-GADM-Fallback (NAME_1 / NAME_3 / TYPE_3)
+            const bundesland = String(props.NAME_1 || "").trim();
+            const rawName = String(props.NAME_3 || "").trim();
+            const type3 = String(props.TYPE_3 || "").trim();
+
+            if (rawName === "Main-Taunus-Kreis Städte") {
+                return { state: bundesland, kreis: "Main-Taunus-Kreis" };
+            }
+            if (type3 === "Kreisfreie Städte") {
+                let city = rawName.replace(/\s+Städte$/, "").trim();
+                city = GADM_CITY_EXONYMS[city] || city;
+                return { state: bundesland, kreis: city };
+            }
+            const override = GADM_RURAL_OVERRIDES[`${bundesland}|${rawName}`];
+            if (override) {
+                return { state: bundesland, kreis: override };
+            }
+            if (bundesland === "Nordrhein-Westfalen") {
+                if (rawName.toLowerCase().includes("kreis")) {
+                    return { state: bundesland, kreis: rawName };
+                }
+                return { state: bundesland, kreis: `Kreis ${rawName}` };
+            }
+            if (cityCollisionNames && cityCollisionNames.has(rawName.toLowerCase()) && !rawName.toLowerCase().includes("kreis")) {
+                return { state: bundesland, kreis: `Landkreis ${rawName}` };
+            }
+            return { state: bundesland, kreis: rawName };
+        }
+
+        function computeGeometryBbox(geometry) {
+            if (!geometry || !geometry.coordinates) return null;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            function visit(coords) {
+                if (!Array.isArray(coords) || coords.length === 0) return;
+                if (typeof coords[0] === "number" && typeof coords[1] === "number") {
+                    if (coords[0] < minX) minX = coords[0];
+                    if (coords[0] > maxX) maxX = coords[0];
+                    if (coords[1] < minY) minY = coords[1];
+                    if (coords[1] > maxY) maxY = coords[1];
+                } else {
+                    coords.forEach(visit);
+                }
+            }
+            visit(geometry.coordinates);
+            return minX <= maxX ? [[minX, minY], [maxX, maxY]] : null;
+        }
+
+        function mergeBboxes(bboxes) {
+            const valid = bboxes.filter(Boolean);
+            if (!valid.length) return null;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            valid.forEach(([[x0, y0], [x1, y1]]) => {
+                if (x0 < minX) minX = x0;
+                if (y0 < minY) minY = y0;
+                if (x1 > maxX) maxX = x1;
+                if (y1 > maxY) maxY = y1;
+            });
+            return [[minX, minY], [maxX, maxY]];
+        }
+
+        function buildFallbackDistrictGeoJson() {
+            const features = WIESBADEN_DISTRICTS_FALLBACK.map((d, idx) => {
+                const coords = [];
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI / 3) * i + (idx % 3) * 0.12;
+                    coords.push([
+                        Number((d.lon + Math.cos(angle) * d.rx).toFixed(5)),
+                        Number((d.lat + Math.sin(angle) * d.ry).toFixed(5)),
+                    ]);
+                }
+                coords.push(coords[0]);
+                return {
+                    type: "Feature",
+                    id: idx + 1,
+                    properties: {
+                        nr: d.nr,
+                        name: d.name,
+                        entity_id: `ortsbezirk:${d.nr}`,
+                        lon: d.lon,
+                        lat: d.lat,
+                    },
+                    geometry: { type: "Polygon", coordinates: [coords] },
+                };
+            });
+            return { type: "FeatureCollection", features };
+        }
+
+        async function loadGeoBoundaries() {
+            const [statesRes, kreiseRes, districtsRes] = await Promise.allSettled([
+                fetch("./static/geo/bundeslaender.geo.json"),
+                fetch("./static/geo/kreise.geo.json"),
+                fetch("./static/geo/wiesbaden_ortsbezirke.geo.json"),
+            ]);
+
+            if (statesRes.status === "fulfilled" && statesRes.value.ok) {
+                state.rawGeo.states = await statesRes.value.json();
+            } else {
+                state.rawGeo.states = { type: "FeatureCollection", features: [] };
+            }
+
+            if (kreiseRes.status === "fulfilled" && kreiseRes.value.ok) {
+                state.rawGeo.kreise = await kreiseRes.value.json();
+                const cities = new Set();
+                (state.rawGeo.kreise.features || []).forEach(f => {
+                    const p = f.properties || {};
+                    if (p.ebene === "kreisfreie_stadt" || p.bez === "Kreisfreie Stadt" || p.bez === "Stadtkreis") {
+                        cities.add(String(p.name || "").trim().toLowerCase());
+                    } else if (p.TYPE_3 === "Kreisfreie Städte" && p.NAME_3 !== "Main-Taunus-Kreis Städte") {
+                        const raw = String(p.NAME_3 || "").replace(/\s+Städte$/, "").trim();
+                        cities.add((GADM_CITY_EXONYMS[raw] || raw).toLowerCase());
+                    }
+                });
+                state.rawGeo.cityCollisionNames = cities;
+            } else {
+                state.rawGeo.kreise = { type: "FeatureCollection", features: [] };
+            }
+
+            if (districtsRes.status === "fulfilled" && districtsRes.value.ok) {
+                const fc = await districtsRes.value.json();
+                if (fc && Array.isArray(fc.features) && fc.features.length > 0) {
+                    state.rawGeo.districts = fc;
+                } else {
+                    state.rawGeo.districts = buildFallbackDistrictGeoJson();
+                }
+            } else {
+                state.rawGeo.districts = buildFallbackDistrictGeoJson();
+            }
+        }
+
+        function buildReverseIndexes(payload) {
+            state.reverseMeetingsForPaper = {};
+            state.reverseOrgsForMeeting = {};
+            state.reverseBodyForOrg = {};
+            state.parentBodyForEntity = {};
+
+            const entities = payload.entities || {};
+            const bodyPrefixes = Object.keys(entities)
+                .filter(id => entities[id].typ === "body" && (id.startsWith("http://") || id.startsWith("https://")))
+                .map(id => [id.replace(/\/+$/, "") + "/", id])
+                .sort((a, b) => b[0].length - a[0].length);
+
+            Object.entries(payload.meeting_to_papers || {}).forEach(([meetingId, paperIds]) => {
+                paperIds.forEach(pId => {
+                    (state.reverseMeetingsForPaper[pId] ||= []).push(meetingId);
+                });
+            });
+
+            Object.entries(payload.org_to_meetings || {}).forEach(([orgId, meetingIds]) => {
+                meetingIds.forEach(mId => {
+                    (state.reverseOrgsForMeeting[mId] ||= []).push(orgId);
+                });
+            });
+
+            Object.entries(payload.body_to_orgs || {}).forEach(([bodyId, orgIds]) => {
+                orgIds.forEach(oId => {
+                    (state.reverseBodyForOrg[oId] ||= []).push(bodyId);
+                });
+            });
+
+            const personToOrgs = {};
+            Object.entries(payload.org_to_persons || {}).forEach(([orgId, personIds]) => {
+                personIds.forEach(pId => {
+                    (personToOrgs[pId] ||= []).push(orgId);
+                });
+            });
+
+            // Eindeutiger Body pro Quelle, falls Quelle genau 1 Body hat
+            const sourceBodies = {};
+            Object.entries(entities).forEach(([id, ent]) => {
+                if (ent.typ === "body") {
+                    (sourceBodies[ent.quelle_id || ""] ||= []).push(id);
+                }
+            });
+
+            Object.entries(entities).forEach(([id, ent]) => {
+                let pBody = null;
+                if (ent.typ === "body") {
+                    pBody = id;
+                } else if (ent.typ === "ortsbezirk") {
+                    if (entities["body:wiesbaden"]) pBody = "body:wiesbaden";
+                } else if (ent.typ === "organization") {
+                    pBody = (state.reverseBodyForOrg[id] || [])[0] || null;
+                } else if (ent.typ === "person") {
+                    for (const oId of (personToOrgs[id] || [])) {
+                        if (state.reverseBodyForOrg[oId] && state.reverseBodyForOrg[oId][0]) {
+                            pBody = state.reverseBodyForOrg[oId][0];
+                            break;
+                        }
+                    }
+                } else if (ent.typ === "meeting") {
+                    for (const oId of (state.reverseOrgsForMeeting[id] || [])) {
+                        if (state.reverseBodyForOrg[oId] && state.reverseBodyForOrg[oId][0]) {
+                            pBody = state.reverseBodyForOrg[oId][0];
+                            break;
+                        }
+                    }
+                } else if (ent.typ === "paper") {
+                    for (const mId of (state.reverseMeetingsForPaper[id] || [])) {
+                        for (const oId of (state.reverseOrgsForMeeting[mId] || [])) {
+                            if (state.reverseBodyForOrg[oId] && state.reverseBodyForOrg[oId][0]) {
+                                pBody = state.reverseBodyForOrg[oId][0];
+                                break;
+                            }
+                        }
+                        if (pBody) break;
+                    }
+                }
+
+                if (!pBody) {
+                    for (const [prefix, bId] of bodyPrefixes) {
+                        if (id.startsWith(prefix)) {
+                            pBody = bId;
+                            break;
+                        }
+                    }
+                }
+                if (!pBody) {
+                    const sBodies = sourceBodies[ent.quelle_id || ""] || [];
+                    if (sBodies.length === 1) pBody = sBodies[0];
+                }
+                if (pBody) state.parentBodyForEntity[id] = pBody;
+            });
+        }
+
+        function resolveRelatedOrgName(id, ent) {
+            const entities = state.payload.entities;
+            if (ent.typ === "paper") {
+                const origIds = (state.payload.paper_to_originators || {})[id] || [];
+                if (origIds.length > 0 && entities[origIds[0]]) {
+                    return entities[origIds[0]].name || origIds[0];
+                }
+                const mIds = state.reverseMeetingsForPaper[id] || [];
+                for (const mId of mIds) {
+                    const orgIds = state.reverseOrgsForMeeting[mId] || [];
+                    if (orgIds.length > 0 && entities[orgIds[0]]) {
+                        return entities[orgIds[0]].name || orgIds[0];
+                    }
+                }
+            } else if (ent.typ === "meeting") {
+                const orgIds = state.reverseOrgsForMeeting[id] || [];
+                if (orgIds.length > 0 && entities[orgIds[0]]) {
+                    return entities[orgIds[0]].name || orgIds[0];
+                }
+            } else if (ent.typ === "organization") {
+                const bIds = state.reverseBodyForOrg[id] || [];
+                if (bIds.length > 0 && entities[bIds[0]]) {
+                    return entities[bIds[0]].name || bIds[0];
+                }
+            }
+            return formatSourceShort(ent.quelle_id);
+        }
+
+        const CORE_OBS_LAYERS = [
+            ["ris_oparl", "RIS / OParl"],
+            ["haushalt_csv", "Haushalt (CSV)"],
+            ["open_data", "Open Data"],
+            ["beteiligungen", "Beteiligungen"],
+        ];
+
+        const MATURITY_BADGE_MAP = {
+            L3_OPEN_API: { label: "L3 OPEN API", cls: "mat-l3" },
+            L2_AGGREGIERT: { label: "L2 AGGREGIERT", cls: "mat-l2" },
+            L1_SILO_PDF: { label: "L1 SILO / PDF", cls: "mat-l1" },
+            L0_BLIND: { label: "L0 BLIND", cls: "mat-l0" },
+            UNSCANNED: { label: "UNSCANNED", cls: "mat-unscanned" },
+        };
+
+        function buildRecords() {
+            const entities = state.payload.entities || {};
+            const records = [];
+            Object.entries(entities).forEach(([id, ent]) => {
+                const props = ent.props || {};
+                const datum = props.hat_datum || "";
+                const ref = props.hat_referenz || props.hat_nummer || "";
+                const papierTyp = props.hat_papier_typ || "";
+                const gremiumOrSource = resolveRelatedOrgName(id, ent);
+                const status = ent.status === "verified" ? "verified" : "hypothesis";
+                const bundesland = ent.bundesland || "";
+                const kreis = ent.kreis || "";
+                const ags = ent.ags || props.hat_ags || "";
+                const sourceUrl = ent.source_url || "";
+                const parentBodyId = state.parentBodyForEntity[id] || null;
+                const parentBodyName = parentBodyId && entities[parentBodyId] ? (entities[parentBodyId].name || "") : "";
+
+                const searchBlob = [
+                    id,
+                    ent.name || "",
+                    ent.typ || "",
+                    ref,
+                    datum,
+                    ags,
+                    bundesland,
+                    kreis,
+                    parentBodyName,
+                    gremiumOrSource,
+                    ent.quelle_id || "",
+                    Object.values(props).join(" "),
+                ].join(" ").toLowerCase();
+
+                records.push({
+                    id,
+                    typ: ent.typ,
+                    papierTyp,
+                    title: props.hat_titel || ent.name || id,
+                    ref: ref || id.split("/").pop().split(":").pop(),
+                    datum,
+                    timestamp: datum ? Date.parse(datum) || 0 : 0,
+                    ags,
+                    sourceUrl,
+                    bundesland,
+                    kreis,
+                    parentBodyId,
+                    parentBodyName,
+                    gremiumOrSource,
+                    quelleId: ent.quelle_id || "unbekannt",
+                    status,
+                    props,
+                    searchBlob,
+                });
+            });
+            state.records = records;
+        }
+
+        function isStatusFactual(status) {
+            const s = String(status || "").toLowerCase();
+            return s === "attested" || s === "extracted" || s === "verified";
+        }
+
+        function isStatusHypothesis(status) {
+            const s = String(status || "").toLowerCase();
+            return s === "hypothesis" || s === "disputed";
+        }
+
+        function renderStatusBadge(status) {
+            const s = String(status || "extracted").toLowerCase();
+            switch (s) {
+                case "attested":
+                    return `<span class="status-badge status-attested">✓ ATTESTED</span>`;
+                case "verified":
+                    return `<span class="status-badge status-verified">✓ VERIFIZIERT</span>`;
+                case "extracted":
+                    return `<span class="status-badge status-extracted">● EXTRACTED</span>`;
+                case "hypothesis":
+                    return `<span class="status-badge status-hypothesis">~ HYPOTHESE</span>`;
+                case "disputed":
+                    return `<span class="status-badge status-disputed">! DISPUTED</span>`;
+                case "rejected":
+                    return `<span class="status-badge status-rejected">✕ REJECTED</span>`;
+                case "superseded":
+                    return `<span class="status-badge status-superseded">↺ SUPERSEDED</span>`;
+                default:
+                    return `<span class="status-badge status-extracted">● ${escapeHtml(s.toUpperCase())}</span>`;
+            }
+        }
+
+        function matchesTimeFilter(record) {
+            if (state.timeRange === "all") return true;
+            if (!record.timestamp) return false;
+
+            const refNow = state.payload && state.payload.generated_at
+                ? Date.parse(state.payload.generated_at) || Date.now()
+                : Date.now();
+
+            if (state.timeRange === "wp") {
+                const wpStart = Date.parse("2021-01-01T00:00:00Z");
+                const wpEnd = Date.parse("2026-12-31T23:59:59Z");
+                return record.timestamp >= wpStart && record.timestamp <= wpEnd;
+            }
+
+            const days = state.timeRange === "14d" ? 14 : state.timeRange === "30d" ? 30 : 90;
+            const windowMs = days * 24 * 60 * 60 * 1000;
+            return Math.abs(record.timestamp - refNow) <= windowMs;
+        }
+
+        function matchesRegionFilter(record) {
+            const rf = state.regionFilter;
+            if (!rf) return true;
+            if (rf.level === "state") {
+                return record.bundesland === rf.state;
+            }
+            if (rf.level === "kreis") {
+                if (rf.ags && record.ags) {
+                    return record.ags.slice(0, 5) === rf.ags.slice(0, 5);
+                }
+                return record.bundesland === rf.state && record.kreis === rf.kreis;
+            }
+            if (rf.level === "ortsbezirk") {
+                if (record.id === `ortsbezirk:${rf.nr}`) return true;
+                if (record.kreis && record.kreis !== "Wiesbaden") return false;
+                const dTokens = rf.name.toLowerCase().split(/[\s,/]+/).filter(t => t.length > 3);
+                return dTokens.length > 0 && dTokens.some(tok => record.searchBlob.includes(tok));
+            }
+            return true;
+        }
+
+        async function loadTerritory(rawAgs) {
+            if (state.mode !== "modular" || !state.payload) return null;
+            const key = normalizeAgs8(rawAgs) || (rawAgs === "unassigned" ? "unassigned" : String(rawAgs || "").trim());
+            if (!key) return null;
+            if (state.loadedTerritories[key]) return state.loadedTerritories[key];
+
+            const relPath = (state.payload.territory_files || {})[key];
+            if (!relPath) return null;
+
+            if (state.loadingTerritories[key]) {
+                return state.loadingTerritories[key];
+            }
+
+            state.loadingTerritories[key] = (async () => {
+                try {
+                    const basePath = state.baseDataPath || "./static/data/";
+                    const res = await fetch(`${basePath}${relPath}`, { cache: "no-store" });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const terrData = await res.json();
+
+                    Object.assign(state.payload.entities, terrData.entities || {});
+
+                    const targetSources = (state.payload.sources ||= {});
+                    Object.entries(terrData.sources || {}).forEach(([qId, byTyp]) => {
+                        const bucket = (targetSources[qId] ||= {});
+                        Object.entries(byTyp || {}).forEach(([typ, ids]) => {
+                            const merged = new Set([...(bucket[typ] || []), ...(ids || [])]);
+                            bucket[typ] = Array.from(merged).sort();
+                        });
+                    });
+
+                    ["body_to_orgs", "org_to_meetings", "meeting_to_papers", "org_to_persons", "paper_to_originators"].forEach(relKey => {
+                        const targetRel = (state.payload[relKey] ||= {});
+                        Object.entries(terrData[relKey] || {}).forEach(([pId, children]) => {
+                            const merged = new Set([...(targetRel[pId] || []), ...(children || [])]);
+                            targetRel[pId] = Array.from(merged).sort();
+                        });
+                    });
+
+                    state.loadedTerritories[key] = terrData;
+                    buildReverseIndexes(state.payload);
+                    buildRecords();
+                    return terrData;
+                } catch (err) {
+                    console.warn(`Territory-Lazy-Load fehlgeschlagen (${key}):`, err);
+                    return null;
+                } finally {
+                    delete state.loadingTerritories[key];
+                }
+            })();
+
+            return state.loadingTerritories[key];
+        }
+
+        function computeActiveGeoCoverage() {
+            const byState = {};
+            const byKreis = {};
+            const byAgs = {};
+            const byDistrict = {};
+
+            const baseByAgs = (state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {};
+            const isModular = state.mode === "modular";
+
+            Object.entries(baseByAgs).forEach(([agsKey, terr]) => {
+                const keepBaseline = isModular && !state.loadedTerritories[agsKey];
+                byAgs[agsKey] = keepBaseline
+                    ? { ...terr, body_ids: [...(terr.body_ids || [])] }
+                    : {
+                        ...terr,
+                        body_count: 0,
+                        org_count: 0,
+                        person_count: 0,
+                        meeting_count: 0,
+                        paper_count: 0,
+                        body_ids: [],
+                    };
+            });
+
+            const districtFeatures = (state.rawGeo.districts && state.rawGeo.districts.features) || [];
+            const districtTokensList = districtFeatures.map(f => {
+                const p = f.properties || {};
+                const tokens = String(p.name || "")
+                    .toLowerCase()
+                    .split(/[\s,/]+/)
+                    .filter(t => t.length > 3);
+                byDistrict[p.nr] = { in_db: false, doc_count: 0, meeting_count: 0 };
+                return { nr: p.nr, tokens };
+            });
+
+            if (isModular) {
+                state.records.forEach(r => {
+                    if (!state.activeSources.has(r.quelleId)) return;
+                    if (isStatusFactual(r.status) && !state.confidence.verified) return;
+                    if (!isStatusFactual(r.status) && !state.confidence.hypothesis) return;
+                    if (r.typ === "meeting" && (!state.layers.meeting || !matchesTimeFilter(r))) return;
+                    if (r.typ === "paper" && (!state.layers.paper || !matchesTimeFilter(r))) return;
+
+                    if (r.typ === "ortsbezirk") {
+                        const nr = r.props.hat_nummer || r.id.split(":")[1];
+                        if (byDistrict[nr]) byDistrict[nr].in_db = true;
+                    }
+                    if ((r.typ === "paper" || r.typ === "meeting") && (!r.kreis || r.kreis === "Wiesbaden")) {
+                        const text = `${r.title} ${r.props.hat_titel || ""}`.toLowerCase();
+                        districtTokensList.forEach(d => {
+                            if (d.tokens.some(tok => text.includes(tok))) {
+                                if (r.typ === "paper") byDistrict[d.nr].doc_count++;
+                                else byDistrict[d.nr].meeting_count++;
+                            }
+                        });
+                    }
+
+                    const ags8 = normalizeAgs8(r.ags);
+                    if (!ags8 || !state.loadedTerritories[ags8]) return;
+
+                    const ab = (byAgs[ags8] ||= {
+                        ags: ags8,
+                        kreis_ags: ags8.slice(0, 5),
+                        name: r.kreis || ags8,
+                        bundesland_name: r.bundesland || "",
+                        overall_maturity: "UNSCANNED",
+                        observability_score: null,
+                        layers: {},
+                        body_count: 0,
+                        org_count: 0,
+                        person_count: 0,
+                        meeting_count: 0,
+                        paper_count: 0,
+                        body_ids: [],
+                    });
+                    if (r.typ === "body") { ab.body_count++; ab.body_ids.push(r.id); }
+                    else if (r.typ === "organization") ab.org_count++;
+                    else if (r.typ === "person") ab.person_count++;
+                    else if (r.typ === "meeting") ab.meeting_count++;
+                    else if (r.typ === "paper") ab.paper_count++;
+                });
+
+                Object.values(byAgs).forEach(ab => {
+                    const bName = ab.bundesland_name || "";
+                    const kName = ab.name || "";
+                    const total = (ab.body_count || 0) + (ab.org_count || 0) + (ab.person_count || 0) + (ab.meeting_count || 0) + (ab.paper_count || 0);
+                    if (total === 0) return;
+
+                    if (bName) {
+                        const sb = (byState[bName] ||= {
+                            body_count: 0, org_count: 0, person_count: 0, meeting_count: 0, paper_count: 0, district_count: 0, body_ids: [],
+                        });
+                        sb.body_count += ab.body_count || 0;
+                        sb.org_count += ab.org_count || 0;
+                        sb.person_count += ab.person_count || 0;
+                        sb.meeting_count += ab.meeting_count || 0;
+                        sb.paper_count += ab.paper_count || 0;
+                        (ab.body_ids || []).forEach(id => { if (!sb.body_ids.includes(id)) sb.body_ids.push(id); });
+                    }
+                    if (bName && kName) {
+                        const kb = (byKreis[kName] ||= {
+                            state_name: bName, body_count: 0, org_count: 0, person_count: 0, meeting_count: 0, paper_count: 0, district_count: 0, body_ids: [],
+                        });
+                        kb.body_count += ab.body_count || 0;
+                        kb.org_count += ab.org_count || 0;
+                        kb.person_count += ab.person_count || 0;
+                        kb.meeting_count += ab.meeting_count || 0;
+                        kb.paper_count += ab.paper_count || 0;
+                        (ab.body_ids || []).forEach(id => { if (!kb.body_ids.includes(id)) kb.body_ids.push(id); });
+                    }
+                });
+
+                state.activeCoverage = { by_state: byState, by_kreis: byKreis, by_ags: byAgs, by_district: byDistrict };
+                return;
+            }
+
+            state.records.forEach(r => {
+                if (!state.activeSources.has(r.quelleId)) return;
+                if (isStatusFactual(r.status) && !state.confidence.verified) return;
+                if (!isStatusFactual(r.status) && !state.confidence.hypothesis) return;
+
+                if (r.typ === "meeting" && (!state.layers.meeting || !matchesTimeFilter(r))) return;
+                if (r.typ === "paper" && (!state.layers.paper || !matchesTimeFilter(r))) return;
+
+                if (r.typ === "ortsbezirk") {
+                    const nr = r.props.hat_nummer || r.id.split(":")[1];
+                    if (byDistrict[nr]) byDistrict[nr].in_db = true;
+                }
+
+                if ((r.typ === "paper" || r.typ === "meeting") && (!r.kreis || r.kreis === "Wiesbaden")) {
+                    const text = `${r.title} ${r.props.hat_titel || ""}`.toLowerCase();
+                    districtTokensList.forEach(d => {
+                        if (d.tokens.some(tok => text.includes(tok))) {
+                            if (r.typ === "paper") byDistrict[d.nr].doc_count++;
+                            else byDistrict[d.nr].meeting_count++;
+                        }
+                    });
+                }
+
+                if (r.bundesland) {
+                    const sb = (byState[r.bundesland] ||= {
+                        body_count: 0,
+                        org_count: 0,
+                        person_count: 0,
+                        meeting_count: 0,
+                        paper_count: 0,
+                        district_count: 0,
+                        body_ids: [],
+                    });
+                    if (r.typ === "body") { sb.body_count++; sb.body_ids.push(r.id); }
+                    else if (r.typ === "organization") sb.org_count++;
+                    else if (r.typ === "person") sb.person_count++;
+                    else if (r.typ === "meeting") sb.meeting_count++;
+                    else if (r.typ === "paper") sb.paper_count++;
+                    else if (r.typ === "ortsbezirk") sb.district_count++;
+                }
+
+                if (r.bundesland && r.kreis) {
+                    const kb = (byKreis[r.kreis] ||= {
+                        state_name: r.bundesland,
+                        body_count: 0,
+                        org_count: 0,
+                        person_count: 0,
+                        meeting_count: 0,
+                        paper_count: 0,
+                        district_count: 0,
+                        body_ids: [],
+                    });
+                    if (r.typ === "body") { kb.body_count++; kb.body_ids.push(r.id); }
+                    else if (r.typ === "organization") kb.org_count++;
+                    else if (r.typ === "person") kb.person_count++;
+                    else if (r.typ === "meeting") kb.meeting_count++;
+                    else if (r.typ === "paper") kb.paper_count++;
+                    else if (r.typ === "ortsbezirk") kb.district_count++;
+                }
+
+                const agsDigits = String(r.ags || "").replace(/\D+/g, "");
+                if (agsDigits.length >= 5) {
+                    const ags8 = `${agsDigits.slice(0, 5)}000`;
+                    const ab = (byAgs[ags8] ||= {
+                        ags: ags8,
+                        kreis_ags: agsDigits.slice(0, 5),
+                        name: r.kreis || ags8,
+                        bundesland_name: r.bundesland || "",
+                        overall_maturity: "UNSCANNED",
+                        observability_score: null,
+                        layers: {},
+                        body_count: 0,
+                        org_count: 0,
+                        person_count: 0,
+                        meeting_count: 0,
+                        paper_count: 0,
+                        body_ids: [],
+                    });
+                    if (r.typ === "body") { ab.body_count++; ab.body_ids.push(r.id); }
+                    else if (r.typ === "organization") ab.org_count++;
+                    else if (r.typ === "person") ab.person_count++;
+                    else if (r.typ === "meeting") ab.meeting_count++;
+                    else if (r.typ === "paper") ab.paper_count++;
+                }
+            });
+
+            state.activeCoverage = { by_state: byState, by_kreis: byKreis, by_ags: byAgs, by_district: byDistrict };
+        }
+
+        function buildStatesLayerGeoJson() {
+            const raw = state.rawGeo.states || { type: "FeatureCollection", features: [] };
+            const byState = state.activeCoverage.by_state || {};
+
+            const features = (raw.features || []).map(feat => {
+                const p = feat.properties || {};
+                const stateName = p.name || "";
+                const cov = byState[stateName] || null;
+                const bodyCount = cov ? cov.body_count : 0;
+                const orgCount = cov ? cov.org_count : 0;
+                const personCount = cov ? cov.person_count : 0;
+                const meetingCount = cov ? cov.meeting_count : 0;
+                const paperCount = cov ? cov.paper_count : 0;
+                const districtCount = cov ? (cov.district_count || 0) : 0;
+                const docTotal = meetingCount + paperCount;
+                const entityTotal = bodyCount + orgCount + personCount + docTotal + districtCount;
+
+                let tier = "empty";
+                let fillOpacity = 0;
+                if (docTotal > 0) {
+                    tier = "active";
+                    fillOpacity = Math.min(0.46, 0.20 + Math.log10(1 + docTotal) * 0.10);
+                } else if (bodyCount > 0 || entityTotal > 0) {
+                    tier = "structure";
+                    fillOpacity = 0.20;
+                }
+
+                return {
+                    type: "Feature",
+                    properties: {
+                        name: stateName,
+                        iso_id: p.id || "",
+                        has_data: tier !== "empty",
+                        tier,
+                        fill_opacity: Number(fillOpacity.toFixed(3)),
+                        body_count: bodyCount,
+                        org_count: orgCount,
+                        person_count: personCount,
+                        meeting_count: meetingCount,
+                        paper_count: paperCount,
+                    },
+                    geometry: feat.geometry,
+                };
+            });
+
+            return { type: "FeatureCollection", features };
+        }
+
+        function classifyKreisVisual(cov, bodyCount, docTotal) {
+            const overall = (cov && cov.overall_maturity) || "UNSCANNED";
+            if (overall === "L3_OPEN_API" || docTotal > 0) {
+                return {
+                    color_tier: "l3_active",
+                    fill_opacity: Number(Math.min(0.58, 0.30 + Math.log10(1 + docTotal) * 0.11).toFixed(3)),
+                };
+            }
+            if (overall === "L2_AGGREGIERT") {
+                return { color_tier: "l2_agg", fill_opacity: 0.34 };
+            }
+            if (overall === "L1_SILO_PDF") {
+                return { color_tier: "l1_silo", fill_opacity: 0.42 };
+            }
+            if (overall === "L0_BLIND") {
+                return { color_tier: "l0_blind", fill_opacity: 0.44 };
+            }
+            if (bodyCount > 0) {
+                return { color_tier: "l2_agg", fill_opacity: 0.30 };
+            }
+            return { color_tier: "unscanned", fill_opacity: 0.14 };
+        }
+
+        function buildKreiseLayerGeoJson() {
+            const raw = state.rawGeo.kreise || { type: "FeatureCollection", features: [] };
+            const byAgs = state.activeCoverage.by_ags || {};
+            const byKreis = state.activeCoverage.by_kreis || {};
+
+            const features = (raw.features || []).map(feat => {
+                const p = feat.properties || {};
+                const canon = canonicalizeKreisFeature(p, state.rawGeo.cityCollisionNames);
+                const ags = String(p.ags || (p.kreis_ags ? `${p.kreis_ags}000` : "")).trim();
+                const cov = (ags && byAgs[ags])
+                    || (byKreis[canon.kreis] && byKreis[canon.kreis].state_name === canon.state ? byKreis[canon.kreis] : null);
+
+                const bodyCount = cov ? (cov.body_count || 0) : 0;
+                const orgCount = cov ? (cov.org_count || 0) : 0;
+                const personCount = cov ? (cov.person_count || 0) : 0;
+                const meetingCount = cov ? (cov.meeting_count || 0) : 0;
+                const paperCount = cov ? (cov.paper_count || 0) : 0;
+                const docTotal = meetingCount + paperCount;
+                const overallMaturity = (cov && cov.overall_maturity) || "UNSCANNED";
+                const score = cov && cov.observability_score !== undefined && cov.observability_score !== null
+                    ? cov.observability_score
+                    : -1;
+                const vis = classifyKreisVisual(cov, bodyCount, docTotal);
+                const hasEntities = (bodyCount + orgCount + meetingCount + paperCount) > 0;
+
+                return {
+                    type: "Feature",
+                    properties: {
+                        ags,
+                        name: p.name || canon.kreis,
+                        bez: p.bez || "",
+                        kreis_name: canon.kreis,
+                        state_name: canon.state,
+                        overall_maturity: overallMaturity,
+                        observability_score: score,
+                        color_tier: vis.color_tier,
+                        fill_opacity: vis.fill_opacity,
+                        has_entities: hasEntities,
+                        body_count: bodyCount,
+                        org_count: orgCount,
+                        person_count: personCount,
+                        meeting_count: meetingCount,
+                        paper_count: paperCount,
+                        primary_body_id: cov && cov.body_ids && cov.body_ids.length ? cov.body_ids[0] : "",
+                    },
+                    geometry: feat.geometry,
+                };
+            });
+
+            return { type: "FeatureCollection", features };
+        }
+
+        function buildDistrictsLayerGeoJson() {
+            const raw = state.rawGeo.districts || { type: "FeatureCollection", features: [] };
+            const byDistrict = state.activeCoverage.by_district || {};
+            const wiesbadenCov = (state.activeCoverage.by_ags || {})["06414000"]
+                || (state.activeCoverage.by_kreis || {})["Wiesbaden"]
+                || {};
+
+            const features = (raw.features || []).map((feat, idx) => {
+                const p = feat.properties || {};
+                const entityId = p.entity_id || `ortsbezirk:${p.nr || String(idx + 1).padStart(2, "0")}`;
+                const nr = p.nr || entityId.split(":")[1] || String(idx + 1).padStart(2, "0");
+                const cov = byDistrict[nr] || { in_db: false, doc_count: 0, meeting_count: 0 };
+                const docTotal = cov.doc_count + cov.meeting_count;
+                const hasData = Boolean(cov.in_db || docTotal > 0);
+
+                let tier = "empty";
+                let fillOpacity = 0;
+                if (docTotal > 0) {
+                    tier = "active";
+                    fillOpacity = Math.min(0.55, 0.30 + Math.log10(1 + docTotal) * 0.12);
+                } else if (cov.in_db) {
+                    tier = "structure";
+                    fillOpacity = 0.26;
+                }
+
+                return {
+                    type: "Feature",
+                    properties: {
+                        nr,
+                        name: p.name || "",
+                        entity_id: entityId,
+                        lon: p.lon,
+                        lat: p.lat,
+                        in_db: Boolean(cov.in_db),
+                        has_data: hasData,
+                        tier,
+                        fill_opacity: Number(fillOpacity.toFixed(3)),
+                        body_count: wiesbadenCov.body_count || (cov.in_db ? 1 : 0),
+                        org_count: wiesbadenCov.org_count || 0,
+                        meeting_count: cov.meeting_count,
+                        paper_count: cov.doc_count,
+                    },
+                    geometry: feat.geometry,
+                };
+            });
+
+            return { type: "FeatureCollection", features };
+        }
+
+        function sourceEntryCount(val) {
+            return Array.isArray(val) ? val.length : Number(val || 0);
+        }
+
+        function populateSourcesChecklist() {
+            const srcList = document.getElementById("sourcesFilterList");
+            srcList.innerHTML = "";
+            const sources = state.mode === "modular"
+                ? (state.payload.sources_summary || {})
+                : (state.payload.sources || {});
+            state.activeSources = new Set(Object.keys(sources));
+            state.expandedSources = new Set(
+                Object.keys(sources).filter(q => {
+                    const b = sources[q] || {};
+                    return sourceEntryCount(b.paper) + sourceEntryCount(b.meeting) > 0 || sourceEntryCount(b.body) <= 8;
+                })
+            );
+
+            Object.entries(sources).sort().forEach(([qId, byTyp]) => {
+                const total = typeof byTyp.total === "number"
+                    ? byTyp.total
+                    : Object.entries(byTyp).reduce((acc, [k, val]) => (k === "total" ? acc : acc + sourceEntryCount(val)), 0);
+                const item = document.createElement("div");
+                item.className = "toggle-item";
+                const label = document.createElement("label");
+                const cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = true;
+                cb.addEventListener("change", () => {
+                    if (cb.checked) state.activeSources.add(qId);
+                    else state.activeSources.delete(qId);
+                    state.page = 1;
+                    applyFiltersAndRender();
+                });
+
+                const span = document.createElement("span");
+                span.className = "toggle-label-text";
+                span.textContent = formatSourceShort(qId);
+                span.title = qId;
+
+                label.appendChild(cb);
+                label.appendChild(span);
+
+                const badge = document.createElement("span");
+                badge.className = "count-badge";
+                badge.textContent = total.toLocaleString("de-DE");
+
+                item.appendChild(label);
+                item.appendChild(badge);
+                srcList.appendChild(item);
+            });
+        }
+
+        function updateStatsAndBadges() {
+            const counts = { body: 0, ortsbezirk: 0, organization: 0, meeting: 0, paper: 0, verified: 0, hypothesis: 0 };
+            if (state.mode === "modular" && !state.regionFilter && state.timeRange === "all" && state.confidence.verified) {
+                const summary = state.payload.sources_summary || {};
+                state.activeSources.forEach(qId => {
+                    const s = summary[qId] || {};
+                    counts.body += Number(s.body || 0);
+                    counts.ortsbezirk += Number(s.ortsbezirk || 0);
+                    counts.organization += Number(s.organization || 0);
+                    counts.meeting += Number(s.meeting || 0);
+                    counts.paper += Number(s.paper || 0);
+                    counts.verified += Number(s.total || 0);
+                });
+            } else {
+                state.records.forEach(r => {
+                    if (!state.activeSources.has(r.quelleId)) return;
+                    if (!matchesRegionFilter(r)) return;
+
+                    if (isStatusFactual(r.status)) counts.verified++;
+                    else counts.hypothesis++;
+
+                    if (isStatusFactual(r.status) && !state.confidence.verified) return;
+                    if (!isStatusFactual(r.status) && !state.confidence.hypothesis) return;
+                    if ((r.typ === "meeting" || r.typ === "paper") && !matchesTimeFilter(r)) return;
+
+                    if (counts[r.typ] !== undefined) counts[r.typ]++;
+                });
+
+                if (state.mode === "modular" && state.regionFilter && state.regionFilter.ags && !state.loadedTerritories[state.regionFilter.ags]) {
+                    const kCov = (state.activeCoverage.by_ags || {})[state.regionFilter.ags];
+                    if (kCov) {
+                        counts.body = kCov.body_count || 0;
+                        counts.organization = kCov.org_count || 0;
+                        counts.meeting = kCov.meeting_count || 0;
+                        counts.paper = kCov.paper_count || 0;
+                    }
+                }
+            }
+
+            document.getElementById("statBodies").textContent = counts.body.toLocaleString("de-DE");
+            document.getElementById("statDistricts").textContent = counts.ortsbezirk.toLocaleString("de-DE");
+            document.getElementById("statOrgs").textContent = counts.organization.toLocaleString("de-DE");
+            document.getElementById("statMeetings").textContent = counts.meeting.toLocaleString("de-DE");
+            document.getElementById("statPapers").textContent = counts.paper.toLocaleString("de-DE");
+
+            const activeStatesCount = Object.values(state.activeCoverage.by_state || {}).filter(
+                s => s.body_count + s.org_count + s.meeting_count + s.paper_count + (s.district_count || 0) > 0
+            ).length;
+            const totalTerritories = Object.keys(state.activeCoverage.by_ags || {}).length
+                || ((state.rawGeo.kreise && state.rawGeo.kreise.features) || []).length;
+            const activeKreiseCount = Object.values(state.activeCoverage.by_ags || {}).filter(
+                k => (k.body_count || 0) > 0 || (k.overall_maturity && k.overall_maturity !== "UNSCANNED")
+            ).length || Object.values(state.activeCoverage.by_kreis || {}).filter(k => k.body_count > 0).length;
+            const activeDistrictsCount = Object.values(state.activeCoverage.by_district || {}).filter(
+                d => d.in_db || d.doc_count + d.meeting_count > 0
+            ).length;
+
+            document.getElementById("layerCountStates").textContent = `${activeStatesCount} / 16`;
+            document.getElementById("layerCountKreise").textContent = `${activeKreiseCount} / ${totalTerritories || 400}`;
+            document.getElementById("layerCountDistricts").textContent = `${activeDistrictsCount} / 26`;
+            document.getElementById("layerCountMeetings").textContent = counts.meeting;
+            document.getElementById("layerCountPapers").textContent = counts.paper;
+            document.getElementById("layerCountOrgs").textContent = counts.organization;
+            document.getElementById("countVerified").textContent = counts.verified;
+            document.getElementById("countHypothesis").textContent = counts.hypothesis;
+        }
+
+        function refreshMapSources() {
+            if (!state.map) return;
+            const sSrc = state.map.getSource("germany-states");
+            if (sSrc) sSrc.setData(buildStatesLayerGeoJson());
+            const kSrc = state.map.getSource("germany-kreise");
+            if (kSrc) kSrc.setData(buildKreiseLayerGeoJson());
+            const dSrc = state.map.getSource("wiesbaden-districts");
+            if (dSrc) dSrc.setData(buildDistrictsLayerGeoJson());
+        }
+
+        function applyFiltersAndRender() {
+            computeActiveGeoCoverage();
+            updateStatsAndBadges();
+            refreshMapSources();
+            updateMapLayerVisibility();
+
+            const q = state.search.trim().toLowerCase();
+            const hasRegion = Boolean(state.regionFilter);
+
+            const filtered = state.records.filter(r => {
+                if (!state.activeSources.has(r.quelleId)) return false;
+                if (!matchesRegionFilter(r)) return false;
+
+                if (state.mode === "modular" && r.typ === "paper" && state.records.length === 0) return false;
+                if (r.typ === "paper" && !state.layers.paper) return false;
+                if (r.typ === "meeting" && !state.layers.meeting) return false;
+                if (r.typ === "organization" && !state.layers.organization) return false;
+                if (r.typ === "ortsbezirk" && !state.layers.district) return false;
+                if (r.typ === "person" || r.typ === "file" || r.typ === "datensatz") {
+                    if (!q) return false;
+                }
+
+                // Im Dokumenten-Tab primär Drucksachen & Sitzungen; falls Region keine Dokumente hat oder gesucht wird, auch Bodies/Bezirke zeigen
+                if ((r.typ === "body" || r.typ === "ortsbezirk") && !q && !hasRegion) {
+                    return false;
+                }
+
+                if (isStatusFactual(r.status) && !state.confidence.verified) return false;
+                if (!isStatusFactual(r.status) && !state.confidence.hypothesis) return false;
+
+                if (!matchesTimeFilter(r)) return false;
+                if (q && !r.searchBlob.includes(q)) return false;
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (state.sort === "date_desc") return b.timestamp - a.timestamp || a.title.localeCompare(b.title);
+                if (state.sort === "date_asc") return a.timestamp - b.timestamp || a.title.localeCompare(b.title);
+                return a.title.localeCompare(b.title);
+            });
+
+            state.filtered = filtered;
+            renderTable();
+            renderInventoryTable();
+        }
+
+        function badgeForRecord(r) {
+            if (r.typ === "paper") {
+                if (r.papierTyp === "sitzungsvorlage") return ["Vorlage", "badge-vorlage"];
+                return ["Antrag", "badge-antrag"];
+            }
+            if (r.typ === "meeting") return ["Sitzung", "badge-sitzung"];
+            if (r.typ === "organization") return ["Gremium", "badge-gremium"];
+            if (r.typ === "body") return ["Body", "badge-body"];
+            if (r.typ === "ortsbezirk") return ["Bezirk", "badge-ortsbezirk"];
+            return [r.typ, "badge-file"];
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("dataTableBody");
+            tbody.innerHTML = "";
+
+            const total = state.filtered.length;
+            const maxPage = Math.max(1, Math.ceil(total / state.pageSize));
+            if (state.page > maxPage) state.page = maxPage;
+
+            const start = (state.page - 1) * state.pageSize;
+            const pageItems = state.filtered.slice(start, start + state.pageSize);
+
+            document.getElementById("tableTotalLabel").textContent = `(${total.toLocaleString("de-DE")})`;
+            document.getElementById("pageInfo").textContent = total === 0
+                ? "0 Einträge"
+                : `Zeige ${start + 1}–${Math.min(start + state.pageSize, total)} von ${total}`;
+            document.getElementById("pageNumbers").textContent = `${state.page} / ${maxPage}`;
+            document.getElementById("prevPageBtn").disabled = state.page <= 1;
+            document.getElementById("nextPageBtn").disabled = state.page >= maxPage;
+
+            if (pageItems.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 7;
+                td.style.color = "#64748b";
+                td.style.textAlign = "center";
+                td.style.padding = "22px";
+                td.textContent = "Keine Drucksachen oder Sitzungen für die aktuellen Filter gefunden (siehe Tab 'Bestandsaufnahme' für Basisdaten/Gremien).";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            pageItems.forEach(item => {
+                const tr = document.createElement("tr");
+                if (item.id === state.selectedId) tr.className = "selected-row";
+
+                const [badgeLabel, badgeClass] = badgeForRecord(item);
+                const dateDisplay = item.datum ? item.datum.slice(0, 10) : "—";
+                const regionDisplay = item.kreis
+                    ? `${item.kreis} (${item.bundesland || "-"})`
+                    : (item.bundesland || "—");
+
+                tr.innerHTML = `
+                    <td><span class="badge ${badgeClass}">${escapeHtml(badgeLabel)}</span></td>
+                    <td style="font-family:var(--font-mono); font-size:11.5px; color:#94a3b8;">${escapeHtml(item.ref)}</td>
+                    <td style="font-weight:500;">${escapeHtml(item.title)}</td>
+                    <td style="font-family:var(--font-mono); font-size:11.5px;">${escapeHtml(dateDisplay)}</td>
+                    <td style="color:#93c5fd; font-size:11.5px;">${escapeHtml(regionDisplay)}</td>
+                    <td style="color:#cbd5e1;">${escapeHtml(item.gremiumOrSource)}</td>
+                    <td>${renderStatusBadge(item.status)}</td>
+                `;
+
+                tr.addEventListener("click", () => {
+                    selectEntity(item.id);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderInventoryTable() {
+            const tbody = document.getElementById("inventoryTableBody");
+            tbody.innerHTML = "";
+
+            const q = state.search.trim().toLowerCase();
+            const sourceGroups = {};
+            const bodyBuckets = {};
+
+            state.records.forEach(r => {
+                if (!state.activeSources.has(r.quelleId)) return;
+                if (isStatusFactual(r.status) && !state.confidence.verified) return;
+                if (!isStatusFactual(r.status) && !state.confidence.hypothesis) return;
+                if (!matchesRegionFilter(r)) return;
+
+                const grp = (sourceGroups[r.quelleId] ||= {
+                    quelleId: r.quelleId,
+                    states: new Set(),
+                    kreise: new Set(),
+                    bodies: 0,
+                    orgs: 0,
+                    persons: 0,
+                    meetings: 0,
+                    papers: 0,
+                    bodyIds: [],
+                });
+
+                if (r.bundesland) grp.states.add(r.bundesland);
+                if (r.kreis) grp.kreise.add(r.kreis);
+
+                if (r.typ === "body") {
+                    grp.bodies++;
+                    grp.bodyIds.push(r.id);
+                } else if (r.typ === "organization") grp.orgs++;
+                else if (r.typ === "person") grp.persons++;
+                else if (r.typ === "meeting") grp.meetings++;
+                else if (r.typ === "paper") grp.papers++;
+
+                const bId = r.parentBodyId;
+                if (bId) {
+                    const bb = (bodyBuckets[bId] ||= {
+                        id: bId,
+                        quelleId: r.quelleId,
+                        name: (state.payload.entities[bId] && state.payload.entities[bId].name) || bId,
+                        bundesland: (state.payload.entities[bId] && state.payload.entities[bId].bundesland) || r.bundesland || "",
+                        kreis: (state.payload.entities[bId] && state.payload.entities[bId].kreis) || r.kreis || "",
+                        orgs: 0,
+                        persons: 0,
+                        meetings: 0,
+                        papers: 0,
+                    });
+                    if (r.typ === "organization") bb.orgs++;
+                    else if (r.typ === "person") bb.persons++;
+                    else if (r.typ === "meeting") bb.meetings++;
+                    else if (r.typ === "paper") bb.papers++;
+                }
+            });
+
+            if (state.mode === "modular" && !state.regionFilter) {
+                Object.entries(state.payload.sources_summary || {}).forEach(([qId, s]) => {
+                    if (!state.activeSources.has(qId)) return;
+                    const grp = (sourceGroups[qId] ||= {
+                        quelleId: qId,
+                        states: new Set(),
+                        kreise: new Set(),
+                        bodies: 0,
+                        orgs: 0,
+                        persons: 0,
+                        meetings: 0,
+                        papers: 0,
+                        bodyIds: [],
+                    });
+                    grp.bodies = Math.max(grp.bodies, Number(s.body || 0));
+                    grp.orgs = Math.max(grp.orgs, Number(s.organization || 0));
+                    grp.persons = Math.max(grp.persons, Number(s.person || 0));
+                    grp.meetings = Math.max(grp.meetings, Number(s.meeting || 0));
+                    grp.papers = Math.max(grp.papers, Number(s.paper || 0));
+                });
+            }
+
+            const sortedSources = Object.values(sourceGroups).sort(
+                (a, b) => (b.papers + b.meetings) - (a.papers + a.meetings) || b.bodies - a.bodies || a.quelleId.localeCompare(b.quelleId)
+            );
+
+            let visibleBodyCount = 0;
+            sortedSources.forEach(grp => {
+                const childBodies = grp.bodyIds
+                    .map(id => bodyBuckets[id])
+                    .filter(Boolean)
+                    .filter(bb => {
+                        if (!q) return true;
+                        const blob = `${bb.name} ${bb.bundesland} ${bb.kreis} ${bb.quelleId}`.toLowerCase();
+                        return blob.includes(q);
+                    })
+                    .sort((a, b) => (b.papers + b.meetings) - (a.papers + a.meetings) || b.orgs - a.orgs || a.name.localeCompare(b.name));
+
+                if (q && childBodies.length === 0 && !grp.quelleId.toLowerCase().includes(q)) {
+                    return;
+                }
+                visibleBodyCount += childBodies.length;
+
+                const isExpanded = state.expandedSources.has(grp.quelleId) || Boolean(q) || Boolean(state.regionFilter);
+                const srcTr = document.createElement("tr");
+                srcTr.className = "inv-source-row";
+
+                const statesLabel = Array.from(grp.states).slice(0, 3).join(", ") + (grp.states.size > 3 ? ` (+${grp.states.size - 3})` : "");
+                const kreiseLabel = grp.kreise.size === 1
+                    ? Array.from(grp.kreise)[0]
+                    : (grp.kreise.size > 1 ? `${grp.kreise.size} Kreise/Städte` : "—");
+
+                srcTr.innerHTML = `
+                    <td>
+                        <span style="display:inline-block; width:16px; color:var(--accent-teal); font-family:var(--font-mono);">${isExpanded ? "▾" : "▸"}</span>
+                        <span style="color:#f8fafc;">${escapeHtml(formatSourceShort(grp.quelleId))}</span>
+                        <span style="color:var(--text-muted); font-size:11px; font-family:var(--font-mono); margin-left:6px;">(${escapeHtml(grp.quelleId)})</span>
+                    </td>
+                    <td style="color:#cbd5e1; font-size:12px;">${escapeHtml(statesLabel || "—")}</td>
+                    <td style="color:#94a3b8; font-size:12px;">${escapeHtml(kreiseLabel)}</td>
+                    <td class="num-cell" style="color:var(--accent-teal);">${grp.bodies.toLocaleString("de-DE")}</td>
+                    <td class="num-cell">${grp.orgs.toLocaleString("de-DE")}</td>
+                    <td class="num-cell">${grp.persons.toLocaleString("de-DE")}</td>
+                    <td class="num-cell" style="color:${grp.meetings > 0 ? "#c4b5fd" : "var(--text-muted)"};">${grp.meetings.toLocaleString("de-DE")}</td>
+                    <td class="num-cell" style="color:${grp.papers > 0 ? "#6ee7b7" : "var(--text-muted)"};">${grp.papers.toLocaleString("de-DE")}</td>
+                    <td><span style="font-size:11px; color:var(--text-muted);">${childBodies.length} Kommunen</span></td>
+                `;
+
+                srcTr.addEventListener("click", () => {
+                    if (state.expandedSources.has(grp.quelleId)) state.expandedSources.delete(grp.quelleId);
+                    else state.expandedSources.add(grp.quelleId);
+                    renderInventoryTable();
+                });
+                tbody.appendChild(srcTr);
+
+                if (isExpanded) {
+                    childBodies.forEach(bb => {
+                        const bTr = document.createElement("tr");
+                        bTr.className = "inv-body-row" + (bb.id === state.selectedId ? " selected-row" : "");
+                        bTr.innerHTML = `
+                            <td style="padding-left: 32px;">
+                                <span class="badge badge-body" style="margin-right:6px;">BODY</span>
+                                <span>${escapeHtml(bb.name)}</span>
+                            </td>
+                            <td style="color:#cbd5e1;">${escapeHtml(bb.bundesland || "—")}</td>
+                            <td style="color:#93c5fd;">${escapeHtml(bb.kreis || "—")}</td>
+                            <td class="num-cell" style="color:var(--text-muted);">1</td>
+                            <td class="num-cell">${bb.orgs.toLocaleString("de-DE")}</td>
+                            <td class="num-cell">${bb.persons.toLocaleString("de-DE")}</td>
+                            <td class="num-cell" style="color:${bb.meetings > 0 ? "#c4b5fd" : "var(--text-muted)"};">${bb.meetings.toLocaleString("de-DE")}</td>
+                            <td class="num-cell" style="color:${bb.papers > 0 ? "#6ee7b7" : "var(--text-muted)"};">${bb.papers.toLocaleString("de-DE")}</td>
+                            <td>
+                                ${bb.kreis && bb.bundesland
+                                    ? `<button class="btn btn-sm inv-filter-btn">Kreis filtern</button>`
+                                    : `<span style="color:var(--text-muted); font-size:11px;">—</span>`}
+                            </td>
+                        `;
+                        bTr.addEventListener("click", e => {
+                            if (e.target.closest(".inv-filter-btn")) {
+                                const bEnt = state.payload.entities[bb.id] || {};
+                                const bAgs = normalizeAgs8(bEnt.ags);
+                                setRegionFilter({
+                                    level: "kreis",
+                                    ags: bAgs || undefined,
+                                    state: bb.bundesland,
+                                    kreis: bb.kreis,
+                                    label: bAgs ? `Kreis/Kommune: ${bb.kreis} (${bAgs})` : `Kreis/Kommune: ${bb.kreis}`,
+                                });
+                                focusKreisOnMap(bb.bundesland, bb.kreis);
+                                selectEntity(bb.id);
+                                return;
+                            }
+                            selectEntity(bb.id);
+                        });
+                        tbody.appendChild(bTr);
+                    });
+                }
+            });
+
+            if (state.mode === "modular" && !state.regionFilter) {
+                const tFiles = state.payload.territory_files || {};
+                const unloadedActive = Object.values(state.activeCoverage.by_ags || {})
+                    .filter(k => {
+                        if (!tFiles[k.ags] || state.loadedTerritories[k.ags]) return false;
+                        const total = (k.body_count || 0) + (k.org_count || 0) + (k.person_count || 0) + (k.meeting_count || 0) + (k.paper_count || 0);
+                        if (total === 0) return false;
+                        if (!q) return true;
+                        const blob = `${k.name || ""} ${k.bundesland_name || ""} ${k.ags || ""}`.toLowerCase();
+                        return blob.includes(q);
+                    })
+                    .sort((a, b) => ((b.meeting_count || 0) + (b.paper_count || 0)) - ((a.meeting_count || 0) + (a.paper_count || 0)) || String(a.name || "").localeCompare(String(b.name || "")));
+
+                if (unloadedActive.length > 0) {
+                    const hdrTr = document.createElement("tr");
+                    hdrTr.className = "inv-source-row";
+                    hdrTr.innerHTML = `
+                        <td colspan="9" style="color:var(--accent-teal);">
+                            ▾ Aktive Kreise / Städte im Modular-Index (${unloadedActive.length} noch nicht nachgeladen)
+                        </td>
+                    `;
+                    tbody.appendChild(hdrTr);
+                    unloadedActive.forEach(k => {
+                        const kTr = document.createElement("tr");
+                        kTr.className = "inv-body-row";
+                        kTr.innerHTML = `
+                            <td style="padding-left: 32px;">
+                                <span class="badge badge-body" style="margin-right:6px;">AGS ${escapeHtml(k.ags)}</span>
+                                <span>${escapeHtml(k.name || k.ags)}</span>
+                            </td>
+                            <td style="color:#cbd5e1;">${escapeHtml(k.bundesland_name || "—")}</td>
+                            <td style="color:#93c5fd;">${escapeHtml(k.name || "—")}</td>
+                            <td class="num-cell" style="color:var(--text-muted);">${(k.body_count || 0).toLocaleString("de-DE")}</td>
+                            <td class="num-cell">${(k.org_count || 0).toLocaleString("de-DE")}</td>
+                            <td class="num-cell">${(k.person_count || 0).toLocaleString("de-DE")}</td>
+                            <td class="num-cell" style="color:${k.meeting_count > 0 ? "#c4b5fd" : "var(--text-muted)"};">${(k.meeting_count || 0).toLocaleString("de-DE")}</td>
+                            <td class="num-cell" style="color:${k.paper_count > 0 ? "#6ee7b7" : "var(--text-muted)"};">${(k.paper_count || 0).toLocaleString("de-DE")}</td>
+                            <td><button class="btn btn-sm btn-accent inv-load-ags-btn">Gebiet laden &amp; filtern</button></td>
+                        `;
+                        kTr.querySelector(".inv-load-ags-btn").addEventListener("click", () => {
+                            setRegionFilter({
+                                level: "kreis",
+                                ags: k.ags,
+                                state: k.bundesland_name,
+                                kreis: k.name,
+                                label: `Kreis/Kommune: ${k.name || k.ags} (${k.ags})`,
+                            });
+                            focusKreisOnMap(k.bundesland_name, k.name);
+                        });
+                        tbody.appendChild(kTr);
+                    });
+                }
+            }
+
+            document.getElementById("inventoryTotalLabel").textContent =
+                `(${visibleBodyCount.toLocaleString("de-DE")} Kommunen / ${sortedSources.length} Quellen)`;
+
+            if (sortedSources.length === 0) {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td colspan="9" style="text-align:center; padding:22px; color:#64748b;">Keine Quellen oder Kommunen für die aktuellen Filter gefunden.</td>`;
+                tbody.appendChild(tr);
+            }
+        }
+
+        function collectConnectedNodes(entityId) {
+            const entities = state.payload.entities || {};
+            const nodes = [];
+            const seen = new Set([entityId]);
+
+            function addNode(id, relation) {
+                if (!id || seen.has(id) || !entities[id]) return;
+                seen.add(id);
+                nodes.push({ id, relation, entity: entities[id] });
+            }
+
+            const ent = entities[entityId];
+            if (!ent) return nodes;
+
+            if (ent.typ === "paper") {
+                ((state.payload.paper_to_originators || {})[entityId] || []).forEach(oId => addNode(oId, "eingebracht von"));
+                (state.reverseMeetingsForPaper[entityId] || []).forEach(mId => {
+                    addNode(mId, "behandelt in");
+                    (state.reverseOrgsForMeeting[mId] || []).forEach(orgId => addNode(orgId, "Gremium"));
+                });
+            } else if (ent.typ === "meeting") {
+                (state.reverseOrgsForMeeting[entityId] || []).forEach(oId => addNode(oId, "veranstaltet von"));
+                ((state.payload.meeting_to_papers || {})[entityId] || []).slice(0, 5).forEach(pId => addNode(pId, "Drucksache"));
+            } else if (ent.typ === "organization") {
+                (state.reverseBodyForOrg[entityId] || []).forEach(bId => addNode(bId, "teil von"));
+                ((state.payload.org_to_meetings || {})[entityId] || []).slice(0, 4).forEach(mId => addNode(mId, "Sitzung"));
+                ((state.payload.org_to_persons || {})[entityId] || []).slice(0, 4).forEach(pId => addNode(pId, "Mitglied"));
+            } else if (ent.typ === "body") {
+                ((state.payload.body_to_orgs || {})[entityId] || []).slice(0, 6).forEach(oId => addNode(oId, "Gremium"));
+            } else if (ent.typ === "ortsbezirk") {
+                if (entities["body:wiesbaden"]) addNode("body:wiesbaden", "teil von");
+            } else if (ent.typ === "person") {
+                Object.entries(state.payload.org_to_persons || {}).forEach(([orgId, personIds]) => {
+                    if (personIds.includes(entityId)) addNode(orgId, "Mitglied in");
+                });
+            }
+
+            const text = `${ent.name || ""} ${(ent.props && ent.props.hat_titel) || ""}`.toLowerCase();
+            ((state.rawGeo.districts && state.rawGeo.districts.features) || []).forEach(f => {
+                const p = f.properties || {};
+                const key = `ortsbezirk:${p.nr}`;
+                const mainToken = String(p.name || "").split(",")[0].toLowerCase();
+                if (mainToken.length > 3 && entities[key] && text.includes(mainToken)) {
+                    addNode(key, "Ortsbezirk");
+                }
+            });
+
+            return nodes.slice(0, 7);
+        }
+
+        function renderRelationGraph(centerId, centerEntity) {
+            const svg = document.getElementById("relationGraph");
+            if (!svg) return;
+            const neighbors = collectConnectedNodes(centerId);
+            const width = 320;
+            const height = 210;
+            const cx = width / 2;
+            const cy = height / 2;
+
+            const typeColor = {
+                paper: "#10b981",
+                meeting: "#a78bfa",
+                organization: "#f59e0b",
+                body: "#2dd4bf",
+                person: "#38bdf8",
+                ortsbezirk: "#fb7185",
+                file: "#94a3b8",
+            };
+
+            let html = `<line x1="0" y1="${cy}" x2="${width}" y2="${cy}" stroke="#142033" stroke-dasharray="3,3" />`;
+            html += `<line x1="${cx}" y1="0" x2="${cx}" y2="${height}" stroke="#142033" stroke-dasharray="3,3" />`;
+
+            neighbors.forEach((n, idx) => {
+                const angle = (Math.PI * 2 * idx) / Math.max(1, neighbors.length) - Math.PI / 2;
+                const nx = cx + Math.cos(angle) * 108;
+                const ny = cy + Math.sin(angle) * 72;
+                const col = typeColor[n.entity.typ] || "#94a3b8";
+                const shortLabel = (n.entity.name || n.id).slice(0, 18);
+
+                html += `
+                    <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#2a3f5f" stroke-width="1.5" />
+                    <text x="${(cx + nx) / 2}" y="${(cy + ny) / 2 - 4}" fill="#64748b" font-size="9" text-anchor="middle">${escapeHtml(n.relation)}</text>
+                    <g class="graph-node" data-node-id="${escapeHtml(n.id)}">
+                        <circle cx="${nx}" cy="${ny}" r="14" fill="#0c1320" stroke="${col}" stroke-width="2" />
+                        <text x="${nx}" y="${ny + 3}" fill="${col}" font-size="9" font-weight="700" text-anchor="middle">${escapeHtml((n.entity.typ || "?").slice(0, 3).toUpperCase())}</text>
+                        <text x="${nx}" y="${ny + 24}" fill="#cbd5e1" font-size="9.5" text-anchor="middle">${escapeHtml(shortLabel)}</text>
+                    </g>
+                `;
+            });
+
+            const centerColor = typeColor[centerEntity.typ] || "#10b981";
+            html += `
+                <circle cx="${cx}" cy="${cy}" r="20" fill="#111a2b" stroke="${centerColor}" stroke-width="2.5" />
+                <text x="${cx}" y="${cy + 3}" fill="#ffffff" font-size="9.5" font-weight="700" text-anchor="middle">${escapeHtml((centerEntity.typ || "").slice(0, 5).toUpperCase())}</text>
+            `;
+
+            svg.innerHTML = html;
+            svg.querySelectorAll(".graph-node").forEach(g => {
+                g.addEventListener("click", () => {
+                    selectEntity(g.dataset.nodeId);
+                });
+            });
+        }
+
+        function selectEntity(entityId) {
+            const entities = state.payload.entities || {};
+            const ent = entities[entityId];
+            if (!ent) return;
+
+            if (state.mode === "modular") {
+                const ags8 = normalizeAgs8(ent.ags);
+                if (ags8 && (state.payload.territory_files || {})[ags8] && !state.loadedTerritories[ags8]) {
+                    loadTerritory(ags8).then(loaded => {
+                        if (loaded && state.selectedId === entityId) {
+                            selectEntity(entityId);
+                            applyFiltersAndRender();
+                        }
+                    });
+                }
+            }
+
+            state.selectedId = entityId;
+            renderTable();
+            if (state.activeTab === "inventory") renderInventoryTable();
+
+            const props = ent.props || {};
+            const badge = document.getElementById("inspectorTypeBadge");
+            badge.textContent = (ent.typ || "objekt").toUpperCase();
+
+            const isHttpEntity = entityId.startsWith("http://") || entityId.startsWith("https://");
+            const extUrl = isHttpEntity ? entityId : (props.hat_url || null);
+            const rawSourceUrl = ent.source_url || null;
+            const sourceUrlHtml = rawSourceUrl
+                ? (rawSourceUrl.startsWith("http://") || rawSourceUrl.startsWith("https://")
+                    ? `<a href="${escapeHtml(rawSourceUrl)}" target="_blank">${escapeHtml(rawSourceUrl)} ↗</a>`
+                    : escapeHtml(rawSourceUrl))
+                : "-";
+
+            const originators = ((state.payload.paper_to_originators || {})[entityId] || [])
+                .map(id => (entities[id] ? entities[id].name : id));
+
+            const consultations = (state.reverseMeetingsForPaper[entityId] || [])
+                .map(id => (entities[id] ? entities[id].name : id));
+
+            const isVerified = ent.status === "verified";
+            const inspector = document.getElementById("inspectorBody");
+
+            const rows = [
+                ["ID", extUrl ? `<a href="${escapeHtml(extUrl)}" target="_blank">${escapeHtml(entityId)} ↗</a>` : escapeHtml(entityId)],
+                ["Quelle", escapeHtml(ent.quelle_id || "-")],
+                ["Quell-URL", sourceUrlHtml],
+                ["AGS", escapeHtml(ent.ags || props.hat_ags || "-")],
+                ["Bundesland", escapeHtml(ent.bundesland || "-")],
+                ["Kreis", escapeHtml(ent.kreis || "-")],
+                ["Datum", escapeHtml(props.hat_datum || "-")],
+                ["Referenz", escapeHtml(props.hat_referenz || props.hat_nummer || "-")],
+                ["Einbringer", escapeHtml(originators.length ? originators.join(", ") : "-")],
+                ["Beratungen", escapeHtml(consultations.length ? consultations.join(", ") : "-")],
+            ];
+
+            Object.entries(props).forEach(([k, v]) => {
+                if (["hat_datum", "hat_referenz", "hat_nummer", "hat_name", "hat_titel"].includes(k)) return;
+                const sVal = String(v);
+                const valHtml = sVal.startsWith("http://") || sVal.startsWith("https://")
+                    ? `<a href="${escapeHtml(sVal)}" target="_blank">${escapeHtml(sVal)} ↗</a>`
+                    : escapeHtml(sVal);
+                rows.push([k, valHtml]);
+            });
+
+            inspector.innerHTML = `
+                <h3 class="inspector-title">${escapeHtml(props.hat_titel || ent.name || entityId)}</h3>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    ${renderStatusBadge(ent.status)}
+                    ${isHttpEntity ? `<button class="btn btn-sm" id="liveFetchBtn">Live OParl JSON</button>` : ""}
+                </div>
+                <div class="kv-grid">
+                    ${rows.map(([k, v]) => `<div class="kv-key">${escapeHtml(k)}</div><div class="kv-val">${v}</div>`).join("")}
+                </div>
+                <div id="liveJsonStatus" style="font-size:11px; color:var(--text-muted);"></div>
+                <div class="graph-box">
+                    <div class="graph-title">Beziehungsgraph (Klick auf Knoten)</div>
+                    <svg id="relationGraph" viewBox="0 0 320 210"></svg>
+                </div>
+            `;
+
+            renderRelationGraph(entityId, ent);
+
+            const liveBtn = document.getElementById("liveFetchBtn");
+            if (liveBtn) {
+                liveBtn.addEventListener("click", async () => {
+                    const statusEl = document.getElementById("liveJsonStatus");
+                    statusEl.textContent = "Lade Live-JSON...";
+                    try {
+                        const res = await fetch(entityId);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const liveData = await res.json();
+                        statusEl.style.color = "#6ee7b7";
+                        statusEl.textContent = `Live-Objekt geladen (${Object.keys(liveData).length} Felder).`;
+                    } catch (err) {
+                        statusEl.style.color = "#fcd34d";
+                        statusEl.textContent = `Direktabruf nicht möglich (${err.message}).`;
+                    }
+                });
+            }
+        }
+
+        function renderTerritoryCoverageInspector(rf, kCov) {
+            const inspector = document.getElementById("inspectorBody");
+            if (!inspector) return;
+            const badge = document.getElementById("inspectorTypeBadge");
+            if (badge) badge.textContent = "GEBIET";
+            const overall = (kCov && kCov.overall_maturity) || "UNSCANNED";
+            const matMeta = MATURITY_BADGE_MAP[overall] || MATURITY_BADGE_MAP.UNSCANNED;
+            const layers = (kCov && kCov.layers) || {};
+            const layerRowsHtml = CORE_OBS_LAYERS.map(([layerKey, layerLabel]) => {
+                const lInfo = layers[layerKey] || { maturity: "UNSCANNED" };
+                const lMeta = MATURITY_BADGE_MAP[lInfo.maturity] || MATURITY_BADGE_MAP.UNSCANNED;
+                const vendorSuffix = lInfo.vendor_system ? ` · ${escapeHtml(lInfo.vendor_system)}` : "";
+                const gapSuffix = lInfo.gap_reason ? `<div style="font-size:10px; color:#fdba74; margin-top:2px;">${escapeHtml(lInfo.gap_reason)}</div>` : "";
+                return `
+                    <div style="padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-family:var(--font-mono); font-size:11px; color:#cbd5e1;">${escapeHtml(layerLabel)}${vendorSuffix}</span>
+                            <span class="mat-badge ${lMeta.cls}">${escapeHtml(lMeta.label)}</span>
+                        </div>
+                        ${gapSuffix}
+                    </div>
+                `;
+            }).join("");
+
+            inspector.innerHTML = `
+                <h3 class="inspector-title">${escapeHtml(rf.label || (kCov && kCov.name) || rf.kreis || "Gebiet")}</h3>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                    <span class="mat-badge ${matMeta.cls}">${escapeHtml(matMeta.label)}</span>
+                    <span style="font-family:var(--font-mono); font-size:11px; color:#94a3b8;">Score: ${kCov && kCov.observability_score !== undefined ? kCov.observability_score : "—"}/100</span>
+                </div>
+                <div style="font-size:11.5px; color:#94a3b8; margin-bottom:12px;">
+                    AGS: <span style="font-family:var(--font-mono); color:#f8fafc;">${escapeHtml(rf.ags || (kCov && kCov.ags) || "—")}</span> · Bundesland: <span style="color:#f8fafc;">${escapeHtml(rf.state || (kCov && kCov.bundesland_name) || "—")}</span>
+                </div>
+                <div style="background:rgba(6,10,17,0.55); border:1px solid var(--border); border-radius:6px; padding:8px 10px; margin-bottom:12px;">
+                    <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:6px; text-transform:uppercase;">Observability-Schichten</div>
+                    ${layerRowsHtml}
+                </div>
+                <div class="popup-counts" style="margin-bottom:12px;">
+                    <span>Körperschaften: <b>${(kCov && kCov.body_count) || 0}</b></span>
+                    <span>Gremien: <b>${(kCov && kCov.org_count) || 0}</b></span>
+                    <span>Sitzungen: <b>${(kCov && kCov.meeting_count) || 0}</b></span>
+                    <span>Drucksachen: <b>${(kCov && kCov.paper_count) || 0}</b></span>
+                </div>
+            `;
+        }
+
+        async function setRegionFilter(rf) {
+            state.regionFilter = rf;
+            document.getElementById("regionFilterLabel").innerHTML = `<b>${escapeHtml(rf.label)}</b>`;
+            document.getElementById("regionFilterPill").classList.add("visible");
+            state.page = 1;
+            applyFiltersAndRender();
+
+            if (state.mode === "modular") {
+                if (rf.level === "kreis" && rf.ags) {
+                    await loadTerritory(rf.ags);
+                    applyFiltersAndRender();
+                } else if (rf.level === "ortsbezirk") {
+                    await loadTerritory("06414000");
+                    applyFiltersAndRender();
+                } else if (rf.level === "state") {
+                    const byAgs = (state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {};
+                    const tFiles = state.payload.territory_files || {};
+                    const agsList = Object.entries(byAgs)
+                        .filter(([ags, cov]) => cov.bundesland_name === rf.state && tFiles[ags])
+                        .map(([ags]) => ags);
+                    if (agsList.length > 0) {
+                        await Promise.all(agsList.map(ags => loadTerritory(ags)));
+                        applyFiltersAndRender();
+                    }
+                }
+            }
+
+            if (state.filtered.length > 0) {
+                selectEntity(state.filtered[0].id);
+            } else if (rf.level === "ortsbezirk" && state.payload.entities[`ortsbezirk:${rf.nr}`]) {
+                selectEntity(`ortsbezirk:${rf.nr}`);
+            } else if (rf.level === "kreis") {
+                const kCov = (rf.ags && (state.activeCoverage.by_ags || {})[rf.ags])
+                    || (state.activeCoverage.by_kreis || {})[rf.kreis];
+                if (kCov && kCov.body_ids && kCov.body_ids.length && state.payload.entities[kCov.body_ids[0]]) {
+                    selectEntity(kCov.body_ids[0]);
+                } else if (kCov) {
+                    renderTerritoryCoverageInspector(rf, kCov);
+                }
+            } else if (rf.level === "state") {
+                const sCov = (state.activeCoverage.by_state || {})[rf.state];
+                if (sCov && sCov.body_ids && sCov.body_ids.length && state.payload.entities[sCov.body_ids[0]]) {
+                    selectEntity(sCov.body_ids[0]);
+                }
+            }
+        }
+
+        function clearRegionFilter() {
+            state.regionFilter = null;
+            document.getElementById("regionFilterPill").classList.remove("visible");
+            state.page = 1;
+            applyFiltersAndRender();
+        }
+
+        function focusStateOnMap(stateName) {
+            if (!state.map || !state.rawGeo.states) return;
+            const feat = (state.rawGeo.states.features || []).find(f => (f.properties || {}).name === stateName);
+            if (!feat) return;
+            const bbox = computeGeometryBbox(feat.geometry);
+            if (bbox) {
+                state.map.fitBounds(bbox, { padding: 48, minZoom: 6.5, maxZoom: 9.2, duration: 900 });
+            }
+        }
+
+        function focusKreisOnMap(stateName, kreisName) {
+            if (!state.map || !state.rawGeo.kreise) return;
+            const matching = (state.rawGeo.kreise.features || []).filter(f => {
+                const c = canonicalizeKreisFeature(f.properties || {}, state.rawGeo.cityCollisionNames);
+                return c.state === stateName && c.kreis === kreisName;
+            });
+            const bbox = mergeBboxes(matching.map(f => computeGeometryBbox(f.geometry)));
+            if (bbox) {
+                state.map.fitBounds(bbox, { padding: 55, maxZoom: kreisName === "Wiesbaden" ? 11.2 : 9.8, duration: 900 });
+            }
+        }
+
+        function focusActiveStatesOnMap() {
+            if (!state.map || !state.rawGeo.kreise) return;
+            const byAgs = state.activeCoverage.by_ags || {};
+            const byKreis = state.activeCoverage.by_kreis || {};
+            const bboxes = (state.rawGeo.kreise.features || [])
+                .filter(f => {
+                    const p = f.properties || {};
+                    const ags = String(p.ags || (p.kreis_ags ? `${p.kreis_ags}000` : "")).trim();
+                    const canon = canonicalizeKreisFeature(p, state.rawGeo.cityCollisionNames);
+                    const cov = (ags && byAgs[ags])
+                        || (byKreis[canon.kreis] && byKreis[canon.kreis].state_name === canon.state ? byKreis[canon.kreis] : null);
+                    if (!cov) return false;
+                    const overall = cov.overall_maturity || "UNSCANNED";
+                    const hasEntities = (cov.body_count || 0) + (cov.meeting_count || 0) + (cov.paper_count || 0) > 0;
+                    return overall !== "UNSCANNED" || hasEntities;
+                })
+                .map(f => computeGeometryBbox(f.geometry));
+            const merged = mergeBboxes(bboxes);
+            if (merged) {
+                state.map.fitBounds(merged, { padding: 38, maxZoom: 7.5, duration: 850 });
+            } else {
+                state.map.flyTo(GERMANY_VIEW);
+            }
+        }
+
+        function getTerritoryCatalog() {
+            const catalog = new Map();
+            const byAgs = (state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {};
+            Object.entries(byAgs).forEach(([ags, cov]) => {
+                if (!ags) return;
+                catalog.set(ags, {
+                    ags,
+                    kreis_ags: String(cov.kreis_ags || ags.slice(0, 5)),
+                    name: String(cov.name || ags).trim(),
+                    state: String(cov.bundesland_name || "").trim(),
+                    lat: cov.lat,
+                    lon: cov.lon,
+                });
+            });
+            ((state.rawGeo.kreise && state.rawGeo.kreise.features) || []).forEach(feat => {
+                const p = feat.properties || {};
+                const ags = String(p.ags || (p.kreis_ags ? `${p.kreis_ags}000` : "")).trim();
+                if (!ags || catalog.has(ags)) return;
+                const canon = canonicalizeKreisFeature(p, state.rawGeo.cityCollisionNames);
+                catalog.set(ags, {
+                    ags,
+                    kreis_ags: ags.slice(0, 5),
+                    name: String(p.name || canon.kreis || ags).trim(),
+                    state: canon.state || "",
+                    lat: p.lat,
+                    lon: p.lon,
+                });
+            });
+            return Array.from(catalog.values()).sort((a, b) => a.name.localeCompare(b.name, "de"));
+        }
+
+        function populateKreisJumpList() {
+            const listEl = document.getElementById("kreisJumpList");
+            if (!listEl) return;
+            listEl.innerHTML = "";
+            getTerritoryCatalog().forEach(entry => {
+                const opt = document.createElement("option");
+                opt.value = `${entry.name} — ${entry.ags}${entry.state ? ` (${entry.state})` : ""}`;
+                listEl.appendChild(opt);
+            });
+        }
+
+        function findTerritoryMatch(rawQuery) {
+            const q = String(rawQuery || "").trim();
+            if (!q) return null;
+            const catalog = getTerritoryCatalog();
+            if (!catalog.length) return null;
+
+            const digitsMatch = q.match(/\b(\d{5}|\d{8})\b/);
+            if (digitsMatch) {
+                const digits = digitsMatch[1];
+                const ags8 = digits.length === 5 ? `${digits}000` : digits;
+                const byCode = catalog.find(t => t.ags === ags8 || t.kreis_ags === digits.slice(0, 5));
+                if (byCode) return byCode;
+            }
+
+            const cleanedName = q.split("—")[0].replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+            if (!cleanedName || cleanedName.length < 3) return null;
+
+            return catalog.find(t => t.name.toLowerCase() === cleanedName)
+                || catalog.find(t => t.name.toLowerCase().startsWith(cleanedName))
+                || catalog.find(t => t.name.toLowerCase().includes(cleanedName))
+                || null;
+        }
+
+        function buildKreisPopupDom(p) {
+            const cov = (state.activeCoverage.by_ags || {})[p.ags] || {};
+            const layers = cov.layers || {};
+            const overall = cov.overall_maturity || p.overall_maturity || "UNSCANNED";
+            const matMeta = MATURITY_BADGE_MAP[overall] || MATURITY_BADGE_MAP.UNSCANNED;
+            const scoreVal = cov.observability_score !== undefined && cov.observability_score !== null
+                ? cov.observability_score
+                : (Number(p.observability_score) >= 0 ? Number(p.observability_score) : null);
+            const bodyCount = p.body_count !== undefined ? p.body_count : (cov.body_count || 0);
+            const orgCount = p.org_count !== undefined ? p.org_count : (cov.org_count || 0);
+            const meetingCount = p.meeting_count !== undefined ? p.meeting_count : (cov.meeting_count || 0);
+            const paperCount = p.paper_count !== undefined ? p.paper_count : (cov.paper_count || 0);
+            const hasEntities = p.has_entities === true
+                || p.has_entities === "true"
+                || (bodyCount + orgCount + meetingCount + paperCount) > 0;
+            const isWiesbaden = p.ags === "06414000" || p.kreis_name === "Wiesbaden";
+
+            const layerRowsHtml = CORE_OBS_LAYERS.map(([layerKey, layerLabel]) => {
+                const lInfo = layers[layerKey] || { maturity: "UNSCANNED" };
+                const lMeta = MATURITY_BADGE_MAP[lInfo.maturity] || MATURITY_BADGE_MAP.UNSCANNED;
+                const vendorSuffix = lInfo.vendor_system ? ` · ${escapeHtml(lInfo.vendor_system)}` : "";
+                return `
+                    <div class="popup-layer-row">
+                        <span class="popup-layer-name">${escapeHtml(layerLabel)}${vendorSuffix}</span>
+                        <span class="mat-badge ${lMeta.cls}">${escapeHtml(lMeta.label)}</span>
+                    </div>
+                `;
+            }).join("");
+
+            const gapReasons = CORE_OBS_LAYERS
+                .map(([lk]) => (layers[lk] && layers[lk].gap_reason ? layers[lk].gap_reason : null))
+                .filter(Boolean);
+
+            let noticeHtml = "";
+            if (overall === "L0_BLIND" || overall === "L1_SILO_PDF") {
+                const detail = gapReasons.length ? `: ${escapeHtml(gapReasons[0])}` : "";
+                noticeHtml = `<div class="popup-notice" style="border-color:rgba(249,115,22,0.45); color:#fdba74;">Observability-Lücke${detail}</div>`;
+            } else if (overall === "UNSCANNED" && !hasEntities) {
+                noticeHtml = `<div class="popup-notice">Noch nicht geprüft (UNSCANNED)</div>`;
+            }
+
+            const stateName = p.state_name || cov.bundesland_name || "";
+            const kreisName = p.kreis_name || p.name || cov.name || p.ags;
+
+            const popupEl = document.createElement("div");
+            popupEl.innerHTML = `
+                <div class="popup-title">${escapeHtml(p.name || kreisName)}${p.bez ? ` <span style="font-weight:400; color:#94a3b8; font-size:11px;">(${escapeHtml(p.bez)})</span>` : ""}</div>
+                <div class="popup-sub">AGS ${escapeHtml(p.ags || "-")} · ${escapeHtml(stateName)}</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                    <span class="mat-badge ${matMeta.cls}">${escapeHtml(matMeta.label)}</span>
+                    <span style="font-family:var(--font-mono); font-size:11px; color:#94a3b8;">Score: ${scoreVal !== null ? `${scoreVal}/100` : "—"}</span>
+                </div>
+                <div class="popup-layers">${layerRowsHtml}</div>
+                <div class="popup-counts">
+                    <span>Körperschaften: <b>${bodyCount}</b></span>
+                    <span>Gremien: <b>${orgCount}</b></span>
+                    <span>Sitzungen: <b>${meetingCount}</b></span>
+                    <span>Drucksachen: <b>${paperCount}</b></span>
+                </div>
+                <div class="popup-actions">
+                    ${hasEntities ? `<button class="btn btn-sm btn-accent" id="popupApplyBtn">✓ Für Suche übernehmen</button>` : ""}
+                    ${isWiesbaden ? `<button class="btn btn-sm" id="popupZoomWiBtn">Ortsbezirke</button>` : ""}
+                </div>
+                ${noticeHtml}
+            `;
+
+            const applyBtn = popupEl.querySelector("#popupApplyBtn");
+            if (applyBtn) {
+                applyBtn.addEventListener("click", () => {
+                    setRegionFilter({
+                        level: "kreis",
+                        ags: p.ags,
+                        state: stateName,
+                        kreis: kreisName,
+                        label: `Kreis/Kommune: ${p.name || kreisName} (${p.ags})`,
+                    });
+                    if (state.popup) state.popup.remove();
+                });
+            }
+            const wiBtn = popupEl.querySelector("#popupZoomWiBtn");
+            if (wiBtn) {
+                wiBtn.addEventListener("click", () => {
+                    if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
+                        loadTerritory("06414000").then(loaded => {
+                            if (loaded) applyFiltersAndRender();
+                        });
+                    }
+                    if (state.map) state.map.flyTo(WIESBADEN_VIEW);
+                    if (state.popup) state.popup.remove();
+                });
+            }
+            return popupEl;
+        }
+
+        function openKreisPopup(p, lngLat) {
+            if (!state.map) return;
+            if (state.popup) state.popup.remove();
+            const popupEl = buildKreisPopupDom(p);
+            state.popup = new maplibregl.Popup({ maxWidth: "320px", offset: 12 })
+                .setLngLat(lngLat)
+                .setDOMContent(popupEl)
+                .addTo(state.map);
+        }
+
+        function jumpToTerritoryByAgs(ags, { openPopup = true } = {}) {
+            if (!state.map) return false;
+            const normAgs = normalizeAgs8(ags) || String(ags || "").trim();
+            if (!normAgs) return false;
+
+            const matching = ((state.rawGeo.kreise && state.rawGeo.kreise.features) || []).filter(f => {
+                const fp = f.properties || {};
+                const fAgs = normalizeAgs8(fp.ags || fp.kreis_ags);
+                return fAgs === normAgs;
+            });
+
+            const cov = (state.activeCoverage.by_ags || {})[normAgs]
+                || ((state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {})[normAgs]
+                || {};
+
+            const bbox = mergeBboxes(matching.map(f => computeGeometryBbox(f.geometry)));
+            let centerLngLat = null;
+            if (bbox) {
+                centerLngLat = [(bbox[0][0] + bbox[1][0]) / 2, (bbox[0][1] + bbox[1][1]) / 2];
+                state.map.fitBounds(bbox, { padding: 60, maxZoom: 10.5, duration: 750 });
+            } else if (typeof cov.lon === "number" && typeof cov.lat === "number") {
+                centerLngLat = [cov.lon, cov.lat];
+                state.map.flyTo({ center: centerLngLat, zoom: 10, duration: 750 });
+            } else {
+                return false;
+            }
+
+            if (openPopup && centerLngLat) {
+                const rawProps = matching[0] ? (matching[0].properties || {}) : {};
+                const canon = canonicalizeKreisFeature(rawProps, state.rawGeo.cityCollisionNames);
+                const props = {
+                    ags: normAgs,
+                    name: rawProps.name || cov.name || canon.kreis || normAgs,
+                    bez: rawProps.bez || cov.bez || "",
+                    kreis_name: canon.kreis || cov.name || normAgs,
+                    state_name: canon.state || cov.bundesland_name || "",
+                    overall_maturity: cov.overall_maturity || "UNSCANNED",
+                    observability_score: cov.observability_score,
+                    body_count: cov.body_count || 0,
+                    org_count: cov.org_count || 0,
+                    meeting_count: cov.meeting_count || 0,
+                    paper_count: cov.paper_count || 0,
+                };
+                openKreisPopup(props, centerLngLat);
+            }
+            return true;
+        }
+
+        function clearHoveredFeature() {
+            if (state.map && state.hoveredFeature) {
+                try {
+                    state.map.setFeatureState(state.hoveredFeature, { hover: false });
+                } catch (_) { /* ignore */ }
+            }
+            state.hoveredFeature = null;
+        }
+
+        function updateZoomBadge() {
+            if (!state.map) return;
+            const z = state.map.getZoom();
+            let activeLevel = "Deutschland (400 Kreise)";
+            if (z >= 10.8 && state.layers.district) activeLevel = "Ortsbezirke (Wiesbaden)";
+            else if (!state.layers.kreise && state.layers.states) activeLevel = "Bundesländer";
+            document.getElementById("zoomLevelBadge").textContent = `Zoom ${z.toFixed(1)} · ${activeLevel}`;
+        }
+
+        async function resolveMapStyle() {
+            const cartoStyleUrl = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+            const offlineStyle = {
+                version: 8,
+                sources: {},
+                layers: [{ id: "background", type: "background", paint: { "background-color": "#0b1120" } }],
+            };
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3000);
+            try {
+                const res = await fetch(cartoStyleUrl, { signal: controller.signal, cache: "no-store" });
+                if (res.ok) {
+                    return { style: cartoStyleUrl, offline: false };
+                }
+            } catch (_) {
+                // Fallback auf lokalen Dark-Vektor-Style direkt vor Map-Init
+            } finally {
+                clearTimeout(timer);
+            }
+            return { style: offlineStyle, offline: true };
+        }
+
+        async function initMap() {
+            const resolved = await resolveMapStyle();
+            document.getElementById("mapStatus").textContent = resolved.offline
+                ? "Offline-Vektorkarte"
+                : "MapLibre GL JS";
+
+            const map = new maplibregl.Map({
+                container: "map",
+                style: resolved.style,
+                center: GERMANY_VIEW.center,
+                zoom: GERMANY_VIEW.zoom,
+                minZoom: 4.5,
+                maxZoom: 15,
+                attributionControl: false,
+            });
+            state.map = map;
+            map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+
+            map.on("error", err => {
+                console.warn("MapLibre warning:", err && err.error ? err.error.message : err);
+            });
+
+            map.on("zoom", updateZoomBadge);
+
+            function addMapLayers() {
+                if (map.getSource("germany-kreise")) return;
+
+                map.addSource("germany-kreise", { type: "geojson", data: buildKreiseLayerGeoJson(), generateId: true });
+                map.addSource("germany-states", { type: "geojson", data: buildStatesLayerGeoJson(), generateId: true });
+                map.addSource("wiesbaden-districts", { type: "geojson", data: buildDistrictsLayerGeoJson(), generateId: true });
+
+                // 1. Alle 400 BKG-Kreise (Territory-First-Ebene, sichtbar ab Startzoom)
+                map.addLayer({
+                    id: "kreise-fill",
+                    type: "fill",
+                    source: "germany-kreise",
+                    paint: {
+                        "fill-color": [
+                            "match",
+                            ["get", "color_tier"],
+                            "l3_active", "#10b981",
+                            "l2_agg", "#f59e0b",
+                            "l1_silo", "#f97316",
+                            "l0_blind", "#ef4444",
+                            "#1e293b",
+                        ],
+                        "fill-opacity": [
+                            "case",
+                            ["boolean", ["feature-state", "hover"], false],
+                            ["min", 0.72, ["+", ["get", "fill_opacity"], 0.16]],
+                            ["get", "fill_opacity"],
+                        ],
+                    },
+                });
+
+                map.addLayer({
+                    id: "kreise-outline",
+                    type: "line",
+                    source: "germany-kreise",
+                    paint: {
+                        "line-color": [
+                            "case",
+                            ["boolean", ["feature-state", "hover"], false],
+                            "#e2e8f0",
+                            ["match",
+                                ["get", "color_tier"],
+                                "l3_active", "#34d399",
+                                "l2_agg", "#fbbf24",
+                                "l1_silo", "#fb923c",
+                                "l0_blind", "#f87171",
+                                "#334155",
+                            ],
+                        ],
+                        "line-width": [
+                            "case",
+                            ["boolean", ["feature-state", "hover"], false],
+                            2.0,
+                            ["!=", ["get", "color_tier"], "unscanned"],
+                            1.25,
+                            0.6,
+                        ],
+                    },
+                });
+
+                map.addLayer({
+                    id: "kreise-glow",
+                    type: "line",
+                    source: "germany-kreise",
+                    filter: ["!=", ["get", "color_tier"], "unscanned"],
+                    paint: {
+                        "line-color": [
+                            "match",
+                            ["get", "color_tier"],
+                            "l3_active", "#10b981",
+                            "l2_agg", "#f59e0b",
+                            "l1_silo", "#f97316",
+                            "l0_blind", "#ef4444",
+                            "#334155",
+                        ],
+                        "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 5.5, 2.4],
+                        "line-opacity": 0.34,
+                        "line-blur": 3,
+                    },
+                });
+
+                // 2. Bundesländer-Rahmen (Flächen-Choropleth nur sichtbar, wenn Kreise ausgeblendet sind)
+                map.addLayer({
+                    id: "states-fill",
+                    type: "fill",
+                    source: "germany-states",
+                    paint: {
+                        "fill-color": [
+                            "match",
+                            ["get", "tier"],
+                            "active", "#10b981",
+                            "structure", "#f59e0b",
+                            "#1e293b",
+                        ],
+                        "fill-opacity": [
+                            "case",
+                            ["!", ["boolean", ["get", "has_data"], false]],
+                            0,
+                            ["boolean", ["feature-state", "hover"], false],
+                            ["+", ["get", "fill_opacity"], 0.12],
+                            ["get", "fill_opacity"],
+                        ],
+                    },
+                });
+
+                map.addLayer({
+                    id: "states-outline",
+                    type: "line",
+                    source: "germany-states",
+                    paint: {
+                        "line-color": "#475569",
+                        "line-width": 1.35,
+                        "line-opacity": 0.8,
+                    },
+                });
+
+                // 3. Wiesbaden Ortsbezirke (echte OSM-Polygone, sichtbar ab Zoom >= 10.8)
+                map.addLayer({
+                    id: "districts-fill",
+                    type: "fill",
+                    source: "wiesbaden-districts",
+                    minzoom: 10.8,
+                    paint: {
+                        "fill-color": [
+                            "match",
+                            ["get", "tier"],
+                            "active", "#10b981",
+                            "structure", "#0d9488",
+                            "#1e293b",
+                        ],
+                        "fill-opacity": [
+                            "case",
+                            ["!", ["boolean", ["get", "has_data"], false]],
+                            0.08,
+                            ["boolean", ["feature-state", "hover"], false],
+                            0.48,
+                            ["get", "fill_opacity"],
+                        ],
+                    },
+                });
+
+                map.addLayer({
+                    id: "districts-glow",
+                    type: "line",
+                    source: "wiesbaden-districts",
+                    minzoom: 10.8,
+                    filter: ["==", ["get", "has_data"], true],
+                    paint: {
+                        "line-color": "#10b981",
+                        "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 6, 2.8],
+                        "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.48, 0.24],
+                        "line-blur": 3,
+                    },
+                });
+
+                map.addLayer({
+                    id: "districts-outline",
+                    type: "line",
+                    source: "wiesbaden-districts",
+                    minzoom: 10.8,
+                    paint: {
+                        "line-color": [
+                            "case",
+                            ["boolean", ["feature-state", "hover"], false],
+                            "#6ee7b7",
+                            ["boolean", ["get", "has_data"], false],
+                            "#2dd4bf",
+                            "#334155",
+                        ],
+                        "line-width": [
+                            "case",
+                            ["boolean", ["feature-state", "hover"], false],
+                            2.2,
+                            ["boolean", ["get", "has_data"], false],
+                            1.35,
+                            0.8,
+                        ],
+                    },
+                });
+
+                updateMapLayerVisibility();
+                updateZoomBadge();
+            }
+
+            function pickActiveMapFeature(point) {
+                const z = map.getZoom();
+                if (z >= 10.8 && state.layers.district && map.getLayer("districts-fill")) {
+                    const dHits = map.queryRenderedFeatures(point, { layers: ["districts-fill"] });
+                    const dMatch = dHits.find(f => f.properties && (f.properties.has_data === true || f.properties.has_data === "true"));
+                    if (dMatch) return dMatch;
+                }
+                if (state.layers.kreise && map.getLayer("kreise-fill")) {
+                    const kHits = map.queryRenderedFeatures(point, { layers: ["kreise-fill"] });
+                    if (kHits.length > 0) return kHits[0];
+                }
+                if (!state.layers.kreise && state.layers.states && map.getLayer("states-fill")) {
+                    const sHits = map.queryRenderedFeatures(point, { layers: ["states-fill"] });
+                    const sMatch = sHits.find(f => f.properties && (f.properties.has_data === true || f.properties.has_data === "true"));
+                    if (sMatch) return sMatch;
+                }
+                return null;
+            }
+
+            map.on("mousemove", e => {
+                const feat = pickActiveMapFeature(e.point);
+                if (!feat) {
+                    map.getCanvas().style.cursor = "";
+                    clearHoveredFeature();
+                    return;
+                }
+                map.getCanvas().style.cursor = "pointer";
+                const nextHover = { source: feat.source, id: feat.id };
+                if (
+                    !state.hoveredFeature
+                    || state.hoveredFeature.source !== nextHover.source
+                    || state.hoveredFeature.id !== nextHover.id
+                ) {
+                    clearHoveredFeature();
+                    state.hoveredFeature = nextHover;
+                    map.setFeatureState(nextHover, { hover: true });
+                }
+            });
+
+            map.on("mouseleave", "kreise-fill", () => {
+                clearHoveredFeature();
+                map.getCanvas().style.cursor = "";
+            });
+
+            map.on("click", e => {
+                const feat = pickActiveMapFeature(e.point);
+                if (!feat) return;
+                const p = feat.properties || {};
+
+                const canvasH = map.getCanvas().clientHeight || 500;
+                if (e.point && (e.point.y > canvasH * 0.62 || e.point.y < 110)) {
+                    map.easeTo({ center: e.lngLat, duration: 300 });
+                }
+
+                if (feat.layer.id === "kreise-fill") {
+                    openKreisPopup(p, e.lngLat);
+                    return;
+                }
+
+                if (state.popup) state.popup.remove();
+                const popupEl = document.createElement("div");
+
+                if (feat.layer.id === "districts-fill") {
+                    popupEl.innerHTML = `
+                        <div class="popup-title">${escapeHtml(p.nr)} — ${escapeHtml(p.name)}</div>
+                        <div class="popup-sub">Ortsbezirk · Landeshauptstadt Wiesbaden (AGS 06414000)</div>
+                        <div class="popup-counts">
+                            <span>Körperschaften: <b>${p.body_count}</b></span>
+                            <span>Gremien: <b>${p.org_count}</b></span>
+                            <span>Sitzungen: <b>${p.meeting_count}</b></span>
+                            <span>Drucksachen: <b>${p.paper_count}</b></span>
+                        </div>
+                        <div class="popup-actions">
+                            <button class="btn btn-sm btn-accent" id="popupApplyBtn">✓ Für Suche übernehmen</button>
+                        </div>
+                    `;
+                    popupEl.querySelector("#popupApplyBtn").addEventListener("click", () => {
+                        setRegionFilter({
+                            level: "ortsbezirk",
+                            state: "Hessen",
+                            kreis: "Wiesbaden",
+                            nr: p.nr,
+                            name: p.name,
+                            label: `Ortsbezirk: ${p.nr} ${p.name}`,
+                        });
+                        if (state.popup) state.popup.remove();
+                    });
+                } else {
+                    popupEl.innerHTML = `
+                        <div class="popup-title">${escapeHtml(p.name)}</div>
+                        <div class="popup-sub">Bundesland · ${p.tier === "active" ? "OParl aktiv (Dokumente)" : "Basisdaten (Gremien/Bodies)"}</div>
+                        <div class="popup-counts">
+                            <span>Körperschaften: <b>${p.body_count}</b></span>
+                            <span>Gremien: <b>${p.org_count}</b></span>
+                            <span>Sitzungen: <b>${p.meeting_count}</b></span>
+                            <span>Drucksachen: <b>${p.paper_count}</b></span>
+                        </div>
+                        <div class="popup-actions">
+                            <button class="btn btn-sm btn-accent" id="popupApplyBtn">✓ Für Suche übernehmen</button>
+                            <button class="btn btn-sm" id="popupZoomStateBtn">Hineinzoomen</button>
+                        </div>
+                    `;
+                    popupEl.querySelector("#popupApplyBtn").addEventListener("click", () => {
+                        setRegionFilter({
+                            level: "state",
+                            state: p.name,
+                            label: `Bundesland: ${p.name}`,
+                        });
+                        if (state.popup) state.popup.remove();
+                    });
+                    popupEl.querySelector("#popupZoomStateBtn").addEventListener("click", () => {
+                        focusStateOnMap(p.name);
+                        if (state.popup) state.popup.remove();
+                    });
+                }
+
+                state.popup = new maplibregl.Popup({ maxWidth: "320px", offset: 12 })
+                    .setLngLat(e.lngLat)
+                    .setDOMContent(popupEl)
+                    .addTo(map);
+            });
+
+            map.on("load", addMapLayers);
+        }
+
+        function updateMapLayerVisibility() {
+            if (!state.map) return;
+
+            const kreiseVis = state.layers.kreise ? "visible" : "none";
+            ["kreise-fill", "kreise-glow", "kreise-outline"].forEach(id => {
+                if (state.map.getLayer(id)) {
+                    state.map.setLayoutProperty(id, "visibility", kreiseVis);
+                }
+            });
+
+            const statesFillVis = state.layers.states && !state.layers.kreise ? "visible" : "none";
+            const statesBorderVis = state.layers.states ? "visible" : "none";
+            if (state.map.getLayer("states-fill")) {
+                state.map.setLayoutProperty("states-fill", "visibility", statesFillVis);
+            }
+            if (state.map.getLayer("states-outline")) {
+                state.map.setLayoutProperty("states-outline", "visibility", statesBorderVis);
+            }
+
+            const distVis = state.layers.district ? "visible" : "none";
+            ["districts-fill", "districts-glow", "districts-outline"].forEach(id => {
+                if (state.map.getLayer(id)) state.map.setLayoutProperty(id, "visibility", distVis);
+            });
+
+            updateZoomBadge();
+        }
+
+        function switchBottomTab(tabName) {
+            state.activeTab = tabName;
+            const isDocs = tabName === "documents";
+            document.getElementById("tabDocsBtn").classList.toggle("active", isDocs);
+            document.getElementById("tabInventoryBtn").classList.toggle("active", !isDocs);
+            document.getElementById("documentsView").style.display = isDocs ? "block" : "none";
+            document.getElementById("docsTableControls").style.display = isDocs ? "flex" : "none";
+            document.getElementById("inventoryView").style.display = isDocs ? "none" : "block";
+        }
+
+        function exportFiltered(format) {
+            const rows = state.filtered;
+            let content = "";
+            let mime = "application/json";
+            let filename = "civic_situation_export.json";
+
+            if (format === "csv") {
+                mime = "text/csv;charset=utf-8";
+                filename = "civic_situation_export.csv";
+                const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+                const header = ["typ", "id", "referenz", "titel", "datum", "bundesland", "kreis", "gremium_quelle", "status"].join(",");
+                const lines = rows.map(r => [r.typ, r.id, r.ref, r.title, r.datum, r.bundesland, r.kreis, r.gremiumOrSource, r.status].map(esc).join(","));
+                content = [header, ...lines].join("\n");
+            } else {
+                content = JSON.stringify(rows.map(r => ({
+                    id: r.id,
+                    typ: r.typ,
+                    ref: r.ref,
+                    title: r.title,
+                    datum: r.datum,
+                    bundesland: r.bundesland,
+                    kreis: r.kreis,
+                    gremium_quelle: r.gremiumOrSource,
+                    status: r.status,
+                    props: r.props,
+                })), null, 2);
+            }
+
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function wireEvents() {
+            document.getElementById("globalSearch").addEventListener("input", e => {
+                state.search = e.target.value;
+                state.page = 1;
+                applyFiltersAndRender();
+            });
+            document.getElementById("globalSearch").addEventListener("keydown", e => {
+                if (e.key === "Enter") {
+                    const match = findTerritoryMatch(e.target.value);
+                    if (match) jumpToTerritoryByAgs(match.ags, { openPopup: true });
+                }
+            });
+
+            const jumpInput = document.getElementById("kreisJumpInput");
+            if (jumpInput) {
+                const handleJump = () => {
+                    const match = findTerritoryMatch(jumpInput.value);
+                    if (match) jumpToTerritoryByAgs(match.ags, { openPopup: true });
+                };
+                jumpInput.addEventListener("change", handleJump);
+                jumpInput.addEventListener("keydown", e => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleJump();
+                    }
+                });
+            }
+
+            const toggleBottomBtn = document.getElementById("toggleBottomPanelBtn");
+            if (toggleBottomBtn) {
+                toggleBottomBtn.addEventListener("click", () => {
+                    const ws = document.querySelector(".workspace");
+                    const bp = document.querySelector(".bottom-panel");
+                    if (!ws || !bp) return;
+                    const collapsed = bp.classList.toggle("collapsed");
+                    ws.classList.toggle("table-collapsed", collapsed);
+                    toggleBottomBtn.textContent = collapsed ? "▸ Tabelle ausklappen" : "▾ Einklappen";
+                    setTimeout(() => { if (state.map) state.map.resize(); }, 50);
+                });
+            }
+
+            document.querySelectorAll("#timeChips .chip").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("#timeChips .chip").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    state.timeRange = btn.dataset.time;
+                    state.page = 1;
+                    applyFiltersAndRender();
+                });
+            });
+
+            const layerBindings = [
+                ["layerStates", "states"],
+                ["layerKreise", "kreise"],
+                ["layerDistricts", "district"],
+                ["layerMeetings", "meeting"],
+                ["layerPapers", "paper"],
+                ["layerOrgs", "organization"],
+            ];
+            layerBindings.forEach(([elId, key]) => {
+                document.getElementById(elId).addEventListener("change", e => {
+                    state.layers[key] = e.target.checked;
+                    state.page = 1;
+                    applyFiltersAndRender();
+                });
+            });
+
+            document.getElementById("confVerified").addEventListener("change", e => {
+                state.confidence.verified = e.target.checked;
+                state.page = 1;
+                applyFiltersAndRender();
+            });
+            document.getElementById("confHypothesis").addEventListener("change", e => {
+                state.confidence.hypothesis = e.target.checked;
+                state.page = 1;
+                applyFiltersAndRender();
+            });
+
+            document.getElementById("tabDocsBtn").addEventListener("click", () => switchBottomTab("documents"));
+            document.getElementById("tabInventoryBtn").addEventListener("click", () => switchBottomTab("inventory"));
+
+            document.getElementById("sortSelect").addEventListener("change", e => {
+                state.sort = e.target.value;
+                applyFiltersAndRender();
+            });
+            document.getElementById("pageSizeSelect").addEventListener("change", e => {
+                state.pageSize = Number(e.target.value);
+                state.page = 1;
+                renderTable();
+            });
+            document.getElementById("prevPageBtn").addEventListener("click", () => {
+                if (state.page > 1) { state.page--; renderTable(); }
+            });
+            document.getElementById("nextPageBtn").addEventListener("click", () => {
+                const maxPage = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
+                if (state.page < maxPage) { state.page++; renderTable(); }
+            });
+
+            document.getElementById("clearRegionBtn").addEventListener("click", clearRegionFilter);
+            document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+                state.search = "";
+                document.getElementById("globalSearch").value = "";
+                const jumpEl = document.getElementById("kreisJumpInput");
+                if (jumpEl) jumpEl.value = "";
+                state.timeRange = "all";
+                document.querySelectorAll("#timeChips .chip").forEach(b => b.classList.toggle("active", b.dataset.time === "all"));
+                clearRegionFilter();
+                if (state.map) state.map.flyTo(GERMANY_VIEW);
+            });
+
+            document.getElementById("focusGermanyBtn").addEventListener("click", () => {
+                if (state.map) state.map.flyTo(GERMANY_VIEW);
+            });
+            document.getElementById("focusActiveStatesBtn").addEventListener("click", focusActiveStatesOnMap);
+            document.getElementById("focusWiesbadenBtn").addEventListener("click", () => {
+                if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
+                    loadTerritory("06414000").then(loaded => {
+                        if (loaded) applyFiltersAndRender();
+                    });
+                }
+                if (state.map) state.map.flyTo(WIESBADEN_VIEW);
+            });
+
+            document.getElementById("exportCsvBtn").addEventListener("click", () => exportFiltered("csv"));
+            document.getElementById("exportJsonBtn").addEventListener("click", () => exportFiltered("json"));
+        }
+
+        async function bootstrap() {
+            if (window.location.protocol === "file:") {
+                showErrorOverlay(
+                    "Direktes Öffnen über file:// blockiert",
+                    "Der Civic Situation Room lädt <code>./static/data/manifest.json</code> (bzw. <code>./oparl_data.json</code>) und <code>./static/geo/*.geo.json</code> per <code>fetch()</code>. "
+                    + "Browser blockieren lokale Abrufe über <code>file://</code> aus CORS-Sicherheitsgründen. "
+                    + "Starte bitte einen lokalen HTTP-Server im Repository-Root:"
+                );
+                return;
+            }
+
+            try {
+                const [manifestRes] = await Promise.all([
+                    fetch("./static/data/manifest.json", { cache: "no-store" }).catch(() => ({ ok: false })),
+                    loadGeoBoundaries(),
+                ]);
+
+                let payload;
+                if (manifestRes.ok) {
+                    state.baseDataPath = "./static/data/";
+                    state.isSampleData = false;
+                    const manifest = await manifestRes.json();
+                    state.mode = "modular";
+                    state.manifest = manifest;
+                    const initialEntities = {};
+                    (manifest.recent_items || []).forEach(item => {
+                        if (item && item.id) {
+                            initialEntities[item.id] = {
+                                typ: item.typ,
+                                name: item.name,
+                                quelle_id: item.quelle_id || "unbekannt",
+                                status: item.status || "verified",
+                                konfidenz: item.konfidenz !== undefined ? item.konfidenz : 1.0,
+                                ags: item.ags || null,
+                                source_url: item.source_url || null,
+                                has_raw_payload: false,
+                                bundesland: item.bundesland || null,
+                                kreis: item.kreis || null,
+                                props: item.props || {},
+                            };
+                        }
+                    });
+                    payload = {
+                        generated_at: manifest.generated_at,
+                        mode: "modular",
+                        total_entities: manifest.total_entities || Object.keys(initialEntities).length,
+                        sources: {},
+                        sources_summary: manifest.sources_summary || {},
+                        entities: initialEntities,
+                        geo_coverage: manifest.geo_coverage || {},
+                        observability_summary: manifest.observability_summary || {},
+                        territory_files: manifest.territory_files || {},
+                        body_to_orgs: {},
+                        org_to_meetings: {},
+                        meeting_to_papers: {},
+                        org_to_persons: {},
+                        paper_to_originators: {},
+                    };
+                } else {
+                    const sampleRes = await fetch("./data/sample/manifest.json", { cache: "no-store" }).catch(() => ({ ok: false }));
+                    if (sampleRes.ok) {
+                        state.baseDataPath = "./data/sample/";
+                        state.isSampleData = true;
+                        const manifest = await sampleRes.json();
+                        state.mode = "modular";
+                        state.manifest = manifest;
+                        const initialEntities = {};
+                        (manifest.recent_items || []).forEach(item => {
+                            if (item && item.id) {
+                                initialEntities[item.id] = {
+                                    typ: item.typ,
+                                    name: item.name,
+                                    quelle_id: item.quelle_id || "unbekannt",
+                                    status: item.status || "verified",
+                                    konfidenz: item.konfidenz !== undefined ? item.konfidenz : 1.0,
+                                    ags: item.ags || null,
+                                    source_url: item.source_url || null,
+                                    has_raw_payload: false,
+                                    bundesland: item.bundesland || null,
+                                    kreis: item.kreis || null,
+                                    props: item.props || {},
+                                };
+                            }
+                        });
+                        payload = {
+                            generated_at: manifest.generated_at,
+                            mode: "modular",
+                            total_entities: manifest.total_entities || Object.keys(initialEntities).length,
+                            sources: {},
+                            sources_summary: manifest.sources_summary || {},
+                            entities: initialEntities,
+                            geo_coverage: manifest.geo_coverage || {},
+                            observability_summary: manifest.observability_summary || {},
+                            territory_files: manifest.territory_files || {},
+                            body_to_orgs: {},
+                            org_to_meetings: {},
+                            meeting_to_papers: {},
+                            org_to_persons: {},
+                            paper_to_originators: {},
+                        };
+                    } else {
+                        const dataRes = await fetch("./oparl_data.json", { cache: "no-store" });
+                        if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status} ${dataRes.statusText}`);
+                        payload = await dataRes.json();
+                        state.mode = "monolith";
+                    }
+                }
+
+                state.payload = payload;
+
+                const genAt = payload.generated_at ? new Date(payload.generated_at).toLocaleString("de-DE") : "unbekannt";
+                const obsSum = payload.observability_summary || {};
+                const totalTerr = obsSum.total_territories || Object.keys((payload.geo_coverage && payload.geo_coverage.by_ags) || {}).length;
+                const scannedTerr = obsSum.scanned_territories || 0;
+                const totalEntities = state.mode === "modular"
+                    ? (payload.total_entities || Object.keys(payload.entities || {}).length)
+                    : Object.keys(payload.entities || {}).length;
+                document.getElementById("generatedAtSub").textContent =
+                    `${state.isSampleData ? "[DEMO / SAMPLE DATA] " : ""}Stand: ${genAt} · ${totalEntities.toLocaleString("de-DE")} Entitäten · ${totalTerr} Kreise (${scannedTerr} gescannt)${state.mode === "modular" ? " · Modular" : ""}`;
+
+                buildReverseIndexes(payload);
+                buildRecords();
+                populateSourcesChecklist();
+                populateKreisJumpList();
+                wireEvents();
+                applyFiltersAndRender();
+                await initMap();
+
+                if (state.filtered.length > 0) {
+                    selectEntity(state.filtered[0].id);
+                }
+            } catch (err) {
+                showErrorOverlay(
+                    "Export-Daten konnten nicht geladen werden",
+                    `Fehler beim Abruf von <code>./static/data/manifest.json</code> / <code>./oparl_data.json</code>: <b>${escapeHtml(err.message)}</b>. `
+                    + "Erzeuge zuerst den Export und starte den Server:"
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", bootstrap);
+    </script>
+</body>
+</html>

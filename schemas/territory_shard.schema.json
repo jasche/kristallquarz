@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KristallquarzTerritoryShard",
+  "description": "Schema for modular territory shard files (<ags>.json).",
+  "type": "object",
+  "required": [
+    "ags",
+    "entities"
+  ],
+  "properties": {
+    "ags": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["typ", "name"],
+        "properties": {
+          "typ": { "type": "string" },
+          "name": { "type": "string" },
+          "quelle_id": { "type": "string" },
+          "status": { "type": "string" },
+          "konfidenz": { "type": "number", "minimum": 0, "maximum": 1 },
+          "ags": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"] },
+          "has_raw_payload": { "type": "boolean" },
+          "bundesland": { "type": ["string", "null"] },
+          "kreis": { "type": ["string", "null"] },
+          "props": { "type": "object" }
+        }
+      }
+    },
+    "sources": {
+      "type": "object"
+    },
+    "body_to_orgs": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "org_to_meetings": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "meeting_to_papers": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "org_to_persons": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "paper_to_originators": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "additionalProperties": true
+}

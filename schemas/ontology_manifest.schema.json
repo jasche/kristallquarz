@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KristallquarzOntologyManifest",
+  "description": "Schema for ontology/manifest.json defining jurisdiction stacks and versions.",
+  "type": "object",
+  "required": [
+    "name",
+    "ontology_version",
+    "jurisdiction_stack"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "ontology_version": {
+      "type": "string"
+    },
+    "jurisdiction_stack": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

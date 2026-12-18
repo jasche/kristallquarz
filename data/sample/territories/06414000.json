@@ -1,0 +1,728 @@
+{
+  "ags": "06414000",
+  "body_to_orgs": {
+    "body:wiesbaden": [
+      "organization:piwi_1",
+      "organization:piwi_100",
+      "organization:piwi_1001",
+      "organization:piwi_11001",
+      "organization:piwi_13001",
+      "organization:piwi_15001",
+      "organization:piwi_17001",
+      "organization:piwi_18001"
+    ]
+  },
+  "entities": {
+    "body:wiesbaden": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Landeshauptstadt Wiesbaden",
+      "props": {
+        "hat_ags": "06414000",
+        "hat_name": "Landeshauptstadt Wiesbaden"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de",
+      "status": "verified",
+      "typ": "body"
+    },
+    "meeting:piwi_3491183": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
+      "props": {
+        "hat_name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3532183": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
+      "props": {
+        "hat_name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3546463": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Mittwoch, 9. Dezember 2026, 19:00 Uhr",
+      "props": {
+        "hat_name": "Mittwoch, 9. Dezember 2026, 19:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3546463;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3546463;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3550011": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Dienstag, 15. Dezember 2026, 19:00 Uhr",
+      "props": {
+        "hat_name": "Dienstag, 15. Dezember 2026, 19:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3550011;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3550011;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3574379": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Mittwoch, 9. Dezember 2026, 19:00 Uhr",
+      "props": {
+        "hat_name": "Mittwoch, 9. Dezember 2026, 19:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3574379;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3574379;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3586105": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Dienstag, 15. Dezember 2026, 19:00 Uhr",
+      "props": {
+        "hat_name": "Dienstag, 15. Dezember 2026, 19:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3586105;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586105;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3586736": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Donnerstag, 17. Dezember 2026, 19:00 Uhr",
+      "props": {
+        "hat_name": "Donnerstag, 17. Dezember 2026, 19:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3586736;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586736;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3701513": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Mittwoch, 9. Dezember 2026, 18:30 Uhr",
+      "props": {
+        "hat_name": "Mittwoch, 9. Dezember 2026, 18:30 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3701513;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701513;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3710949": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Donnerstag, 10. Dezember 2026, 16:00 Uhr",
+      "props": {
+        "hat_name": "Donnerstag, 10. Dezember 2026, 16:00 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3710949;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3710949;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3888221": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Donnerstag, 10. Dezember 2026, 14:30 Uhr",
+      "props": {
+        "hat_name": "Donnerstag, 10. Dezember 2026, 14:30 Uhr",
+        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3888221;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3888221;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "meeting"
+    },
+    "organization:piwi_1": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Stadtverordnetenversammlung",
+      "props": {
+        "hat_name": "Stadtverordnetenversammlung",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/1/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/1/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_100": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Magistrat",
+      "props": {
+        "hat_name": "Magistrat",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/100/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/100/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_1001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Mitte",
+      "props": {
+        "hat_name": "Ortsbeirat Mitte",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/1001/mitgliederaktuell"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/1001/mitgliederaktuell",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_11001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Dotzheim",
+      "props": {
+        "hat_name": "Ortsbeirat Dotzheim",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/11001/mitgliederaktuell"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/11001/mitgliederaktuell",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_13001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Frauenstein",
+      "props": {
+        "hat_name": "Ortsbeirat Frauenstein",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/13001/mitgliederaktuell"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/13001/mitgliederaktuell",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_15001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Igstadt",
+      "props": {
+        "hat_name": "Ortsbeirat Igstadt",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/15001/mitgliederaktuell"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/15001/mitgliederaktuell",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_17001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Kloppenheim",
+      "props": {
+        "hat_name": "Ortsbeirat Kloppenheim",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/17001/mitgliederaktuell"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/17001/mitgliederaktuell",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "organization:piwi_18001": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Ortsbeirat Medenbach",
+      "props": {
+        "hat_name": "Ortsbeirat Medenbach",
+        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/18001/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/gremium/detail/18001/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "verified",
+      "typ": "organization"
+    },
+    "ortsbezirk:01": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Mitte",
+      "props": {
+        "hat_name": "Mitte",
+        "hat_nummer": "01"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:02": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Nordost",
+      "props": {
+        "hat_name": "Nordost",
+        "hat_nummer": "02"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:03": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Südost",
+      "props": {
+        "hat_name": "Südost",
+        "hat_nummer": "03"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:04": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Amöneburg",
+      "props": {
+        "hat_name": "Amöneburg",
+        "hat_nummer": "04"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:05": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Kastel",
+      "props": {
+        "hat_name": "Kastel",
+        "hat_nummer": "05"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:06": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Rheingauviertel, Hollerborn",
+      "props": {
+        "hat_name": "Rheingauviertel, Hollerborn",
+        "hat_nummer": "06"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:07": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Klarenthal",
+      "props": {
+        "hat_name": "Klarenthal",
+        "hat_nummer": "07"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:08": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Westend, Bleichstraße",
+      "props": {
+        "hat_name": "Westend, Bleichstraße",
+        "hat_nummer": "08"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:09": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Kostheim",
+      "props": {
+        "hat_name": "Kostheim",
+        "hat_nummer": "09"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:10": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Schierstein",
+      "props": {
+        "hat_name": "Schierstein",
+        "hat_nummer": "10"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:11": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sonnenberg",
+      "props": {
+        "hat_name": "Sonnenberg",
+        "hat_nummer": "11"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:12": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Bierstadt",
+      "props": {
+        "hat_name": "Bierstadt",
+        "hat_nummer": "12"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:13": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Erbenheim",
+      "props": {
+        "hat_name": "Erbenheim",
+        "hat_nummer": "13"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:14": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Biebrich",
+      "props": {
+        "hat_name": "Biebrich",
+        "hat_nummer": "14"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:15": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Frauenstein",
+      "props": {
+        "hat_name": "Frauenstein",
+        "hat_nummer": "15"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:16": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Dotzheim",
+      "props": {
+        "hat_name": "Dotzheim",
+        "hat_nummer": "16"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:17": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Heßloch",
+      "props": {
+        "hat_name": "Heßloch",
+        "hat_nummer": "17"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:18": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Igstadt",
+      "props": {
+        "hat_name": "Igstadt",
+        "hat_nummer": "18"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:19": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Kloppenheim",
+      "props": {
+        "hat_name": "Kloppenheim",
+        "hat_nummer": "19"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:20": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Medenbach",
+      "props": {
+        "hat_name": "Medenbach",
+        "hat_nummer": "20"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    },
+    "ortsbezirk:21": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Rambach",
+      "props": {
+        "hat_name": "Rambach",
+        "hat_nummer": "21"
+      },
+      "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
+      "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
+      "status": "verified",
+      "typ": "ortsbezirk"
+    }
+  },
+  "meeting_to_papers": {},
+  "org_to_meetings": {},
+  "org_to_persons": {},
+  "paper_to_originators": {},
+  "sources": {
+    "manuell:wiesbaden_ortsbezirke_v1": {
+      "body": [],
+      "datensatz": [],
+      "file": [],
+      "meeting": [],
+      "organization": [],
+      "ortsbezirk": [
+        "ortsbezirk:01",
+        "ortsbezirk:02",
+        "ortsbezirk:03",
+        "ortsbezirk:04",
+        "ortsbezirk:05",
+        "ortsbezirk:06",
+        "ortsbezirk:07",
+        "ortsbezirk:08",
+        "ortsbezirk:09",
+        "ortsbezirk:10",
+        "ortsbezirk:11",
+        "ortsbezirk:12",
+        "ortsbezirk:13",
+        "ortsbezirk:14",
+        "ortsbezirk:15",
+        "ortsbezirk:16",
+        "ortsbezirk:17",
+        "ortsbezirk:18",
+        "ortsbezirk:19",
+        "ortsbezirk:20",
+        "ortsbezirk:21"
+      ],
+      "paper": [],
+      "person": []
+    },
+    "piwi:wiesbaden_links": {
+      "body": [
+        "body:wiesbaden"
+      ],
+      "datensatz": [],
+      "file": [],
+      "meeting": [
+        "meeting:piwi_3491183",
+        "meeting:piwi_3532183",
+        "meeting:piwi_3546463",
+        "meeting:piwi_3550011",
+        "meeting:piwi_3574379",
+        "meeting:piwi_3586105",
+        "meeting:piwi_3586736",
+        "meeting:piwi_3701513",
+        "meeting:piwi_3710949",
+        "meeting:piwi_3888221"
+      ],
+      "organization": [
+        "organization:piwi_1",
+        "organization:piwi_100",
+        "organization:piwi_1001",
+        "organization:piwi_11001",
+        "organization:piwi_13001",
+        "organization:piwi_15001",
+        "organization:piwi_17001",
+        "organization:piwi_18001"
+      ],
+      "ortsbezirk": [],
+      "paper": [],
+      "person": []
+    }
+  },
+  "total_entities": 40
+}

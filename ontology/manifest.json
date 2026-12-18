@@ -1,0 +1,11 @@
+{
+  "jurisdiction_stack": [
+    "core",
+    "eu",
+    "de",
+    "de-he",
+    "de-he-wiesbaden"
+  ],
+  "name": "civic-core-ontology",
+  "ontology_version": "0.1.0"
+}
