@@ -858,11 +858,206 @@
         .status-disputed { border: 3px double #F43F5E !important; color: #F43F5E; }
         .status-rejected, .status-superseded { border: 1px solid #475569 !important; color: #475569; }
 
+        /* Budget Context Views (Split / Drawer / Inspector) */
+        .budget-view-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            border-radius: 6px;
+            padding: 2px;
+            gap: 2px;
+        }
+        .budget-view-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            transition: all 0.15s ease;
+        }
+        .budget-view-btn:hover {
+            color: var(--text-primary);
+        }
+        .budget-view-btn.active {
+            background: rgba(34, 211, 238, 0.16);
+            border-color: #22D3EE;
+            color: #22D3EE;
+        }
+        .budget-workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+        @media (min-width: 960px) {
+            .budget-workspace[data-budget-view="split"] {
+                grid-template-columns: minmax(0, 1fr) 360px;
+            }
+        }
+        .budget-context-panel {
+            background: #111A2B;
+            border: 1px solid #1E2E4A;
+            border-radius: 8px;
+            padding: 14px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+        .budget-context-drawer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 70;
+            max-height: 72vh;
+            overflow-y: auto;
+            background: #111A2B;
+            border-top: 2px solid #22D3EE;
+            box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.75);
+            padding-bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+        .budget-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #0c1320;
+            border-bottom: 1px solid #1E2E4A;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #22D3EE;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .budget-drawer-body {
+            padding: 14px;
+        }
+        .decision-section {
+            margin-top: 14px;
+        }
+        .decision-section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .decision-ref-card {
+            background: #0c1320;
+            border: 1px solid #1E2E4A;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .decision-ref-card.is-hypothesis {
+            border-style: dashed;
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        .decision-ref-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+        .decision-ref-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .decision-ref-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .observability-gap-box {
+            margin-top: 12px;
+            background: #172338;
+            border: 1px solid #F59E0B;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+        }
+        .observability-gap-title {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #F59E0B;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .mobile-nav-history,
+        .mobile-back-btn {
+            display: none;
+        }
+        .budget-breadcrumb-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 768px) {
+            .mobile-nav-history {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+            #navBackBtn, #navForwardBtn {
+                min-width: 38px;
+                min-height: 38px;
+                font-size: 16px;
+                padding: 4px 10px;
+            }
+            #navBackBtn:disabled, #navForwardBtn:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+            }
+            .mobile-back-btn {
+                display: inline-flex !important;
+                align-items: center;
+                min-height: 38px;
+                margin-right: 8px;
+            }
+            .inspector-panel .panel-header,
+            #sidebarFilterPanel .panel-header {
+                position: sticky;
+                top: 0;
+                z-index: 15;
+            }
+            #budgetUpBtn {
+                min-height: 38px;
+            }
+        }
+
     </style>
 </head>
 <body data-mobile-pane="map">
     <header class="topbar">
         <div class="brand">
+            <div class="mobile-nav-history" id="mobileNavHistory" role="group" aria-label="Verlaufsnavigation">
+                <button type="button" class="btn btn-sm" id="navBackBtn" title="Zurück" aria-label="Zurück" disabled>‹</button>
+                <button type="button" class="btn btn-sm" id="navForwardBtn" title="Vorwärts" aria-label="Vorwärts" disabled>›</button>
+            </div>
             <span class="brand-pulse"></span>
             <div>
                 <div class="brand-title">Kristallquarz · Civic Situation Room</div>
@@ -901,6 +1096,7 @@ python -m http.server 8000</pre>
         <!-- Left Panel -->
         <aside class="panel" id="sidebarFilterPanel">
             <div class="panel-header">
+                <button type="button" class="btn btn-sm mobile-back-btn" id="filtersBackBtn">← Zurück</button>
                 <span>Ebenen &amp; Filter</span>
                 <button class="btn btn-sm" id="resetFiltersBtn">Reset</button>
             </div>
@@ -1001,6 +1197,7 @@ python -m http.server 8000</pre>
         <!-- Right Panel: Entity Inspector & Graph -->
         <aside class="panel inspector-panel">
             <div class="panel-header">
+                <button type="button" class="btn btn-sm mobile-back-btn" id="inspectorBackBtn">← Zurück</button>
                 <span>Entitäts-Inspektor &amp; Graph</span>
                 <span id="inspectorTypeBadge" class="badge badge-body">BEREIT</span>
             </div>
@@ -1097,26 +1294,48 @@ python -m http.server 8000</pre>
             <!-- Tab 3: Haushalt & Finanzen -->
             <div id="budgetView" style="display: none; padding: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-                    <div id="budgetKpiBar" style="display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary);"></div>
-                    <div style="display: flex; gap: 8px;">
+                    <div id="budgetKpiBar" style="display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); flex-wrap: wrap;"></div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <div id="budgetViewSwitcher" class="budget-view-switcher" role="group" aria-label="Kontextansicht">
+                            <button type="button" class="budget-view-btn" id="viewModeSplitBtn" data-budget-view="split">Split</button>
+                            <button type="button" class="budget-view-btn" id="viewModeDrawerBtn" data-budget-view="drawer">Drawer</button>
+                            <button type="button" class="budget-view-btn" id="viewModeInspectorBtn" data-budget-view="inspector">Inspektor</button>
+                        </div>
                         <select id="budgetMetricSelect" class="search-input" style="width: auto;">
                             <option value="aufwand">Brutto-Aufwand 2025</option>
                             <option value="saldo">Netto-Zuschussbedarf 2025</option>
                         </select>
                     </div>
                 </div>
-                <div id="budgetBreadcrumb" style="margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);"></div>
-                <div id="budgetTreemapContainer" style="width: 100%; overflow-x: auto;">
-                    <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; height: auto; display: block;"></svg>
+                <div class="budget-breadcrumb-row">
+                    <button type="button" class="btn btn-sm" id="budgetUpBtn" style="display: none;">← Ebene höher</button>
+                    <div id="budgetBreadcrumb" style="font-size: 13px; color: var(--text-secondary);"></div>
+                </div>
+                <div id="budgetWorkspace" class="budget-workspace" data-budget-view="split">
+                    <div id="budgetTreemapContainer" style="width: 100%; overflow-x: auto;">
+                        <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; height: auto; display: block;"></svg>
+                    </div>
+                    <aside id="budgetContextPanel" class="budget-context-panel" style="display: none;"></aside>
                 </div>
                 <div id="budgetEmptyState" style="display: none; padding: 32px; text-align: center; color: var(--text-secondary);"></div>
             </div>
         </section>
     </main>
 
+    <aside id="budgetContextDrawer" class="budget-context-drawer" style="display: none;" aria-label="Haushalts-Kontext">
+        <div class="budget-drawer-header">
+            <span>Haushalts- &amp; Beschlusskontext</span>
+            <button type="button" class="btn btn-sm" id="closeBudgetDrawerBtn">✕ Schließen</button>
+        </div>
+        <div id="budgetContextDrawerBody" class="budget-drawer-body"></div>
+    </aside>
+
     <script>
         function switchMobilePane(pane) {
-            state.previousMobilePane = document.body.getAttribute("data-mobile-pane") || "map";
+            const prevPane = document.body.getAttribute("data-mobile-pane") || "map";
+            if (prevPane !== pane) {
+                state.previousMobilePane = prevPane;
+            }
             document.body.setAttribute("data-mobile-pane", pane);
             document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
                 if (btn.getAttribute("data-mobile-pane") === pane) {
@@ -1133,11 +1352,14 @@ python -m http.server 8000</pre>
                     if (toggleBtn) toggleBtn.textContent = "▾ Einklappen";
                 }
                 if (state.activeTab === "budget" && typeof renderBudgetTreemap === "function") {
-                    requestAnimationFrame(() => renderBudgetTreemap());
+                    requestAnimationFrame(() => renderBudgetTreemap(window.currentBudgetAgs || "06414000"));
                 }
             }
             if (pane === "map" && state.map) {
                 setTimeout(() => state.map.resize(), 40);
+            }
+            if (prevPane !== pane && !isRestoringHistory && !isApplyingUriState && typeof syncStateToUri === "function") {
+                syncStateToUri({ push: true });
             }
         }
 
@@ -1232,6 +1454,9 @@ python -m http.server 8000</pre>
             },
             confidence: { verified: true, extracted: true, hypothesis: true },
             activeTab: "documents",
+            budgetContextView: window.innerWidth <= 768 ? "drawer" : "split",
+            budgetViewExplicit: false,
+            selectedBudgetNode: null,
             expandedSources: new Set(),
             sort: "date_desc",
             page: 1,
@@ -1575,7 +1800,7 @@ python -m http.server 8000</pre>
                 const ref = props.hat_referenz || props.hat_nummer || "";
                 const papierTyp = props.hat_papier_typ || "";
                 const gremiumOrSource = resolveRelatedOrgName(id, ent);
-                const status = ent.status === "verified" ? "verified" : "hypothesis";
+                const status = String(ent.status || "extracted").toLowerCase();
                 const bundesland = ent.bundesland || "";
                 const kreis = ent.kreis || "";
                 const ags = ent.ags || props.hat_ags || "";
@@ -2197,6 +2422,7 @@ python -m http.server 8000</pre>
                     if (!state.activeSources.has(r.quelleId)) return;
                     if (!matchesRegionFilter(r)) return;
 
+                    if (r.status === "extracted") counts.extracted++;
                     if (isStatusFactual(r.status)) counts.verified++;
                     else counts.hypothesis++;
 
@@ -2243,6 +2469,8 @@ python -m http.server 8000</pre>
             document.getElementById("layerCountPapers").textContent = counts.paper;
             document.getElementById("layerCountOrgs").textContent = counts.organization;
             document.getElementById("countVerified").textContent = counts.verified;
+            const extractedEl = document.getElementById("countExtracted");
+            if (extractedEl) extractedEl.textContent = counts.extracted;
             document.getElementById("countHypothesis").textContent = counts.hypothesis;
         }
 
@@ -2883,7 +3111,7 @@ python -m http.server 8000</pre>
             document.getElementById("regionFilterLabel").innerHTML = `<b>${escapeHtml(rf.label)}</b>`;
             document.getElementById("regionFilterPill").classList.add("visible");
             state.page = 1;
-            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
 
             if (state.mode === "modular") {
                 if (rf.level === "kreis" && rf.ags) {
@@ -2929,7 +3157,7 @@ python -m http.server 8000</pre>
             state.regionFilter = null;
             document.getElementById("regionFilterPill").classList.remove("visible");
             state.page = 1;
-            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
         }
 
 
@@ -2956,18 +3184,451 @@ python -m http.server 8000</pre>
 
         let currentTreemapPath = [];
 
+        function getDefaultBudgetView() {
+            return window.innerWidth <= 768 ? "drawer" : "split";
+        }
+
+        function closeBudgetDrawer() {
+            const drawer = document.getElementById("budgetContextDrawer");
+            if (drawer) drawer.style.display = "none";
+        }
+
+        function syncBudgetViewButtons() {
+            const mode = state.budgetContextView || getDefaultBudgetView();
+            const ws = document.getElementById("budgetWorkspace");
+            if (ws) ws.setAttribute("data-budget-view", mode);
+            document.querySelectorAll(".budget-view-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-budget-view") === mode);
+            });
+        }
+
+        function setBudgetContextView(viewMode, { skipUriSync = false, explicit = true } = {}) {
+            if (!["drawer", "split", "inspector"].includes(viewMode)) {
+                return;
+            }
+            state.budgetContextView = viewMode;
+            state.budgetViewExplicit = explicit;
+            syncBudgetViewButtons();
+            if (viewMode !== "drawer") {
+                closeBudgetDrawer();
+            }
+            renderBudgetContextView();
+            if (state.activeTab === "budget" && window.currentBudgetAgs) {
+                requestAnimationFrame(() => renderBudgetTreemap(window.currentBudgetAgs));
+            }
+            if (!skipUriSync && typeof syncStateToUri === "function") {
+                syncStateToUri({ push: true });
+            }
+        }
+
+        function getBudgetNodeKey(level, node) {
+            if (!node) return "";
+            return node["@id"] || node.amt_code || node.id || node.name || level;
+        }
+
+        function collectBudgetNodeDecisions(ctx) {
+            const node = ctx && ctx.node ? ctx.node : {};
+            const ags = (ctx && ctx.ags) || window.currentBudgetAgs || "06414000";
+            const agsPrefix = String(ags).slice(0, 5);
+            const byId = new Map();
+
+            function upsertRef(ref, fallbackOrigin) {
+                if (!ref || !ref.entity_id) return;
+                const status = ref.edge_status === "extracted" || ref.edge_status === "attested" ? "extracted" : "hypothesis";
+                const normalized = {
+                    entity_id: String(ref.entity_id),
+                    title: String(ref.title || ref.entity_id),
+                    date: String(ref.date || ""),
+                    source_system: ref.source_system === "PIWi" ? "PIWi" : "OParl",
+                    source_url: String(ref.source_url || ""),
+                    edge_status: status,
+                    origin: fallbackOrigin || "shard",
+                };
+                const existing = byId.get(normalized.entity_id);
+                if (!existing || (normalized.edge_status === "extracted" && existing.edge_status !== "extracted")) {
+                    byId.set(normalized.entity_id, normalized);
+                }
+            }
+
+            if (Array.isArray(node.decision_refs)) {
+                node.decision_refs.forEach(ref => upsertRef(ref, "shard"));
+            }
+
+            const stopWords = new Set(["und", "der", "die", "das", "für", "fuer", "des", "dem", "den", "von", "mit", "zur", "zum", "amt", "dezernat", "stadt", "landeshauptstadt", "wiesbaden", "sonstige", "allgemeine", "bereich", "sowie"]);
+            const amtCode = ctx.level === "amt" ? String(node.amt_code || "") : "";
+            const pgId = ctx.level === "produktgruppe" ? String(node.id || "") : "";
+            const rawLabel = String(node.name || node.amt_id || node.id || "").toLowerCase();
+            const keywords = rawLabel
+                .split(/[^a-z0-9äöüß]+/)
+                .filter(tok => tok.length >= 4 && !stopWords.has(tok));
+
+            (state.records || []).forEach(r => {
+                if (r.typ !== "paper" && r.typ !== "meeting") return;
+                if (agsPrefix && r.ags && String(r.ags).slice(0, 5) !== agsPrefix) return;
+
+                const refStr = String(r.ref || "");
+                const titleStr = String(r.title || "");
+                const propsObj = r.props || {};
+                const propAmt = String(propsObj.amt_code || propsObj.hat_amt_code || "");
+                const propUnder = String(propsObj.underDirectionOf || propsObj.under_direction_of || propsObj.hat_federfuehrung || "").toLowerCase();
+                const propPg = String(propsObj.produktgruppe_id || propsObj.hat_produktgruppe || "");
+                const haystack = `${titleStr} ${refStr} ${propUnder}`.toLowerCase();
+
+                let matchStatus = null;
+                if (amtCode) {
+                    const codeRe = new RegExp(`^\\d{2}-[a-z]-${amtCode}-\\d+$`, "i");
+                    const amtWordRe = new RegExp(`amt\\s*[:-]?\\s*${amtCode}(?:[^0-9]|$)`, "i");
+                    if (propAmt === amtCode || codeRe.test(refStr) || amtWordRe.test(haystack)) {
+                        matchStatus = "extracted";
+                    }
+                } else if (pgId && propPg === pgId) {
+                    matchStatus = "extracted";
+                }
+
+                if (!matchStatus && keywords.length > 0 && keywords.some(kw => haystack.includes(kw))) {
+                    matchStatus = "hypothesis";
+                }
+
+                if (matchStatus) {
+                    const qLower = String(r.quelleId || "").toLowerCase();
+                    const urlVal = String(r.sourceUrl || propsObj.hat_url || "");
+                    const sys = qLower.includes("piwi") || urlVal.toLowerCase().includes("piwi.") ? "PIWi" : "OParl";
+                    upsertRef({
+                        entity_id: r.id,
+                        title: titleStr || r.id,
+                        date: String(r.datum || "").slice(0, 10),
+                        source_system: sys,
+                        source_url: urlVal,
+                        edge_status: matchStatus,
+                    }, "live");
+                }
+            });
+
+            const all = Array.from(byId.values()).sort((a, b) => {
+                if (a.edge_status !== b.edge_status) {
+                    return a.edge_status === "extracted" ? -1 : 1;
+                }
+                if (a.date !== b.date) {
+                    return b.date.localeCompare(a.date);
+                }
+                return a.entity_id.localeCompare(b.entity_id);
+            });
+
+            return {
+                factual: all.filter(item => item.edge_status === "extracted"),
+                hypothesis: all.filter(item => item.edge_status === "hypothesis"),
+            };
+        }
+
+        function buildDecisionCardHtml(item) {
+            const isHyp = item.edge_status !== "extracted";
+            const badgeHtml = isHyp
+                ? renderStatusBadge("hypothesis")
+                : renderStatusBadge("extracted");
+            const safeUrl = item.source_url && (item.source_url.startsWith("http:") || item.source_url.startsWith("https:"))
+                ? item.source_url
+                : "";
+            const hasLocalEntity = Boolean(state.payload && state.payload.entities && state.payload.entities[item.entity_id]);
+            return `
+                <div class="decision-ref-card${isHyp ? " is-hypothesis" : ""}">
+                    <div class="decision-ref-title">${escapeHtml(item.title)}</div>
+                    <div class="decision-ref-meta">
+                        ${badgeHtml}
+                        <span>${escapeHtml(item.source_system)}</span>
+                        <span>${escapeHtml(item.date || "o. Datum")}</span>
+                    </div>
+                    <div class="decision-ref-actions">
+                        ${safeUrl ? `<a class="btn btn-sm" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Quelle ↗</a>` : ""}
+                        ${hasLocalEntity ? `<button type="button" class="btn btn-sm btn-accent" data-open-entity-id="${escapeHtml(item.entity_id)}">Im Inspektor öffnen</button>` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildBudgetContextHtml(ctx) {
+            const node = ctx.node;
+            const tree = ctx.tree || {};
+            const ags = ctx.ags || window.currentBudgetAgs || "06414000";
+            const levelLabel = ctx.level === "dezernat" ? "Dezernat" : ctx.level === "amt" ? "Amt" : "Produktgruppe";
+            const displayTitle = node.amt_id || (ctx.level === "produktgruppe" && node.id ? `${node.id} · ${node.name}` : (node.name || node.id || "Haushaltsknoten"));
+            const activeUrn = node["@id"] || `urn:kristallquarz:de:${ags}:budget`;
+            const urnUrl = new URL(window.location.href);
+            urnUrl.searchParams.set("id", activeUrn);
+
+            const b23 = (node.by_year && node.by_year["2023"]) || {};
+            const b24 = (node.by_year && node.by_year["2024"]) || {};
+            const b25 = (node.by_year && node.by_year["2025"]) || {};
+            const a23 = (b23.aufwand_eur || 0) / 1e6;
+            const a24 = (b24.aufwand_eur || 0) / 1e6;
+            const a25 = (b25.aufwand_eur || 0) / 1e6;
+            const maxA = Math.max(a23, a24, a25, 1);
+
+            const canDrill = (ctx.level === "dezernat" && Array.isArray(node.aemter) && node.aemter.length > 0)
+                || (ctx.level === "amt" && Array.isArray(node.produktgruppen) && node.produktgruppen.length > 0);
+
+            const decisions = collectBudgetNodeDecisions(ctx);
+            const cov = ((state.activeCoverage && state.activeCoverage.by_ags) || {})[ags]
+                || ((state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {})[ags]
+                || {};
+            const risLayer = (cov.layers && cov.layers.ris_oparl) || {};
+            const maturity = risLayer.maturity || cov.overall_maturity || "UNSCANNED";
+            const isSiloPdf = maturity === "L1_SILO_PDF" || cov.overall_maturity === "L1_SILO_PDF";
+            const vendorLower = String(risLayer.vendor_system || "").toLowerCase();
+            const isPiwi = vendorLower.includes("piwi") || ags === "06414000";
+            const searchQuery = String(node.amt_id || node.name || node.id || "").trim();
+            const oparlFallbackUrl = `https://politik-bei-uns.de/?q=${encodeURIComponent(searchQuery)}`;
+            const noMatches = decisions.factual.length === 0 && decisions.hypothesis.length === 0;
+
+            let html = `
+                <div style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span class="badge badge-body">${escapeHtml(levelLabel.toUpperCase())}</span>
+                    <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">sha256:${escapeHtml((tree.content_sha256 || "").slice(0, 12))}</span>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <span class="urn-chip" data-copy-urn="${escapeHtml(urnUrl.toString())}" style="cursor:pointer; display:inline-flex; align-items:center; background:var(--bg-root); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-family:var(--font-mono); font-size:10.5px;" title="Deep-Link zu diesem Knoten kopieren">
+                        <span style="color:var(--text-muted); margin-right:4px;">@id</span>
+                        <span class="budget-urn-val" style="color:var(--accent); word-break:break-all;">${escapeHtml(activeUrn)}</span>
+                    </span>
+                </div>
+                <h3 class="inspector-title" style="margin-bottom:8px;">${escapeHtml(displayTitle)}</h3>
+                <div style="margin-bottom:12px;">${renderStatusBadge("extracted")}</div>
+            `;
+
+            if (canDrill) {
+                html += `<button type="button" class="btn btn-accent" style="width:100%; margin-bottom:12px;" data-budget-drilldown="true">↳ Tiefer aufschlüsseln</button>`;
+            }
+
+            html += `
+                <div style="margin-top:10px; margin-bottom:14px;">
+                    <h4 style="font-size:11.5px; margin:0 0 8px; color:var(--text-secondary);">Aufwendungen (Mio. €)</h4>
+                    <div style="display:flex; align-items:flex-end; gap:8px; height:64px;">
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+                            <div style="width:100%; background:var(--border); height:${Math.max(4, (a23 / maxA) * 72)}%; position:relative;">
+                                <div style="position:absolute; top:-15px; width:100%; text-align:center; font-size:10px;">${a23.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:9.5px; margin-top:4px;">2023 IST</div>
+                        </div>
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+                            <div style="width:100%; background:#0ea5e9; height:${Math.max(4, (a24 / maxA) * 72)}%; position:relative;">
+                                <div style="position:absolute; top:-15px; width:100%; text-align:center; font-size:10px;">${a24.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:9.5px; margin-top:4px;">2024 PLAN</div>
+                        </div>
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;">
+                            <div style="width:100%; background:#38bdf8; height:${Math.max(4, (a25 / maxA) * 72)}%; position:relative;">
+                                <div style="position:absolute; top:-15px; width:100%; text-align:center; font-size:10px;">${a25.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:9.5px; margin-top:4px;">2025 PLAN</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (ctx.level === "amt" && node.amt_code) {
+                html += `<button type="button" class="btn" style="width:100%; margin-bottom:10px;" data-filter-amt="${escapeHtml(node.amt_code)}" data-filter-amt-name="${escapeHtml(node.name || "")}">📄 Vorlagen für Amt ${escapeHtml(node.amt_code)} filtern</button>`;
+            }
+
+            if (decisions.factual.length > 0) {
+                html += `
+                    <div class="decision-section">
+                        <div class="decision-section-title">
+                            <span>Extrahiert / Verifiziert</span>
+                            <span>${decisions.factual.length}</span>
+                        </div>
+                        ${decisions.factual.map(buildDecisionCardHtml).join("")}
+                    </div>
+                `;
+            }
+
+            if (decisions.hypothesis.length > 0) {
+                html += `
+                    <div class="decision-section">
+                        <div class="decision-section-title">
+                            <span>Hypothese</span>
+                            <span>${decisions.hypothesis.length}</span>
+                        </div>
+                        ${decisions.hypothesis.map(buildDecisionCardHtml).join("")}
+                    </div>
+                `;
+            }
+
+            if (noMatches || isSiloPdf) {
+                const gapHeading = isSiloPdf
+                    ? "Observability-Lücke (L1_SILO_PDF)"
+                    : "Observability-Lücke (Keine lokalen Treffer)";
+                const gapText = isSiloPdf
+                    ? `Dieses Ratsinformationssystem (${escapeHtml(risLayer.vendor_system || "PIWi")}) bietet keine offene OParl-API. Fehlende Treffer im lokalen Shard bedeuten nicht, dass keine Beschlüsse existieren.`
+                    : "Für diesen Haushaltsknoten liegen im geladenen Territory-Shard noch keine verknüpften Beschlüsse vor. Nutze die direkte Quellsuche:";
+                const fallbackActions = isPiwi
+                    ? `
+                        <div class="decision-ref-actions" style="margin-top:8px;">
+                            <a class="btn btn-sm btn-accent" href="https://piwi.wiesbaden.de" target="_blank" rel="noopener">PIWi öffnen ↗</a>
+                            <button type="button" class="btn btn-sm" data-copy-query="${escapeHtml(searchQuery)}">Suchbegriff kopieren</button>
+                        </div>
+                    `
+                    : `
+                        <div class="decision-ref-actions" style="margin-top:8px;">
+                            <a class="btn btn-sm btn-accent" href="${escapeHtml(oparlFallbackUrl)}" target="_blank" rel="noopener">In politik-bei-uns.de suchen ↗</a>
+                            <button type="button" class="btn btn-sm" data-copy-query="${escapeHtml(searchQuery)}">Suchbegriff kopieren</button>
+                        </div>
+                    `;
+                html += `
+                    <div class="observability-gap-box">
+                        <div class="observability-gap-title">⚠ ${gapHeading}</div>
+                        <div>${gapText}</div>
+                        <div style="margin-top:6px; font-family:var(--font-mono); font-size:10.5px; color:#94a3b8;">Query: ${escapeHtml(searchQuery)}</div>
+                        ${fallbackActions}
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function bindBudgetContextActions(container, ctx) {
+            if (!container || !ctx) return;
+
+            const urnChip = container.querySelector("[data-copy-urn]");
+            if (urnChip) {
+                urnChip.addEventListener("click", () => {
+                    const url = urnChip.getAttribute("data-copy-urn") || "";
+                    const valEl = urnChip.querySelector(".budget-urn-val");
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(() => {
+                            if (valEl) {
+                                const old = valEl.textContent;
+                                valEl.textContent = "✓ Kopiert";
+                                setTimeout(() => { valEl.textContent = old; }, 1600);
+                            }
+                        }).catch(() => {});
+                    }
+                });
+            }
+
+            const drillBtn = container.querySelector("[data-budget-drilldown]");
+            if (drillBtn) {
+                drillBtn.addEventListener("click", () => {
+                    const ags = ctx.ags || window.currentBudgetAgs || "06414000";
+                    if (ctx.level === "dezernat") {
+                        currentTreemapPath = [ctx.node];
+                    } else if (ctx.level === "amt") {
+                        const parentDez = ctx.parentDez || currentTreemapPath[0];
+                        currentTreemapPath = parentDez ? [parentDez, ctx.node] : [ctx.node];
+                    }
+                    state.selectedBudgetNode = null;
+                    renderBudgetTreemap(ags);
+                    renderBudgetContextView();
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
+                });
+            }
+
+            const filterBtn = container.querySelector("[data-filter-amt]");
+            if (filterBtn) {
+                filterBtn.addEventListener("click", () => {
+                    filterDocumentsByAmt(
+                        filterBtn.getAttribute("data-filter-amt") || "",
+                        filterBtn.getAttribute("data-filter-amt-name") || ""
+                    );
+                });
+            }
+
+            container.querySelectorAll("[data-open-entity-id]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const eid = btn.getAttribute("data-open-entity-id");
+                    if (!eid) return;
+                    closeBudgetDrawer();
+                    selectEntity(eid);
+                    if (window.innerWidth <= 768) {
+                        switchMobilePane("inspector");
+                    }
+                });
+            });
+
+            container.querySelectorAll("[data-copy-query]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const query = btn.getAttribute("data-copy-query") || "";
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(query).then(() => {
+                            const old = btn.textContent;
+                            btn.textContent = "✓ Kopiert";
+                            setTimeout(() => { btn.textContent = old; }, 1600);
+                        }).catch(() => {});
+                    }
+                });
+            });
+        }
+
+        function renderBudgetContextView() {
+            const panel = document.getElementById("budgetContextPanel");
+            const drawer = document.getElementById("budgetContextDrawer");
+            const drawerBody = document.getElementById("budgetContextDrawerBody");
+            const insp = document.getElementById("inspectorBody");
+            const inspBadge = document.getElementById("inspectorTypeBadge");
+            const mode = state.budgetContextView || getDefaultBudgetView();
+            const ctx = state.selectedBudgetNode;
+
+            syncBudgetViewButtons();
+
+            if (!ctx || !ctx.node) {
+                if (panel) {
+                    panel.style.display = mode === "split" && state.activeTab === "budget" ? "block" : "none";
+                    if (mode === "split") {
+                        panel.innerHTML = `<div class="inspector-empty" style="padding:20px 8px;">Klicke auf eine Kachel (Dezernat, Amt oder Produktgruppe), um verknüpfte Beschlüsse und die Aufschlüsselung zu sehen.</div>`;
+                    }
+                }
+                if (drawer) drawer.style.display = "none";
+                return;
+            }
+
+            const html = buildBudgetContextHtml(ctx);
+
+            if (mode === "split") {
+                if (drawer) drawer.style.display = "none";
+                if (panel) {
+                    panel.style.display = state.activeTab === "budget" ? "block" : "none";
+                    panel.innerHTML = html;
+                    bindBudgetContextActions(panel, ctx);
+                }
+            } else if (mode === "drawer") {
+                if (panel) panel.style.display = "none";
+                if (drawer && drawerBody) {
+                    drawerBody.innerHTML = html;
+                    bindBudgetContextActions(drawerBody, ctx);
+                    drawer.style.display = state.activeTab === "budget" ? "block" : "none";
+                }
+            } else if (mode === "inspector") {
+                if (panel) panel.style.display = "none";
+                if (drawer) drawer.style.display = "none";
+                if (insp) {
+                    if (inspBadge) inspBadge.textContent = "HAUSHALT";
+                    insp.innerHTML = html;
+                    bindBudgetContextActions(insp, ctx);
+                }
+                if (window.innerWidth <= 768) {
+                    switchMobilePane("inspector");
+                }
+            }
+        }
+
         function renderBudgetTreemap(ags) {
+            window.currentBudgetAgs = ags;
+            syncBudgetViewButtons();
             const svg = document.getElementById("budgetTreemapSvg");
             const emptyState = document.getElementById("budgetEmptyState");
             const container = document.getElementById("budgetTreemapContainer");
+            const panel = document.getElementById("budgetContextPanel");
             const kpiBar = document.getElementById("budgetKpiBar");
             const breadcrumb = document.getElementById("budgetBreadcrumb");
+            const upBtn = document.getElementById("budgetUpBtn");
             const metricSel = document.getElementById("budgetMetricSelect");
             if (!svg || !emptyState) return;
 
             const tree = state.budgetTrees[ags];
             if (!tree) {
                 container.style.display = "none";
+                if (panel) panel.style.display = "none";
+                if (upBtn) upBtn.style.display = "none";
+                closeBudgetDrawer();
                 kpiBar.style.display = "none";
                 breadcrumb.style.display = "none";
                 metricSel.style.display = "none";
@@ -2989,6 +3650,7 @@ python -m http.server 8000</pre>
             container.style.display = "block";
             kpiBar.style.display = "flex";
             breadcrumb.style.display = "block";
+            if (upBtn) upBtn.style.display = currentTreemapPath.length > 0 ? "inline-flex" : "none";
             metricSel.style.display = "inline-block";
             emptyState.style.display = "none";
 
@@ -3121,26 +3783,35 @@ python -m http.server 8000</pre>
             function drawRect(node, x, y, w, h) {
                 const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
                 const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                const nodeLevel = currentTreemapPath.length === 0
+                    ? "dezernat"
+                    : (currentTreemapPath.length === 1 ? "amt" : "produktgruppe");
+                const isSelected = Boolean(
+                    state.selectedBudgetNode
+                    && state.selectedBudgetNode.level === nodeLevel
+                    && getBudgetNodeKey(nodeLevel, state.selectedBudgetNode.node) === getBudgetNodeKey(nodeLevel, node.item)
+                );
                 rect.setAttribute("x", x);
                 rect.setAttribute("y", y);
                 rect.setAttribute("width", w);
                 rect.setAttribute("height", h);
                 rect.setAttribute("fill", getColor(node.delta));
-                rect.setAttribute("stroke", "#0B1221");
-                rect.setAttribute("stroke-width", "1");
-                rect.style.cursor = currentTreemapPath.length < 2 ? "pointer" : "default";
+                rect.setAttribute("stroke", isSelected ? "#22D3EE" : "#0B1221");
+                rect.setAttribute("stroke-width", isSelected ? "2.5" : "1");
+                rect.style.cursor = "pointer";
                 
                 rect.addEventListener("click", () => {
-                    if (currentTreemapPath.length === 0) {
-                        currentTreemapPath.push(node.item);
-                        renderBudgetTreemap(ags);
-                        if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
-                    } else if (currentTreemapPath.length === 1) {
-                        currentTreemapPath.push(node.item);
-                        renderBudgetTreemap(ags);
-                        showAmtInspector(node.item, tree);
-                        if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
-                    }
+                    state.selectedBudgetNode = {
+                        level: nodeLevel,
+                        node: node.item,
+                        ags,
+                        tree,
+                        parentDez: currentTreemapPath[0] || null,
+                        parentAmt: currentTreemapPath[1] || null,
+                    };
+                    renderBudgetContextView();
+                    renderBudgetTreemap(ags);
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
                 });
 
                 const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
@@ -3179,71 +3850,21 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             }
 
             sliceDice(nodes, 0, 0, containerW, containerH);
+            if (state.budgetContextView === "split" && (!state.selectedBudgetNode || state.selectedBudgetNode.ags !== ags)) {
+                renderBudgetContextView();
+            }
         }
 
         function showAmtInspector(amt, tree) {
-            const insp = document.getElementById("inspectorBody");
-            if (!insp) return;
-
-            let activeUrn = amt["@id"] || "urn:kristallquarz:de:" + (window.currentBudgetAgs || "06414000") + ":budget";
-            const urnUrl = new URL(window.location.href);
-            urnUrl.searchParams.set("id", activeUrn);
-            const copyUrnFn = `navigator.clipboard.writeText('${urnUrl.toString()}').then(() => { const el = document.getElementById('urnChipValInsp'); if(el){ const old = el.innerText; el.innerText = '✓ Kopiert'; setTimeout(()=>el.innerText=old, 1600); } })`;
-            
-            const urnHtml = `<div style="margin-bottom:12px;"><span class="urn-chip" style="cursor:pointer; display:inline-flex; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-family:var(--font-mono); font-size:11px;" onclick="${copyUrnFn}" title="Deep-Link zu diesem Amt kopieren"><span class="urn-chip-lbl" style="color:var(--text-muted); margin-right:4px;">@id</span><span class="urn-chip-val" id="urnChipValInsp" style="color:var(--accent);">${escapeHtml(activeUrn)}</span></span></div>`;
-
-            const b23 = (amt.by_year && amt.by_year["2023"]) || {};
-            const b24 = (amt.by_year && amt.by_year["2024"]) || {};
-            const b25 = (amt.by_year && amt.by_year["2025"]) || {};
-            
-            const a23 = (b23.aufwand_eur || 0) / 1e6;
-            const a24 = (b24.aufwand_eur || 0) / 1e6;
-            const a25 = (b25.aufwand_eur || 0) / 1e6;
-            const maxA = Math.max(a23, a24, a25, 1);
-            
-            let html = `
-                ${urnHtml}<h3 class="inspector-title">${escapeHtml(amt.amt_id || amt.name)}</h3>
-                <div style="margin-bottom: 12px;">
-                    <span class="status-badge status-extracted">○ EXTRAHIERT</span>
-                    <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-left:8px;">sha256:${escapeHtml((tree.content_sha256 || "").slice(0,12))}</span>
-                </div>
-                
-                <div style="margin-top: 16px; margin-bottom: 16px;">
-                    <h4 style="font-size: 12px; margin-bottom: 8px; color: var(--text-secondary);">Aufwendungen (Mio. €)</h4>
-                    <div style="display:flex; align-items:flex-end; gap:8px; height:60px;">
-                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
-                            <div style="width:100%; background:var(--border); height:${(a23/maxA)*100}%; position:relative;">
-                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a23.toFixed(1)}</div>
-                            </div>
-                            <div style="font-size:10px; margin-top:4px;">2023 IST</div>
-                        </div>
-                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
-                            <div style="width:100%; background:#0ea5e9; height:${(a24/maxA)*100}%; position:relative;">
-                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a24.toFixed(1)}</div>
-                            </div>
-                            <div style="font-size:10px; margin-top:4px;">2024 PLAN</div>
-                        </div>
-                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
-                            <div style="width:100%; background:#38bdf8; height:${(a25/maxA)*100}%; position:relative;">
-                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a25.toFixed(1)}</div>
-                            </div>
-                            <div style="font-size:10px; margin-top:4px;">2025 PLAN</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            if (amt.amt_code) {
-                html += `<button class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="filterDocumentsByAmt('${amt.amt_code}', '${escapeHtml(amt.name).replace(/'/g, "\'")}')">📄 Vorlagen für Amt ${amt.amt_code} filtern</button>`;
-            }
-            
-            insp.innerHTML = html;
-            
-            // on mobile, switch to inspector
-            if (window.innerWidth <= 768) {
-                const inspBtn = document.querySelector('.mobile-tab-btn[data-mobile-pane="inspector"]');
-                if (inspBtn) inspBtn.click();
-            }
+            state.selectedBudgetNode = {
+                level: "amt",
+                node: amt,
+                ags: window.currentBudgetAgs || (tree && tree.ags) || "06414000",
+                tree: tree || state.budgetTrees[window.currentBudgetAgs || "06414000"] || {},
+                parentDez: currentTreemapPath[0] || null,
+                parentAmt: null,
+            };
+            renderBudgetContextView();
         }
 
         function focusStateOnMap(stateName) {
@@ -3929,15 +4550,20 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             document.getElementById("inventoryView").style.display = isInv ? "block" : "none";
             const budgetView = document.getElementById("budgetView");
             if (budgetView) budgetView.style.display = isBudg ? "block" : "none";
+            if (!isBudg) closeBudgetDrawer();
             
             if (isBudg) {
                 const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
                 if (state.mode === "modular" && !state.loadedTerritories[targetAgs] && (state.payload.territory_files || {})[targetAgs]) {
                     loadTerritory(targetAgs).then(() => {
-                        if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                        if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                        if (typeof renderBudgetContextView === "function") renderBudgetContextView();
+                        if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                     });
                 } else {
-                    if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                    if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                    if (typeof renderBudgetContextView === "function") renderBudgetContextView();
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 }
             }
         }
@@ -3981,6 +4607,25 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
 
 
         let isApplyingUriState = false;
+        let isRestoringHistory = false;
+        let navIndex = 0;
+        let maxNavIndex = 0;
+        let searchDebounceTimer = null;
+
+        function updateNavButtons() {
+            const backBtn = document.getElementById("navBackBtn");
+            const fwdBtn = document.getElementById("navForwardBtn");
+            if (backBtn) backBtn.disabled = navIndex <= 0;
+            if (fwdBtn) fwdBtn.disabled = navIndex >= maxNavIndex;
+        }
+
+        function navigateBackOrFallback(fallbackPane) {
+            if (navIndex > 0) {
+                window.history.back();
+                return;
+            }
+            switchMobilePane(state.previousMobilePane || fallbackPane || "data");
+        }
 
         function extractDezernatCode(dezNode) {
             if (!dezNode) return null;
@@ -4001,7 +4646,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
         }
 
         function syncStateToUri({ push = false } = {}) {
-            if (isApplyingUriState) return;
+            if (isApplyingUriState || isRestoringHistory) return;
             const params = new URLSearchParams();
             if (state.regionFilter && state.regionFilter.ags) {
                 params.set("ags", state.regionFilter.ags);
@@ -4022,6 +4667,10 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 if (metricSelect && metricSelect.value === "saldo") {
                     params.set("metric", "saldo");
                 }
+                const viewMode = state.budgetContextView || getDefaultBudgetView();
+                if (state.budgetViewExplicit || viewMode !== getDefaultBudgetView()) {
+                    params.set("view", viewMode);
+                }
             }
             if (state.selectedId && !window.suppressEntityUriSync) {
                 params.set("entity", state.selectedId);
@@ -4029,30 +4678,56 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             if (state.search && state.search.trim()) {
                 params.set("q", state.search.trim());
             }
+            const currentPane = document.body.getAttribute("data-mobile-pane") || "map";
+            if (currentPane !== "map") {
+                params.set("pane", currentPane);
+            }
 
             const qs = params.toString();
+            const currentUrl = window.location.pathname + window.location.search;
             const nextUrl = window.location.pathname + (qs ? "?" + qs : "");
-            if (nextUrl !== window.location.pathname + window.location.search) {
-                try {
-                    window.history[push ? "pushState" : "replaceState"](null, "", nextUrl);
-                } catch (_) {}
+            if (nextUrl === currentUrl) {
+                return;
             }
+            try {
+                if (push) {
+                    window.history.replaceState({ navIndex, scrollY: window.scrollY || 0 }, "", currentUrl);
+                    navIndex += 1;
+                    maxNavIndex = navIndex;
+                    window.history.pushState({ navIndex, scrollY: 0 }, "", nextUrl);
+                } else {
+                    window.history.replaceState({ navIndex, scrollY: window.scrollY || 0 }, "", nextUrl);
+                }
+            } catch (_) {}
+            updateNavButtons();
         }
 
-        async function applyUriState({ fromPopstate = false } = {}) {
+        async function applyUriState({ fromPopstate = false, historyState = null } = {}) {
             if (isApplyingUriState) return;
             if (!window.location.search && !fromPopstate) return;
             isApplyingUriState = true;
+            isRestoringHistory = true;
             try {
+                if (historyState && typeof historyState.navIndex === "number") {
+                    navIndex = historyState.navIndex;
+                    if (navIndex > maxNavIndex) maxNavIndex = navIndex;
+                }
                 const params = new URLSearchParams(window.location.search);
                 if (!window.location.search && fromPopstate) {
                     state.regionFilter = null;
+                    document.getElementById("regionFilterPill").classList.remove("visible");
                     state.search = "";
                     const searchInput = document.getElementById("globalSearch");
                     if (searchInput) searchInput.value = "";
+                    state.selectedId = null;
+                    state.selectedBudgetNode = null;
                     currentTreemapPath = [];
                     switchBottomTab("documents", { skipUriSync: true });
                     applyFiltersAndRender();
+                    switchMobilePane("map");
+                    if (historyState && typeof historyState.scrollY === "number") {
+                        requestAnimationFrame(() => window.scrollTo(0, historyState.scrollY));
+                    }
                     return;
                 }
                 const idParam = params.get("id");
@@ -4083,10 +4758,13 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 }
                 
                 const q = params.get("q");
+                const searchInput = document.getElementById("globalSearch");
                 if (q !== null) {
-                    const searchInput = document.getElementById("globalSearch");
                     if (searchInput) searchInput.value = q;
                     state.search = q;
+                } else if (fromPopstate) {
+                    if (searchInput) searchInput.value = "";
+                    state.search = "";
                 }
                 
                 const ags = urnAgs || params.get("ags");
@@ -4095,12 +4773,18 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                     if (state.activeCoverage && state.activeCoverage.by_ags && state.activeCoverage.by_ags[ags]) {
                         state.regionFilter.label = state.activeCoverage.by_ags[ags].name;
                     }
+                    document.getElementById("regionFilterLabel").innerHTML = `<b>${escapeHtml(state.regionFilter.label)}</b>`;
+                    document.getElementById("regionFilterPill").classList.add("visible");
                     if (typeof loadTerritory === "function") {
                         await loadTerritory(ags);
                     }
                     if (typeof applyFiltersAndRender === "function") {
-                        applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                        applyFiltersAndRender();
                     }
+                } else if (fromPopstate) {
+                    state.regionFilter = null;
+                    document.getElementById("regionFilterPill").classList.remove("visible");
+                    applyFiltersAndRender();
                 }
                 
                 const metric = params.get("metric");
@@ -4108,12 +4792,25 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                     const metricSelect = document.getElementById("budgetMetricSelect");
                     if (metricSelect) metricSelect.value = metric;
                 }
+
+                const viewParam = params.get("view");
+                if (viewParam === "drawer" || viewParam === "split" || viewParam === "inspector") {
+                    state.budgetContextView = viewParam;
+                    state.budgetViewExplicit = true;
+                } else {
+                    state.budgetContextView = getDefaultBudgetView();
+                    state.budgetViewExplicit = false;
+                }
+                syncBudgetViewButtons();
+
+                const paneParam = params.get("pane");
+                const explicitPane = ["map", "data", "inspector", "filters"].includes(paneParam) ? paneParam : null;
                 
                 const tab = params.get("tab") || "documents";
                 if (["documents", "inventory", "budget"].includes(tab)) {
                     if (typeof switchBottomTab === "function") {
                         switchBottomTab(tab, { skipUriSync: true });
-                        if (window.innerWidth <= 768 && (tab === "budget" || q || ags)) {
+                        if (window.innerWidth <= 768 && !explicitPane && (tab === "budget" || q || ags)) {
                             switchMobilePane("data");
                         }
                     }
@@ -4161,7 +4858,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                             }
                             if (foundAmtNode && typeof showAmtInspector === "function") {
                                 showAmtInspector(foundAmtNode, tree);
-                                if (window.innerWidth <= 768) switchMobilePane("inspector");
+                                if (window.innerWidth <= 768 && !explicitPane) switchMobilePane("inspector");
                             }
                         }
                     }
@@ -4174,17 +4871,31 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                     }
                     if (typeof selectEntity === "function") {
                         selectEntity(entity, { skipUriSync: true });
-                        if (window.innerWidth <= 768 && tab !== "budget") {
+                        if (window.innerWidth <= 768 && !explicitPane && tab !== "budget") {
                             switchMobilePane("inspector");
                         }
                     }
+                } else if (fromPopstate) {
+                    state.selectedId = null;
+                }
+
+                if (explicitPane) {
+                    switchMobilePane(explicitPane);
+                } else if (fromPopstate) {
+                    switchMobilePane("map");
+                }
+
+                if (fromPopstate && historyState && typeof historyState.scrollY === "number") {
+                    requestAnimationFrame(() => window.scrollTo(0, historyState.scrollY));
                 }
             } finally {
                 isApplyingUriState = false;
+                isRestoringHistory = false;
+                updateNavButtons();
             }
         }
         
-        window.addEventListener("popstate", () => { applyUriState({ fromPopstate: true }); });
+        window.addEventListener("popstate", e => { applyUriState({ fromPopstate: true, historyState: e.state || null }); });
 
         function wireEvents() {
             document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
@@ -4197,7 +4908,11 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             document.getElementById("globalSearch").addEventListener("input", e => {
                 state.search = e.target.value;
                 state.page = 1;
-                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                applyFiltersAndRender();
+                clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = setTimeout(() => {
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                }, 250);
             });
             document.getElementById("globalSearch").addEventListener("keydown", e => {
                 if (e.key === "Enter") {
@@ -4285,6 +5000,14 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
                 if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
+            document.querySelectorAll(".budget-view-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const nextView = btn.getAttribute("data-budget-view");
+                    if (nextView) setBudgetContextView(nextView, { explicit: true });
+                });
+            });
+            const closeDrawerBtn = document.getElementById("closeBudgetDrawerBtn");
+            if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeBudgetDrawer);
 
             document.getElementById("sortSelect").addEventListener("change", e => {
                 state.sort = e.target.value;
@@ -4320,49 +5043,23 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             });
             document.getElementById("focusActiveStatesBtn").addEventListener("click", focusActiveStatesOnMap);
             
-            // Mobile Tab Logic
-            document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
-                btn.addEventListener("click", e => {
-                    document.querySelectorAll(".mobile-tab-btn").forEach(b => b.classList.remove("active"));
-                    e.currentTarget.classList.add("active");
-                    const pane = e.currentTarget.getAttribute("data-mobile-pane");
-                    
-                    const pMap = document.querySelector(".map-panel");
-                    const pData = document.querySelector(".bottom-panel");
-                    const pInsp = document.querySelector(".inspector-panel");
-                    const pFilt = document.getElementById("sidebarFilterPanel");
-                    
-                    if (window.innerWidth <= 768) {
-                        pMap.style.display = pane === "map" ? "block" : "none";
-                        pData.style.display = pane === "data" ? "block" : "none";
-                        pInsp.style.display = pane === "inspector" ? "block" : "none";
-                        pFilt.style.display = pane === "filters" ? "block" : "none";
-                        
-                        if (pane === "map" && state.map) {
-                            setTimeout(() => state.map.resize(), 60);
-                        }
-                    }
-                });
+            const navBackBtn = document.getElementById("navBackBtn");
+            if (navBackBtn) navBackBtn.addEventListener("click", () => { window.history.back(); });
+            const navFwdBtn = document.getElementById("navForwardBtn");
+            if (navFwdBtn) navFwdBtn.addEventListener("click", () => { window.history.forward(); });
+            const inspBackBtn = document.getElementById("inspectorBackBtn");
+            if (inspBackBtn) inspBackBtn.addEventListener("click", () => { navigateBackOrFallback("data"); });
+            const filtBackBtn = document.getElementById("filtersBackBtn");
+            if (filtBackBtn) filtBackBtn.addEventListener("click", () => { navigateBackOrFallback("map"); });
+            const budgetUpBtn = document.getElementById("budgetUpBtn");
+            if (budgetUpBtn) budgetUpBtn.addEventListener("click", () => {
+                const targetAgs = window.currentBudgetAgs || (state.regionFilter && state.regionFilter.ags) || "06414000";
+                currentTreemapPath = currentTreemapPath.slice(0, -1);
+                state.selectedBudgetNode = null;
+                if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                if (typeof renderBudgetContextView === "function") renderBudgetContextView();
+                if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
             });
-            
-            // Add Mobile Inspector Back Button if not exists
-            const inspHeader = document.querySelector(".inspector-panel .panel-header");
-            if (inspHeader && !document.getElementById("mobileInspectorBackBtn")) {
-                const backBtn = document.createElement("button");
-                backBtn.setAttribute("id", "mobileInspectorBackBtn");
-                backBtn.className = "btn btn-sm"; // id="mobileInspectorBackBtn"
-                backBtn.style.display = "none";
-                backBtn.innerHTML = "← Zurück";
-                backBtn.onclick = () => {
-                    document.querySelector('.mobile-tab-btn[data-mobile-pane="data"]').click();
-                };
-                inspHeader.insertBefore(backBtn, inspHeader.firstChild);
-                
-                // Show only on mobile
-                const style = document.createElement("style");
-                style.textContent = `@media (max-width: 768px) { #mobileInspectorBackBtn { display: inline-block !important; margin-right: 8px; } }`;
-                document.head.appendChild(style);
-            }
 
             document.getElementById("focusWiesbadenBtn").addEventListener("click", () => {
                 if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
@@ -4432,7 +5129,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                                 typ: item.typ,
                                 name: item.name,
                                 quelle_id: item.quelle_id || "unbekannt",
-                                status: item.status || "verified",
+                                status: item.status || "extracted",
                                 konfidenz: item.konfidenz !== undefined ? item.konfidenz : 1.0,
                                 ags: item.ags || null,
                                 source_url: item.source_url || null,
@@ -4474,7 +5171,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                                     typ: item.typ,
                                     name: item.name,
                                     quelle_id: item.quelle_id || "unbekannt",
-                                    status: item.status || "verified",
+                                    status: item.status || "extracted",
                                     konfidenz: item.konfidenz !== undefined ? item.konfidenz : 1.0,
                                     ags: item.ags || null,
                                     source_url: item.source_url || null,
@@ -4529,6 +5226,10 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 applyFiltersAndRender();
                 await initMap();
 
+                try {
+                    window.history.replaceState({ navIndex: 0, scrollY: 0 }, "", window.location.pathname + window.location.search);
+                } catch (_) {}
+                updateNavButtons();
                 await applyUriState();
 
                 if (!state.selectedId && state.activeTab !== "budget" && state.filtered.length > 0) {

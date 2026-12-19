@@ -2748,7 +2748,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de",
-      "status": "verified",
+      "status": "extracted",
       "typ": "body"
     },
     "meeting:piwi_3491183": {
@@ -2764,7 +2764,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3532183": {
@@ -2780,7 +2780,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3546463": {
@@ -2796,7 +2796,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3546463;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3550011": {
@@ -2812,7 +2812,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3550011;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3574379": {
@@ -2828,7 +2828,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3574379;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3586105": {
@@ -2844,7 +2844,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586105;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3586736": {
@@ -2860,7 +2860,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586736;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3701513": {
@@ -2876,7 +2876,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701513;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3710949": {
@@ -2892,7 +2892,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3710949;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "meeting:piwi_3888221": {
@@ -2908,7 +2908,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3888221;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "organization:piwi_1": {
@@ -2924,7 +2924,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/1/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_100": {
@@ -2940,7 +2940,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/100/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_1001": {
@@ -2956,7 +2956,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/1001/mitgliederaktuell",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_11001": {
@@ -2972,7 +2972,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/11001/mitgliederaktuell",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_13001": {
@@ -2988,7 +2988,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/13001/mitgliederaktuell",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_15001": {
@@ -3004,7 +3004,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/15001/mitgliederaktuell",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_17001": {
@@ -3020,7 +3020,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/17001/mitgliederaktuell",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "organization:piwi_18001": {
@@ -3036,7 +3036,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/gremium/detail/18001/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "ortsbezirk:01": {
@@ -3052,7 +3052,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:02": {
@@ -3068,7 +3068,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:03": {
@@ -3084,7 +3084,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:04": {
@@ -3100,7 +3100,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:05": {
@@ -3116,7 +3116,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:06": {
@@ -3132,7 +3132,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:07": {
@@ -3148,7 +3148,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:08": {
@@ -3164,7 +3164,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:09": {
@@ -3180,7 +3180,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:10": {
@@ -3196,7 +3196,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:11": {
@@ -3212,7 +3212,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:12": {
@@ -3228,7 +3228,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:13": {
@@ -3244,7 +3244,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:14": {
@@ -3260,7 +3260,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:15": {
@@ -3276,7 +3276,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:16": {
@@ -3292,7 +3292,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:17": {
@@ -3308,7 +3308,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:18": {
@@ -3324,7 +3324,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:19": {
@@ -3340,7 +3340,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:20": {
@@ -3356,7 +3356,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     },
     "ortsbezirk:21": {
@@ -3372,7 +3372,7 @@
       },
       "quelle_id": "manuell:wiesbaden_ortsbezirke_v1",
       "source_url": "https://www.wiesbaden.de/leben-in-wiesbaden/stadtportraet/open-data/leitfaden",
-      "status": "verified",
+      "status": "extracted",
       "typ": "ortsbezirk"
     }
   },

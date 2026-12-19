@@ -63,6 +63,37 @@ def validate_sample_manifest(root: Path) -> int:
                 if not isinstance(bt.get("dezernate"), list) or len(bt.get("dezernate")) == 0:
                     print(f"[FAIL] Shard {rel} budget_tree has empty/missing dezernate", file=sys.stderr)
                     return 1
+                ref_req = ("entity_id", "title", "date", "source_system", "source_url", "edge_status")
+                nodes_to_check = []
+                for dez in bt.get("dezernate", []):
+                    nodes_to_check.append(dez)
+                    for amt in dez.get("aemter", []) if isinstance(dez, dict) else []:
+                        nodes_to_check.append(amt)
+                        for pg in amt.get("produktgruppen", []) if isinstance(amt, dict) else []:
+                            nodes_to_check.append(pg)
+                for node in nodes_to_check:
+                    if not isinstance(node, dict) or "decision_refs" not in node:
+                        continue
+                    refs = node["decision_refs"]
+                    if not isinstance(refs, list) or len(refs) > 8:
+                        print(f"[FAIL] Shard {rel} budget_tree has invalid decision_refs array", file=sys.stderr)
+                        return 1
+                    for ref in refs:
+                        if not isinstance(ref, dict):
+                            print(f"[FAIL] Shard {rel} decision_refs item is not an object", file=sys.stderr)
+                            return 1
+                        if "raw_payload" in ref:
+                            print(f"[FAIL] Shard {rel} decision_refs item leaked raw_payload", file=sys.stderr)
+                            return 1
+                        if any(rk not in ref for rk in ref_req):
+                            print(f"[FAIL] Shard {rel} decision_refs item missing required key", file=sys.stderr)
+                            return 1
+                        if ref.get("edge_status") not in ("extracted", "hypothesis"):
+                            print(f"[FAIL] Shard {rel} decision_refs item has invalid edge_status", file=sys.stderr)
+                            return 1
+                        if ref.get("source_system") not in ("PIWi", "OParl"):
+                            print(f"[FAIL] Shard {rel} decision_refs item has invalid source_system", file=sys.stderr)
+                            return 1
     except Exception as e:  # noqa: BLE001
         print(f"[FAIL] Error validating sample manifest: {e}", file=sys.stderr)
         return 1

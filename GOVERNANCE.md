@@ -23,7 +23,7 @@ Every transition beyond raw `extracted` ingestion obeys strict separation of dut
 ## §3 Verification Tiers
 | Tier | Scope | Required Approvers | Mandatory Artifacts |
 | :--- | :--- | :--- | :--- |
-| **Tier 0** | Raw `extracted` ingestion from automated adapters | Automated driver + schema gate | `source_url`, `retrieved_at`, `http_status`, `content_sha256` |
+| **Tier 0** | Raw `extracted` ingestion from automated adapters/seeds (`status="extracted"`, `konfidenz < 1.0`, e.g. `0.95` — never `"verified"`) | Automated driver + schema gate | `source_url`, `retrieved_at`, `http_status`, `content_sha256` |
 | **Tier 1** | Standard Ring-0 entity/fact attestation & non-high-impact hypotheses | **1 independent Attester** (`attested_by != proposed_by`) | `evidence_urls`, `evidence_hashes`, `rationale` |
 | **Tier 2** | **High-impact claims:** fiscal snapshots, `Substanzverzehr` / `INFRA_CUT`, contested/disputed claims, or claims feeding public reports/motions | **2 independent Reviewers** (`attested_by` + `seconded_by`, pairwise distinct from `proposed_by`) | Dual-signed JSONL event, `evidence_hashes`, `archive_urls`, `rationale`, human sign-off |
 

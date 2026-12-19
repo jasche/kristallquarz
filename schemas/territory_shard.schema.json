@@ -1,154 +1,266 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "bucket_values": {
-      "type": "object",
+      "properties": {
+        "aufwand_eur": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "ertrag_eur": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "saldo_eur": {
+          "type": "number"
+        }
+      },
       "required": [
         "aufwand_eur",
         "ertrag_eur",
         "saldo_eur"
       ],
-      "properties": {
-        "aufwand_eur": {
-          "type": "number",
-          "minimum": 0
+      "type": "object"
+    },
+    "decision_refs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "edge_status": {
+            "enum": [
+              "extracted",
+              "hypothesis"
+            ],
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "source_system": {
+            "enum": [
+              "PIWi",
+              "OParl"
+            ],
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
         },
-        "ertrag_eur": {
-          "type": "number",
-          "minimum": 0
-        },
-        "saldo_eur": {
-          "type": "number"
-        }
-      }
+        "required": [
+          "entity_id",
+          "title",
+          "date",
+          "source_system",
+          "source_url",
+          "edge_status"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
     },
     "year_buckets": {
-      "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/bucket_values"
-      }
+      },
+      "type": "object"
     }
   },
-  "title": "KristallquarzTerritoryShard",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
   "description": "Schema for modular territory shard files (<ags>.json).",
-  "type": "object",
-  "required": [
-    "ags",
-    "entities"
-  ],
   "properties": {
     "ags": {
       "type": "string"
     },
-    "entities": {
-      "type": "object",
+    "body_to_orgs": {
       "additionalProperties": {
-        "type": "object",
-        "required": [
-          "typ",
-          "name"
-        ],
-        "properties": {
-          "typ": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "quelle_id": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "konfidenz": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          },
-          "ags": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "source_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "has_raw_payload": {
-            "type": "boolean"
-          },
-          "bundesland": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "kreis": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "props": {
-            "type": "object"
-          }
-        }
-      }
-    },
-    "sources": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
       "type": "object"
     },
-    "body_to_orgs": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
-    "org_to_meetings": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
-    "meeting_to_papers": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
-    "org_to_persons": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
-    "paper_to_originators": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
-    },
     "budget_tree": {
-      "type": "object",
+      "properties": {
+        "@context": {
+          "type": "string"
+        },
+        "@id": {
+          "pattern": "^urn:kristallquarz:",
+          "type": "string"
+        },
+        "@type": {
+          "const": "kq:BudgetTree"
+        },
+        "ags": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "dataset_id": {
+          "type": "string"
+        },
+        "dezernate": {
+          "items": {
+            "properties": {
+              "@id": {
+                "pattern": "^urn:kristallquarz:",
+                "type": "string"
+              },
+              "@type": {
+                "const": "kq:BudgetDezernat"
+              },
+              "aemter": {
+                "items": {
+                  "properties": {
+                    "@id": {
+                      "pattern": "^urn:kristallquarz:",
+                      "type": "string"
+                    },
+                    "@type": {
+                      "const": "kq:BudgetAmt"
+                    },
+                    "amt_code": {
+                      "pattern": "^([0-9]{2}|99)$",
+                      "type": "string"
+                    },
+                    "amt_id": {
+                      "type": "string"
+                    },
+                    "by_year": {
+                      "$ref": "#/$defs/year_buckets"
+                    },
+                    "decision_refs": {
+                      "$ref": "#/$defs/decision_refs"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "produktgruppen": {
+                      "items": {
+                        "properties": {
+                          "@id": {
+                            "pattern": "^urn:kristallquarz:",
+                            "type": "string"
+                          },
+                          "@type": {
+                            "const": "kq:BudgetProduktgruppe"
+                          },
+                          "by_year": {
+                            "$ref": "#/$defs/year_buckets"
+                          },
+                          "decision_refs": {
+                            "$ref": "#/$defs/decision_refs"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "@id",
+                          "@type",
+                          "by_year",
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 9,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "@id",
+                    "@type",
+                    "amt_code",
+                    "amt_id",
+                    "by_year",
+                    "name",
+                    "produktgruppen"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "by_year": {
+                "$ref": "#/$defs/year_buckets"
+              },
+              "decision_refs": {
+                "$ref": "#/$defs/decision_refs"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "@id",
+              "@type",
+              "aemter",
+              "by_year",
+              "id",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "konfidenz": {
+          "exclusiveMaximum": 1.0,
+          "minimum": 0,
+          "type": "number"
+        },
+        "landing_page": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "spatial_split_2025": {
+          "additionalProperties": {
+            "$ref": "#/$defs/bucket_values"
+          },
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "extracted",
+            "attested",
+            "verified"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "totals_by_year": {
+          "$ref": "#/$defs/year_buckets"
+        },
+        "years": {
+          "type": "object"
+        }
+      },
       "required": [
         "@context",
         "@id",
@@ -168,170 +280,111 @@
         "totals_by_year",
         "years"
       ],
-      "properties": {
-        "ags": {
-          "type": "string"
-        },
-        "content_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "dataset_id": {
-          "type": "string"
-        },
-        "dezernate": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "@id",
-              "@type",
-              "aemter",
-              "by_year",
-              "id",
-              "name"
-            ],
-            "properties": {
-              "aemter": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "@id",
-                    "@type",
-                    "amt_code",
-                    "amt_id",
-                    "by_year",
-                    "name",
-                    "produktgruppen"
-                  ],
-                  "properties": {
-                    "amt_code": {
-                      "type": "string",
-                      "pattern": "^([0-9]{2}|99)$"
-                    },
-                    "amt_id": {
-                      "type": "string"
-                    },
-                    "by_year": {
-                      "$ref": "#/$defs/year_buckets"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "produktgruppen": {
-                      "type": "array",
-                      "maxItems": 9,
-                      "items": {
-                        "type": "object",
-                        "required": [
-                          "@id",
-                          "@type",
-                          "by_year",
-                          "id",
-                          "name"
-                        ],
-                        "properties": {
-                          "by_year": {
-                            "$ref": "#/$defs/year_buckets"
-                          },
-                          "id": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "@id": {
-                            "type": "string",
-                            "pattern": "^urn:kristallquarz:"
-                          },
-                          "@type": {
-                            "const": "kq:BudgetProduktgruppe"
-                          }
-                        }
-                      }
-                    },
-                    "@id": {
-                      "type": "string",
-                      "pattern": "^urn:kristallquarz:"
-                    },
-                    "@type": {
-                      "const": "kq:BudgetAmt"
-                    }
-                  }
-                }
-              },
-              "by_year": {
-                "$ref": "#/$defs/year_buckets"
-              },
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "@id": {
-                "type": "string",
-                "pattern": "^urn:kristallquarz:"
-              },
-              "@type": {
-                "const": "kq:BudgetDezernat"
-              }
-            }
+      "type": "object"
+    },
+    "entities": {
+      "additionalProperties": {
+        "properties": {
+          "ags": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bundesland": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_raw_payload": {
+            "type": "boolean"
+          },
+          "konfidenz": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "kreis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "props": {
+            "type": "object"
+          },
+          "quelle_id": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "typ": {
+            "type": "string"
           }
         },
-        "konfidenz": {
-          "type": "number",
-          "minimum": 0,
-          "exclusiveMaximum": 1.0
-        },
-        "landing_page": {
+        "required": [
+          "typ",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "meeting_to_papers": {
+      "additionalProperties": {
+        "items": {
           "type": "string"
         },
-        "license": {
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "org_to_meetings": {
+      "additionalProperties": {
+        "items": {
           "type": "string"
         },
-        "retrieved_at": {
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "org_to_persons": {
+      "additionalProperties": {
+        "items": {
           "type": "string"
         },
-        "source_url": {
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "paper_to_originators": {
+      "additionalProperties": {
+        "items": {
           "type": "string"
         },
-        "spatial_split_2025": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/bucket_values"
-          }
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "extracted",
-            "attested",
-            "verified"
-          ]
-        },
-        "title": {
-          "type": "string"
-        },
-        "totals_by_year": {
-          "$ref": "#/$defs/year_buckets"
-        },
-        "years": {
-          "type": "object"
-        },
-        "@context": {
-          "type": "string"
-        },
-        "@id": {
-          "type": "string",
-          "pattern": "^urn:kristallquarz:"
-        },
-        "@type": {
-          "const": "kq:BudgetTree"
-        }
-      }
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "sources": {
+      "type": "object"
     }
   },
-  "additionalProperties": true
+  "required": [
+    "ags",
+    "entities"
+  ],
+  "title": "KristallquarzTerritoryShard",
+  "type": "object"
 }

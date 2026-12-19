@@ -14,7 +14,7 @@
     "sample_shards": 3,
     "total_entities": 120
   },
-  "generated_at": "2026-12-19T14:09:49.701366+00:00",
+  "generated_at": "2026-12-19T21:04:54.460944+00:00",
   "geo_coverage": {
     "by_ags": {
       "01001000": {
@@ -11431,12 +11431,14 @@
         "ags": "08212000",
         "ars": "082120000000",
         "bez": "Stadtkreis",
-        "body_count": 0,
-        "body_ids": [],
+        "body_count": 1,
+        "body_ids": [
+          "https://web2.karlsruhe.de/ris/oparl/bodies/0001"
+        ],
         "bundesland_ags": "08",
         "bundesland_name": "Baden-Württemberg",
         "ebene": "kreisfreie_stadt",
-        "has_activity": false,
+        "has_activity": true,
         "kreis_ags": "08212",
         "lat": 49.00945,
         "layers": {
@@ -11478,13 +11480,13 @@
           }
         },
         "lon": 8.4106,
-        "meeting_count": 0,
+        "meeting_count": 100,
         "name": "Karlsruhe",
         "observability_score": null,
-        "org_count": 0,
+        "org_count": 99,
         "overall_maturity": "UNSCANNED",
-        "paper_count": 0,
-        "person_count": 0
+        "paper_count": 100,
+        "person_count": 100
       },
       "08215000": {
         "ags": "08215000",
@@ -21145,12 +21147,14 @@
         "ags": "14612000",
         "ars": "146120000000",
         "bez": "Kreisfreie Stadt",
-        "body_count": 0,
-        "body_ids": [],
+        "body_count": 1,
+        "body_ids": [
+          "http://oparl.dresden.de/bodies/0001"
+        ],
         "bundesland_ags": "14",
         "bundesland_name": "Sachsen",
         "ebene": "kreisfreie_stadt",
-        "has_activity": false,
+        "has_activity": true,
         "kreis_ags": "14612",
         "lat": 51.07715,
         "layers": {
@@ -21192,13 +21196,13 @@
           }
         },
         "lon": 13.77315,
-        "meeting_count": 0,
+        "meeting_count": 100,
         "name": "Dresden",
         "observability_score": null,
-        "org_count": 0,
+        "org_count": 100,
         "overall_maturity": "UNSCANNED",
-        "paper_count": 0,
-        "person_count": 0
+        "paper_count": 100,
+        "person_count": 100
       },
       "14625000": {
         "ags": "14625000",
@@ -23790,6 +23794,17 @@
         "person_count": 0,
         "state_name": "Sachsen-Anhalt"
       },
+      "Dresden": {
+        "body_count": 1,
+        "body_ids": [
+          "http://oparl.dresden.de/bodies/0001"
+        ],
+        "meeting_count": 100,
+        "org_count": 100,
+        "paper_count": 100,
+        "person_count": 100,
+        "state_name": "Sachsen"
+      },
       "Düsseldorf": {
         "body_count": 1,
         "body_ids": [
@@ -23822,6 +23837,17 @@
         "paper_count": 127,
         "person_count": 58,
         "state_name": "Hessen"
+      },
+      "Karlsruhe": {
+        "body_count": 1,
+        "body_ids": [
+          "https://web2.karlsruhe.de/ris/oparl/bodies/0001"
+        ],
+        "meeting_count": 100,
+        "org_count": 99,
+        "paper_count": 100,
+        "person_count": 100,
+        "state_name": "Baden-Württemberg"
       },
       "Krefeld": {
         "body_count": 1,
@@ -24192,15 +24218,16 @@
     },
     "by_state": {
       "Baden-Württemberg": {
-        "body_count": 2,
+        "body_count": 3,
         "body_ids": [
           "https://oparl.politik-bei-uns.de/body/5614e69d1ae6a03e7a661225",
-          "https://oparl.politik-bei-uns.de/body/5c065d9e2c66dc3b52d3995c"
+          "https://oparl.politik-bei-uns.de/body/5c065d9e2c66dc3b52d3995c",
+          "https://web2.karlsruhe.de/ris/oparl/bodies/0001"
         ],
-        "meeting_count": 0,
-        "org_count": 10,
-        "paper_count": 4,
-        "person_count": 109
+        "meeting_count": 100,
+        "org_count": 109,
+        "paper_count": 104,
+        "person_count": 209
       },
       "Bayern": {
         "body_count": 26,
@@ -24365,14 +24392,15 @@
         "person_count": 190
       },
       "Sachsen": {
-        "body_count": 1,
+        "body_count": 2,
         "body_ids": [
+          "http://oparl.dresden.de/bodies/0001",
           "https://oparl.politik-bei-uns.de/body/5c07eb7b2c66dc3b523ef15c"
         ],
-        "meeting_count": 0,
-        "org_count": 177,
-        "paper_count": 0,
-        "person_count": 1000
+        "meeting_count": 100,
+        "org_count": 277,
+        "paper_count": 100,
+        "person_count": 1100
       },
       "Sachsen-Anhalt": {
         "body_count": 2,
@@ -24411,7 +24439,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24427,7 +24455,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24443,7 +24471,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24459,7 +24487,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24475,7 +24503,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24491,7 +24519,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24507,7 +24535,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24523,7 +24551,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24540,7 +24568,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24557,7 +24585,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24574,7 +24602,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24591,7 +24619,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24608,7 +24636,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24625,7 +24653,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24642,7 +24670,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24658,7 +24686,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5637",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24674,7 +24702,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24690,7 +24718,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24706,7 +24734,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24722,7 +24750,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24738,7 +24766,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24754,7 +24782,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24770,7 +24798,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24786,7 +24814,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3888221;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24802,7 +24830,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3710949;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24818,7 +24846,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701513;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24834,7 +24862,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586736;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24850,7 +24878,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3586105;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24866,7 +24894,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3574379;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24882,7 +24910,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3550011;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24898,7 +24926,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3546463;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24914,7 +24942,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24930,7 +24958,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     {
@@ -24946,7 +24974,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7678",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24962,7 +24990,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7500",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24978,7 +25006,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7437",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -24993,7 +25021,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -25009,7 +25037,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -25025,7 +25053,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -25041,7 +25069,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     {
@@ -25057,7 +25085,7 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de",
-      "status": "verified",
+      "status": "extracted",
       "typ": "body"
     },
     {
@@ -25072,7 +25100,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1",
-      "status": "verified",
+      "status": "extracted",
       "typ": "body"
     },
     {
@@ -25087,7 +25115,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1",
-      "status": "verified",
+      "status": "extracted",
       "typ": "body"
     }
   ],

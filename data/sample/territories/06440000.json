@@ -41,7 +41,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1",
-      "status": "verified",
+      "status": "extracted",
       "typ": "body"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434": {
@@ -57,7 +57,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4434",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435": {
@@ -73,7 +73,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4435",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440": {
@@ -89,7 +89,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4440",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445": {
@@ -105,7 +105,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450": {
@@ -121,7 +121,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455": {
@@ -137,7 +137,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475": {
@@ -153,7 +153,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480": {
@@ -169,7 +169,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
-      "status": "verified",
+      "status": "extracted",
       "typ": "meeting"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1": {
@@ -184,7 +184,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17": {
@@ -199,7 +199,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-17",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18": {
@@ -214,7 +214,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-18",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2": {
@@ -229,7 +229,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-2",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25": {
@@ -244,7 +244,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-25",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27": {
@@ -259,7 +259,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-27",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29": {
@@ -274,7 +274,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-29",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3": {
@@ -289,7 +289,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-3",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30": {
@@ -304,7 +304,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-30",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31": {
@@ -319,7 +319,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-31",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33": {
@@ -334,7 +334,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-33",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37": {
@@ -349,7 +349,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-37",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39": {
@@ -364,7 +364,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-39",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4": {
@@ -379,7 +379,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-4",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40": {
@@ -394,7 +394,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-40",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43": {
@@ -409,7 +409,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-43",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44": {
@@ -424,7 +424,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-44",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45": {
@@ -439,7 +439,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-45",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46": {
@@ -454,7 +454,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-46",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47": {
@@ -469,7 +469,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-47",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5": {
@@ -484,7 +484,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6": {
@@ -499,7 +499,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7": {
@@ -514,7 +514,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8": {
@@ -529,7 +529,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8",
-      "status": "verified",
+      "status": "extracted",
       "typ": "organization"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255": {
@@ -546,7 +546,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258": {
@@ -563,7 +563,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15258",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269": {
@@ -580,7 +580,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15269",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270": {
@@ -597,7 +597,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15270",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271": {
@@ -614,7 +614,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15271",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272": {
@@ -631,7 +631,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15272",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280": {
@@ -648,7 +648,7 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15280",
-      "status": "verified",
+      "status": "extracted",
       "typ": "paper"
     }
   },
