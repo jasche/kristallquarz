@@ -798,9 +798,9 @@
             border-top: 1px solid #1E2E4A;
             padding-bottom: env(safe-area-inset-bottom);
             z-index: 60;
-            display: flex;
+            display: flex !important;
             justify-content: space-around;
-            height: 56px;
+            min-height: 56px;
         }
         .mobile-tab-btn {
             background: none; border: none; color: var(--text-secondary);
@@ -813,20 +813,42 @@
             #mobileTabBar { display: none !important; }
         }
         @media (max-width: 768px) {
-            .topbar { flex-wrap: wrap; }
+            .topbar { position: static; flex-wrap: wrap; }
+            .workspace { display: block; padding: 8px 8px calc(68px + env(safe-area-inset-bottom)) 8px; min-height: calc(100vh - 60px); }
             .stats-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
             .map-overlay-controls { position: static; display: flex; overflow-x: auto; margin-bottom: 8px; }
             .map-legend { position: static; margin-top: 8px; }
             input, select { font-size: 16px !important; min-height: 38px; }
+
+            /* Pane Isolation */
+            body:not([data-mobile-pane]) .bottom-panel, body:not([data-mobile-pane]) #sidebarFilterPanel, body:not([data-mobile-pane]) .inspector-panel { display: none !important; }
+            body[data-mobile-pane="map"] .bottom-panel, body[data-mobile-pane="map"] #sidebarFilterPanel, body[data-mobile-pane="map"] .inspector-panel { display: none !important; }
+            body[data-mobile-pane="map"] .map-panel { display: flex !important; flex-direction: column; }
             
-            .bottom-panel { position: fixed; top: auto; bottom: 56px; left: 0; right: 0; z-index: 50; max-height: 70vh; overflow-y: auto; }
-            #sidebarFilterPanel { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 55; }
-            .inspector-panel { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 55; }
-        }
-        @media (max-width: 640px) {
-            #dataTableBody tr { display: block; border-bottom: 1px solid var(--border); padding: 12px 0; }
-            #dataTableBody td { display: block; border: none; padding: 4px 8px; }
-            #dataTableBody thead { display: none; }
+            body[data-mobile-pane="data"] .map-panel, body[data-mobile-pane="data"] #sidebarFilterPanel, body[data-mobile-pane="data"] .inspector-panel { display: none !important; }
+            body[data-mobile-pane="data"] .bottom-panel { display: flex !important; flex-direction: column; position: static !important; max-height: none !important; width: 100%; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+            
+            body[data-mobile-pane="inspector"] .map-panel, body[data-mobile-pane="inspector"] .bottom-panel, body[data-mobile-pane="inspector"] #sidebarFilterPanel { display: none !important; }
+            body[data-mobile-pane="inspector"] .inspector-panel { display: flex !important; flex-direction: column; position: static !important; max-height: none !important; width: 100%; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+            
+            body[data-mobile-pane="filters"] .map-panel, body[data-mobile-pane="filters"] .bottom-panel, body[data-mobile-pane="filters"] .inspector-panel { display: none !important; }
+            body[data-mobile-pane="filters"] #sidebarFilterPanel { display: flex !important; flex-direction: column; position: static !important; max-height: none !important; width: 100%; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+            /* Two-Row panel-header */
+            .bottom-panel .panel-header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; }
+            .bottom-panel .panel-tabs { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            .bottom-panel .panel-tabs::-webkit-scrollbar { display: none; }
+            .bottom-panel .tab-btn { white-space: nowrap; flex: 0 0 auto; }
+            .bottom-panel .panel-header > div:last-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+            #docsTableControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+            .bottom-panel select.dark-select { flex: 1 1 160px; max-width: 100%; min-width: 0; font-size: 16px; }
+
+            /* Full-Width Mobile Cards */
+            #documentsView thead, #inventoryView thead { display: none !important; }
+            #documentsView table, #documentsView tbody, #documentsView tr, #documentsView td, #inventoryView table, #inventoryView tbody, #inventoryView tr, #inventoryView td { display: block; width: 100%; box-sizing: border-box; }
+            #documentsView tbody tr, #inventoryView tbody tr { background: var(--bg-card, #111A2B); border: 1px solid var(--border, #1E2E4A); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+            #documentsView tbody td, #inventoryView tbody td { border: none; border-bottom: none; padding: 3px 0; text-align: left !important; overflow-wrap: anywhere; white-space: normal; }
+            .bottom-panel .table-wrap { overflow-x: hidden; padding: 10px; max-height: none; }
         }
         
         /* Epistemic Badges */
@@ -838,7 +860,7 @@
 
     </style>
 </head>
-<body>
+<body data-mobile-pane="map">
     <header class="topbar">
         <div class="brand">
             <span class="brand-pulse"></span>
@@ -1093,6 +1115,32 @@ python -m http.server 8000</pre>
     </main>
 
     <script>
+        function switchMobilePane(pane) {
+            state.previousMobilePane = document.body.getAttribute("data-mobile-pane") || "map";
+            document.body.setAttribute("data-mobile-pane", pane);
+            document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
+                if (btn.getAttribute("data-mobile-pane") === pane) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+            if (pane === "data") {
+                const bottomPanel = document.querySelector(".bottom-panel");
+                if (bottomPanel && bottomPanel.classList.contains("collapsed")) {
+                    bottomPanel.classList.remove("collapsed");
+                    const toggleBtn = document.getElementById("toggleBottomPanelBtn");
+                    if (toggleBtn) toggleBtn.textContent = "▾ Einklappen";
+                }
+                if (state.activeTab === "budget" && typeof renderBudgetTreemap === "function") {
+                    requestAnimationFrame(() => renderBudgetTreemap());
+                }
+            }
+            if (pane === "map" && state.map) {
+                setTimeout(() => state.map.resize(), 40);
+            }
+        }
+
         const GERMANY_VIEW = { center: [10.3, 51.15], zoom: 5.4 };
         const WIESBADEN_VIEW = { center: [8.255, 50.078], zoom: 11.2 };
 
@@ -2330,6 +2378,7 @@ python -m http.server 8000</pre>
 
                 tr.addEventListener("click", () => {
                     selectEntity(item.id);
+                    if (window.innerWidth <= 768) switchMobilePane("inspector");
                 });
                 tbody.appendChild(tr);
             });
@@ -2502,9 +2551,11 @@ python -m http.server 8000</pre>
                                 });
                                 focusKreisOnMap(bb.bundesland, bb.kreis);
                                 selectEntity(bb.id);
+                                if (window.innerWidth <= 768) switchMobilePane("inspector");
                                 return;
                             }
                             selectEntity(bb.id);
+                            if (window.innerWidth <= 768) switchMobilePane("inspector");
                         });
                         tbody.appendChild(bTr);
                     });
@@ -2896,8 +2947,7 @@ python -m http.server 8000</pre>
             
             // on mobile, switch to data tab
             if (window.innerWidth <= 768) {
-                const dataBtn = document.querySelector('.mobile-tab-btn[data-mobile-pane="data"]');
-                if (dataBtn) dataBtn.click();
+                switchMobilePane("data");
             }
             
             state.page = 1;
@@ -3385,6 +3435,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                         label: `Kreis/Kommune: ${p.name || kreisName} (${p.ags})`,
                     });
                     if (state.popup) state.popup.remove();
+                    if (window.innerWidth <= 768) switchMobilePane("data");
                 });
             }
             const wiBtn = popupEl.querySelector("#popupZoomWiBtn");
@@ -3795,6 +3846,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                             label: `Ortsbezirk: ${p.nr} ${p.name}`,
                         });
                         if (state.popup) state.popup.remove();
+                        if (window.innerWidth <= 768) switchMobilePane("data");
                     });
                 } else {
                     popupEl.innerHTML = `
@@ -3818,6 +3870,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                             label: `Bundesland: ${p.name}`,
                         });
                         if (state.popup) state.popup.remove();
+                        if (window.innerWidth <= 768) switchMobilePane("data");
                     });
                     popupEl.querySelector("#popupZoomStateBtn").addEventListener("click", () => {
                         focusStateOnMap(p.name);
@@ -4134,6 +4187,13 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
         window.addEventListener("popstate", () => { applyUriState({ fromPopstate: true }); });
 
         function wireEvents() {
+            document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const pane = btn.getAttribute("data-mobile-pane");
+                    switchMobilePane(pane);
+                });
+            });
+
             document.getElementById("globalSearch").addEventListener("input", e => {
                 state.search = e.target.value;
                 state.page = 1;
@@ -4510,7 +4570,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
     </script>
 
     <!-- Mobile Bottom Navigation Bar -->
-    <nav id="mobileTabBar" style="display: none;">
+    <nav id="mobileTabBar">
         <button class="mobile-tab-btn active" data-mobile-pane="map">Karte</button>
         <button class="mobile-tab-btn" data-mobile-pane="data">Daten</button>
         <button class="mobile-tab-btn" data-mobile-pane="inspector">Inspektor</button>
