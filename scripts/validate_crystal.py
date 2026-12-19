@@ -63,6 +63,16 @@ def validate_sample_manifest(root: Path) -> int:
                 if not isinstance(bt.get("dezernate"), list) or len(bt.get("dezernate")) == 0:
                     print(f"[FAIL] Shard {rel} budget_tree has empty/missing dezernate", file=sys.stderr)
                     return 1
+                if "source_endpoints" in s_data:
+                    eps = s_data["source_endpoints"]
+                    ep_items = list(eps.values()) if isinstance(eps, dict) else (eps if isinstance(eps, list) else None)
+                    if ep_items is None:
+                        print(f"[FAIL] Shard {rel} has invalid source_endpoints", file=sys.stderr)
+                        return 1
+                    for ep in ep_items:
+                        if not isinstance(ep, dict) or ep.get("channel") not in ("opendata", "piwi", "oparl", "ris"):
+                            print(f"[FAIL] Shard {rel} has invalid source_endpoint entry", file=sys.stderr)
+                            return 1
                 ref_req = ("entity_id", "title", "date", "source_system", "source_url", "edge_status")
                 nodes_to_check = []
                 for dez in bt.get("dezernate", []):

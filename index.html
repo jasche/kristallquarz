@@ -1005,6 +1005,97 @@
             margin-bottom: 4px;
             text-transform: uppercase;
         }
+        /* Inspector 4-Channel Source Health Box */
+        .sources-health-box {
+            margin-top: 12px;
+            background: #111A2B;
+            border: 1px solid #1E2E4A;
+            border-radius: 8px;
+            padding: 10px 11px;
+        }
+        .sources-health-title {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #22D3EE;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .source-endpoint-row {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .source-endpoint-row:last-child {
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
+        .source-endpoint-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .source-channel-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .source-health-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+        .health-healthy {
+            color: #10B981;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid #10B981;
+        }
+        .health-degraded {
+            color: #F59E0B;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px dashed #F59E0B;
+        }
+        .health-inactive {
+            color: #F43F5E;
+            background: rgba(244, 63, 94, 0.14);
+            border: 2px double #F43F5E;
+        }
+        .health-error {
+            color: #F43F5E;
+            background: rgba(244, 63, 94, 0.18);
+            border: 2px double #F43F5E;
+        }
+        .health-unscanned {
+            color: #94a3b8;
+            background: rgba(51, 65, 85, 0.25);
+            border: 1px solid #475569;
+        }
+        .source-endpoint-url {
+            margin-top: 3px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            word-break: break-all;
+        }
+        .source-endpoint-url a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        .source-endpoint-url a:hover {
+            text-decoration: underline;
+        }
+        .source-endpoint-note {
+            margin-top: 2px;
+            font-size: 10.5px;
+            color: #94a3b8;
+        }
         .mobile-nav-history,
         .mobile-back-btn {
             display: none;
@@ -2958,6 +3049,78 @@ python -m http.server 8000</pre>
             });
         }
 
+        function resolveSourceEndpointsForAgs(ags) {
+            const normAgs = normalizeAgs8(ags) || String(ags || "").trim();
+            if (!normAgs) return null;
+            const loaded = state.loadedTerritories && state.loadedTerritories[normAgs];
+            const raw = (loaded && loaded.source_endpoints)
+                || (((state.activeCoverage && state.activeCoverage.by_ags) || {})[normAgs] || {}).source_endpoints
+                || (((state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {})[normAgs] || {}).source_endpoints
+                || null;
+            if (!raw) return null;
+            const list = Array.isArray(raw) ? raw : ["opendata", "piwi", "oparl", "ris"].map(k => raw[k]).filter(Boolean);
+            return list.length > 0 ? list : null;
+        }
+
+        function renderHealthBadge(ep) {
+            const health = String((ep && ep.health) || "unscanned").toLowerCase();
+            const mat = String((ep && ep.maturity) || "UNSCANNED");
+            const httpSuffix = ep && ep.http_status ? ` · HTTP ${ep.http_status}` : "";
+            if (health === "healthy") {
+                return `<span class="source-health-badge health-healthy">✓ AKTIV · ${escapeHtml(mat)}${escapeHtml(httpSuffix)}</span>`;
+            }
+            if (health === "degraded_silo") {
+                return `<span class="source-health-badge health-degraded">~ SILO / SCRAPER · ${escapeHtml(mat)}${escapeHtml(httpSuffix)}</span>`;
+            }
+            if (health === "inactive_gap") {
+                return `<span class="source-health-badge health-inactive">! INAKTIV / LÜCKE · ${escapeHtml(mat)}${escapeHtml(httpSuffix)}</span>`;
+            }
+            if (health === "probe_error") {
+                return `<span class="source-health-badge health-error">⚠ PROBE_ERROR${escapeHtml(httpSuffix)}</span>`;
+            }
+            return `<span class="source-health-badge health-unscanned">○ UNSCANNED</span>`;
+        }
+
+        function renderInspectorSourcesBox(ags) {
+            const normAgs = normalizeAgs8(ags) || String(ags || "").trim();
+            const endpoints = resolveSourceEndpointsForAgs(normAgs) || [
+                { channel: "opendata", label: "Open Data", url: null, maturity: "UNSCANNED", http_status: null, health: "unscanned", vendor_system: null, last_checked_utc: null, note: "Noch nicht geprüft" },
+                { channel: "piwi", label: "PIWi", url: null, maturity: "UNSCANNED", http_status: null, health: "unscanned", vendor_system: null, last_checked_utc: null, note: normAgs === "06414000" ? "Noch nicht geprüft" : "— (nur Wiesbaden)" },
+                { channel: "oparl", label: "OParl", url: null, maturity: "UNSCANNED", http_status: null, health: "unscanned", vendor_system: null, last_checked_utc: null, note: "Noch nicht geprüft" },
+                { channel: "ris", label: "RIS", url: null, maturity: "UNSCANNED", http_status: null, health: "unscanned", vendor_system: null, last_checked_utc: null, note: "Noch nicht geprüft" },
+            ];
+            const rowsHtml = endpoints.map(ep => {
+                const urlStr = ep.url ? String(ep.url) : "";
+                const safeUrl = urlStr && (urlStr.startsWith("http:") || urlStr.startsWith("https:")) ? urlStr : "";
+                const apiStr = ep.api_url ? String(ep.api_url) : "";
+                const safeApi = apiStr && apiStr !== urlStr && (apiStr.startsWith("http:") || apiStr.startsWith("https:")) ? apiStr : "";
+                const urlHtml = safeUrl
+                    ? `<div class="source-endpoint-url"><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeUrl)} ↗</a>${safeApi ? ` · <a href="${escapeHtml(safeApi)}" target="_blank" rel="noopener noreferrer">API ↗</a>` : ""}</div>`
+                    : `<div class="source-endpoint-url" style="color:#64748b;">—</div>`;
+                const metaParts = [];
+                if (ep.vendor_system) metaParts.push(ep.vendor_system);
+                if (ep.note) metaParts.push(ep.note);
+                if (ep.last_checked_utc) metaParts.push(String(ep.last_checked_utc).slice(0, 19).replace("T", " ") + " UTC");
+                const noteHtml = metaParts.length ? `<div class="source-endpoint-note">${escapeHtml(metaParts.join(" · "))}</div>` : "";
+                return `
+                    <div class="source-endpoint-row" data-channel="${escapeHtml(ep.channel || "")}">
+                        <div class="source-endpoint-top">
+                            <span class="source-channel-label">${escapeHtml(ep.label || ep.channel || "")}</span>
+                            ${renderHealthBadge(ep)}
+                        </div>
+                        ${urlHtml}
+                        ${noteHtml}
+                    </div>
+                `;
+            }).join("");
+            return `
+                <div id="inspectorSourcesBox" class="sources-health-box">
+                    <div class="sources-health-title">KOMMUNALE QUELLEN &amp; HEALTH-STATUS</div>
+                    ${rowsHtml}
+                </div>
+            `;
+        }
+
         function selectEntity(entityId, { skipUriSync = false } = {}) {
             const entities = state.payload.entities || {};
             const ent = entities[entityId];
@@ -3023,6 +3186,11 @@ python -m http.server 8000</pre>
                 rows.push([k, valHtml]);
             });
 
+            const resolvedSourceAgs = normalizeAgs8(ent.ags || props.hat_ags)
+                || ((entityId === "body:wiesbaden" || entityId.startsWith("ortsbezirk:")) ? "06414000" : "")
+                || (state.regionFilter && state.regionFilter.ags ? normalizeAgs8(state.regionFilter.ags) : "");
+            const inspectorSourcesHtml = renderInspectorSourcesBox(resolvedSourceAgs);
+
             inspector.innerHTML = `
                 <h3 class="inspector-title">${escapeHtml(props.hat_titel || ent.name || entityId)}</h3>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -3033,6 +3201,7 @@ python -m http.server 8000</pre>
                     ${rows.map(([k, v]) => `<div class="kv-key">${escapeHtml(k)}</div><div class="kv-val">${v}</div>`).join("")}
                 </div>
                 <div id="liveJsonStatus" style="font-size:11px; color:var(--text-muted);"></div>
+                ${inspectorSourcesHtml}
                 <div class="graph-box">
                     <div class="graph-title">Beziehungsgraph (Klick auf Knoten)</div>
                     <svg id="relationGraph" viewBox="0 0 320 210"></svg>
@@ -3103,6 +3272,7 @@ python -m http.server 8000</pre>
                     <span>Sitzungen: <b>${(kCov && kCov.meeting_count) || 0}</b></span>
                     <span>Drucksachen: <b>${(kCov && kCov.paper_count) || 0}</b></span>
                 </div>
+                ${renderInspectorSourcesBox(rf.ags || (kCov && kCov.ags) || "")}
             `;
         }
 

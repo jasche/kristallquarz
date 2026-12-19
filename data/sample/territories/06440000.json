@@ -676,6 +676,56 @@
   },
   "org_to_persons": {},
   "paper_to_originators": {},
+  "source_endpoints": [
+    {
+      "api_url": null,
+      "channel": "opendata",
+      "health": "unscanned",
+      "http_status": null,
+      "label": "Open Data",
+      "last_checked_utc": "2026-12-13T22:33:50.005513+00:00",
+      "maturity": "UNSCANNED",
+      "note": "Noch nicht geprüft (UNSCANNED)",
+      "url": null,
+      "vendor_system": null
+    },
+    {
+      "api_url": null,
+      "channel": "piwi",
+      "health": "unscanned",
+      "http_status": null,
+      "label": "PIWi",
+      "last_checked_utc": null,
+      "maturity": "UNSCANNED",
+      "note": "— (nur Wiesbaden)",
+      "url": null,
+      "vendor_system": null
+    },
+    {
+      "api_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/system",
+      "channel": "oparl",
+      "health": "healthy",
+      "http_status": null,
+      "label": "OParl",
+      "last_checked_utc": "2026-12-17T13:08:15.214380+00:00",
+      "maturity": "L3_OPEN_API",
+      "note": null,
+      "url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/system",
+      "vendor_system": "ekom21"
+    },
+    {
+      "api_url": null,
+      "channel": "ris",
+      "health": "healthy",
+      "http_status": null,
+      "label": "RIS",
+      "last_checked_utc": "2026-12-17T13:08:15.214380+00:00",
+      "maturity": "L3_OPEN_API",
+      "note": null,
+      "url": "https://rim.ekom21.de/aarbergen/",
+      "vendor_system": "ekom21"
+    }
+  ],
   "sources": {
     "oparl:rim.ekom21.de": {
       "body": [

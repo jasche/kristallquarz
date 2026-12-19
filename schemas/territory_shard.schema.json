@@ -65,6 +65,126 @@
       "maxItems": 8,
       "type": "array"
     },
+    "source_endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "api_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "opendata",
+            "piwi",
+            "oparl",
+            "ris"
+          ],
+          "type": "string"
+        },
+        "health": {
+          "enum": [
+            "healthy",
+            "degraded_silo",
+            "inactive_gap",
+            "probe_error",
+            "unscanned"
+          ],
+          "type": "string"
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label": {
+          "enum": [
+            "Open Data",
+            "PIWi",
+            "OParl",
+            "RIS"
+          ],
+          "type": "string"
+        },
+        "last_checked_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maturity": {
+          "enum": [
+            "L3_OPEN_API",
+            "L2_AGGREGIERT",
+            "L1_SILO_PDF",
+            "L0_BLIND",
+            "PROBE_ERROR",
+            "UNSCANNED"
+          ],
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vendor_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "channel",
+        "health",
+        "http_status",
+        "label",
+        "last_checked_utc",
+        "maturity",
+        "note",
+        "url",
+        "vendor_system"
+      ],
+      "type": "object"
+    },
+    "source_endpoints": {
+      "oneOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/source_endpoint"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "oparl": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "opendata": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "piwi": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "ris": {
+              "$ref": "#/$defs/source_endpoint"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    },
     "year_buckets": {
       "additionalProperties": {
         "$ref": "#/$defs/bucket_values"
@@ -376,6 +496,9 @@
         "type": "array"
       },
       "type": "object"
+    },
+    "source_endpoints": {
+      "$ref": "#/$defs/source_endpoints"
     },
     "sources": {
       "type": "object"

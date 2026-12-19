@@ -1,8 +1,260 @@
 {
+  "$defs": {
+    "source_endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "api_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "opendata",
+            "piwi",
+            "oparl",
+            "ris"
+          ],
+          "type": "string"
+        },
+        "health": {
+          "enum": [
+            "healthy",
+            "degraded_silo",
+            "inactive_gap",
+            "probe_error",
+            "unscanned"
+          ],
+          "type": "string"
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label": {
+          "enum": [
+            "Open Data",
+            "PIWi",
+            "OParl",
+            "RIS"
+          ],
+          "type": "string"
+        },
+        "last_checked_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maturity": {
+          "enum": [
+            "L3_OPEN_API",
+            "L2_AGGREGIERT",
+            "L1_SILO_PDF",
+            "L0_BLIND",
+            "PROBE_ERROR",
+            "UNSCANNED"
+          ],
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vendor_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "channel",
+        "health",
+        "http_status",
+        "label",
+        "last_checked_utc",
+        "maturity",
+        "note",
+        "url",
+        "vendor_system"
+      ],
+      "type": "object"
+    },
+    "source_endpoints": {
+      "oneOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/source_endpoint"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "oparl": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "opendata": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "piwi": {
+              "$ref": "#/$defs/source_endpoint"
+            },
+            "ris": {
+              "$ref": "#/$defs/source_endpoint"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    }
+  },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KristallquarzManifest",
+  "additionalProperties": true,
   "description": "Schema for Kristallquarz modular root manifest (manifest.json).",
-  "type": "object",
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "geo_coverage": {
+      "properties": {
+        "by_ags": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "properties": {
+              "source_endpoints": {
+                "$ref": "#/$defs/source_endpoints"
+              }
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "by_kreis": {
+          "type": "object"
+        },
+        "by_state": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "by_state",
+        "by_kreis",
+        "by_ags"
+      ],
+      "type": "object"
+    },
+    "mode": {
+      "enum": [
+        "modular",
+        "monolith"
+      ],
+      "type": "string"
+    },
+    "observability_summary": {
+      "properties": {
+        "scanned_territories": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total_territories": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_territories",
+        "scanned_territories"
+      ],
+      "type": "object"
+    },
+    "recent_items": {
+      "items": {
+        "properties": {
+          "ags": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bundesland": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "konfidenz": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "kreis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "props": {
+            "type": "object"
+          },
+          "quelle_id": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "typ": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "typ",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "sources_summary": {
+      "type": "object"
+    },
+    "territory_files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "total_entities": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
   "required": [
     "generated_at",
     "mode",
@@ -12,63 +264,6 @@
     "geo_coverage",
     "territory_files"
   ],
-  "properties": {
-    "generated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "mode": {
-      "type": "string",
-      "enum": ["modular", "monolith"]
-    },
-    "total_entities": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "sources_summary": {
-      "type": "object"
-    },
-    "observability_summary": {
-      "type": "object",
-      "required": ["total_territories", "scanned_territories"],
-      "properties": {
-        "total_territories": { "type": "integer", "minimum": 0 },
-        "scanned_territories": { "type": "integer", "minimum": 0 }
-      }
-    },
-    "geo_coverage": {
-      "type": "object",
-      "required": ["by_state", "by_kreis", "by_ags"],
-      "properties": {
-        "by_state": { "type": "object" },
-        "by_kreis": { "type": "object" },
-        "by_ags": { "type": "object" }
-      }
-    },
-    "territory_files": {
-      "type": "object",
-      "additionalProperties": { "type": "string" }
-    },
-    "recent_items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "typ", "name"],
-        "properties": {
-          "id": { "type": "string" },
-          "typ": { "type": "string" },
-          "name": { "type": "string" },
-          "quelle_id": { "type": "string" },
-          "status": { "type": "string" },
-          "konfidenz": { "type": "number", "minimum": 0, "maximum": 1 },
-          "ags": { "type": ["string", "null"] },
-          "source_url": { "type": ["string", "null"] },
-          "bundesland": { "type": ["string", "null"] },
-          "kreis": { "type": ["string", "null"] },
-          "props": { "type": "object" }
-        }
-      }
-    }
-  },
-  "additionalProperties": true
+  "title": "KristallquarzManifest",
+  "type": "object"
 }
