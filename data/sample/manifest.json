@@ -14,7 +14,7 @@
     "sample_shards": 3,
     "total_entities": 120
   },
-  "generated_at": "2026-12-18T22:41:45.510977+00:00",
+  "generated_at": "2026-12-19T12:47:57.856028+00:00",
   "geo_coverage": {
     "by_ags": {
       "01001000": {
@@ -7130,21 +7130,21 @@
             "vendor_system": null
           },
           "haushalt_csv": {
-            "confidence": "verified",
-            "entity_count": 0,
-            "gap_reason": "Haushaltsdaten auf Open Data Wiesbaden nicht als maschinenlesbare CSV gefunden",
-            "maturity": "L1_SILO_PDF",
-            "observed_at": "2026-12-13T22:33:55.422359+00:00",
-            "source_url": "https://opendata.wiesbaden.de",
+            "confidence": "extracted",
+            "entity_count": 7,
+            "gap_reason": null,
+            "maturity": "L3_OPEN_API",
+            "observed_at": "2026-12-19T12:47:55.236910+00:00",
+            "source_url": "https://opendata.cloud.wiesbaden.de/api/hub/store/data/69cbc4f24da6a86120cf2143",
             "vendor_system": "Piveau / DKSR"
           },
           "open_data": {
             "confidence": "verified",
-            "entity_count": 0,
-            "gap_reason": "Keine Kerndatensätze über die Piveau-Open-Data-API gefunden",
-            "maturity": "L0_BLIND",
-            "observed_at": "2026-12-13T22:33:55.408560+00:00",
-            "source_url": "https://opendata.wiesbaden.de",
+            "entity_count": 2,
+            "gap_reason": null,
+            "maturity": "L3_OPEN_API",
+            "observed_at": "2026-12-19T11:44:41.362575+00:00",
+            "source_url": "https://opendata.cloud.wiesbaden.de",
             "vendor_system": "Piveau / DKSR"
           },
           "ris_oparl": {
@@ -7160,9 +7160,9 @@
         "lon": 8.24965,
         "meeting_count": 10,
         "name": "Wiesbaden",
-        "observability_score": 17,
+        "observability_score": 58,
         "org_count": 21,
-        "overall_maturity": "L1_SILO_PDF",
+        "overall_maturity": "L3_OPEN_API",
         "paper_count": 0,
         "person_count": 0
       },
@@ -24390,9 +24390,9 @@
   "mode": "modular",
   "observability_summary": {
     "L0_BLIND": 0,
-    "L1_SILO_PDF": 2,
+    "L1_SILO_PDF": 1,
     "L2_AGGREGIERT": 20,
-    "L3_OPEN_API": 13,
+    "L3_OPEN_API": 14,
     "UNSCANNED": 365,
     "scanned_territories": 35,
     "total_territories": 400

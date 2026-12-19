@@ -50,6 +50,19 @@ def validate_sample_manifest(root: Path) -> int:
             if not shard.exists():
                 print(f"[FAIL] Shard {rel} referenced for AGS {ags} missing at {shard}", file=sys.stderr)
                 return 1
+            with open(shard, "r", encoding="utf-8") as sf:
+                s_data = json.load(sf)
+            if "budget_tree" in s_data:
+                bt = s_data["budget_tree"]
+                if not (isinstance(bt.get("konfidenz"), (int, float)) and bt.get("konfidenz", 1.0) < 1.0):
+                    print(f"[FAIL] Shard {rel} budget_tree has konfidenz >= 1.0", file=sys.stderr)
+                    return 1
+                if len(bt.get("content_sha256", "")) != 64:
+                    print(f"[FAIL] Shard {rel} budget_tree has invalid content_sha256", file=sys.stderr)
+                    return 1
+                if not isinstance(bt.get("dezernate"), list) or len(bt.get("dezernate")) == 0:
+                    print(f"[FAIL] Shard {rel} budget_tree has empty/missing dezernate", file=sys.stderr)
+                    return 1
     except Exception as e:  # noqa: BLE001
         print(f"[FAIL] Error validating sample manifest: {e}", file=sys.stderr)
         return 1

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kristallquarz · Civic Situation Room</title>
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -789,6 +789,53 @@
             .workspace { grid-template-columns: 1fr; }
             .search-input { width: 100%; }
         }
+    
+        /* Mobile Tab Bar */
+        #mobileTabBar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #111A2B;
+            border-top: 1px solid #1E2E4A;
+            padding-bottom: env(safe-area-inset-bottom);
+            z-index: 60;
+            display: flex;
+            justify-content: space-around;
+            height: 56px;
+        }
+        .mobile-tab-btn {
+            background: none; border: none; color: var(--text-secondary);
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .mobile-tab-btn.active { color: var(--accent); }
+        
+        @media (min-width: 769px) {
+            #mobileTabBar { display: none !important; }
+        }
+        @media (max-width: 768px) {
+            .topbar { flex-wrap: wrap; }
+            .stats-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+            .map-overlay-controls { position: static; display: flex; overflow-x: auto; margin-bottom: 8px; }
+            .map-legend { position: static; margin-top: 8px; }
+            input, select { font-size: 16px !important; min-height: 38px; }
+            
+            .bottom-panel { position: fixed; top: auto; bottom: 56px; left: 0; right: 0; z-index: 50; max-height: 70vh; overflow-y: auto; }
+            #sidebarFilterPanel { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 55; }
+            .inspector-panel { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 55; }
+        }
+        @media (max-width: 640px) {
+            #dataTableBody tr { display: block; border-bottom: 1px solid var(--border); padding: 12px 0; }
+            #dataTableBody td { display: block; border: none; padding: 4px 8px; }
+            #dataTableBody thead { display: none; }
+        }
+        
+        /* Epistemic Badges */
+        .status-attested, .status-verified { border: 1px solid #10B981 !important; color: #10B981; }
+        .status-extracted { border: 1px solid #22D3EE !important; color: #22D3EE; }
+        .status-hypothesis { border: 1px dashed #F59E0B !important; color: #F59E0B; }
+        .status-disputed { border: 3px double #F43F5E !important; color: #F43F5E; }
+        .status-rejected, .status-superseded { border: 1px solid #475569 !important; color: #475569; }
+
     </style>
 </head>
 <body>
@@ -829,7 +876,7 @@ python -m http.server 8000</pre>
 
     <main class="workspace">
         <!-- Left Panel -->
-        <aside class="panel">
+        <aside class="panel" id="sidebarFilterPanel">
             <div class="panel-header">
                 <span>Ebenen &amp; Filter</span>
                 <button class="btn btn-sm" id="resetFiltersBtn">Reset</button>
@@ -882,8 +929,12 @@ python -m http.server 8000</pre>
                 <div class="filter-group">
                     <div class="filter-group-title">Konfidenz / Status</div>
                     <div class="toggle-item">
-                        <label><input type="checkbox" id="confVerified" checked> <span class="toggle-label-text">Verifiziert</span></label>
+                        <label><input type="checkbox" id="confVerified" checked> <span class="toggle-label-text">Attestiert / Verifiziert</span></label>
                         <span class="count-badge" id="countVerified">0</span>
+                    </div>
+                    <div class="toggle-item">
+                        <label><input type="checkbox" id="confExtracted" checked> <span class="toggle-label-text">Extrahiert</span></label>
+                        <span class="count-badge" id="countExtracted">0</span>
                     </div>
                     <div class="toggle-item">
                         <label><input type="checkbox" id="confHypothesis" checked> <span class="toggle-label-text">Hypothese</span></label>
@@ -947,12 +998,16 @@ python -m http.server 8000</pre>
                     <button class="tab-btn" id="tabInventoryBtn" data-tab="inventory">
                         Bestandsaufnahme (Kommunen &amp; Quellen) <span id="inventoryTotalLabel" style="font-family: var(--font-mono); margin-left: 5px;"></span>
                     </button>
+                    <button class="tab-btn" id="tabBudgetBtn" data-tab="budget">
+                        Haushalt &amp; Finanzen
+                    </button>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <div id="docsTableControls" style="display:flex; align-items:center; gap:8px;">
                         <label style="font-size:11px; text-transform:none; letter-spacing:0;">Sortierung:</label>
                         <select id="sortSelect" class="dark-select">
-                            <option value="date_desc">Datum (neueste zuerst)</option>
+                            <option value="date_desc">Datum (aktuellste zuerst)</option>
+                            <option value="date_future_desc">Datum (inkl. Zukunft 2027+)</option>
                             <option value="date_asc">Datum (älteste zuerst)</option>
                             <option value="relevance">Relevanz / Titel</option>
                         </select>
@@ -1014,6 +1069,24 @@ python -m http.server 8000</pre>
                         <tbody id="inventoryTableBody"></tbody>
                     </table>
                 </div>
+            </div>
+
+            <!-- Tab 3: Haushalt & Finanzen -->
+            <div id="budgetView" style="display: none; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+                    <div id="budgetKpiBar" style="display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary);"></div>
+                    <div style="display: flex; gap: 8px;">
+                        <select id="budgetMetricSelect" class="search-input" style="width: auto;">
+                            <option value="aufwand">Brutto-Aufwand 2025</option>
+                            <option value="saldo">Netto-Zuschussbedarf 2025</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="budgetBreadcrumb" style="margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);"></div>
+                <div id="budgetTreemapContainer" style="width: 100%; overflow-x: auto;">
+                    <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; min-width: 600px; height: auto; display: block;"></svg>
+                </div>
+                <div id="budgetEmptyState" style="display: none; padding: 32px; text-align: center; color: var(--text-secondary);"></div>
             </div>
         </section>
     </main>
@@ -1083,6 +1156,7 @@ python -m http.server 8000</pre>
             mode: "monolith",
             manifest: null,
             loadedTerritories: {},
+            budgetTrees: {},
             loadingTerritories: {},
             payload: null,
             rawGeo: {
@@ -1107,7 +1181,7 @@ python -m http.server 8000</pre>
                 paper: true,
                 organization: false,
             },
-            confidence: { verified: true, hypothesis: true },
+            confidence: { verified: true, extracted: true, hypothesis: true },
             activeTab: "documents",
             expandedSources: new Set(),
             sort: "date_desc",
@@ -1513,19 +1587,19 @@ python -m http.server 8000</pre>
             const s = String(status || "extracted").toLowerCase();
             switch (s) {
                 case "attested":
-                    return `<span class="status-badge status-attested">✓ ATTESTED</span>`;
+                    return `<span class="status-badge status-attested">✓ ATTESTIERT</span>`;
                 case "verified":
                     return `<span class="status-badge status-verified">✓ VERIFIZIERT</span>`;
                 case "extracted":
-                    return `<span class="status-badge status-extracted">● EXTRACTED</span>`;
+                    return `<span class="status-badge status-extracted">○ EXTRAHIERT</span>`;
                 case "hypothesis":
                     return `<span class="status-badge status-hypothesis">~ HYPOTHESE</span>`;
                 case "disputed":
-                    return `<span class="status-badge status-disputed">! DISPUTED</span>`;
+                    return `<span class="status-badge status-disputed">! STRITTIG</span>`;
                 case "rejected":
-                    return `<span class="status-badge status-rejected">✕ REJECTED</span>`;
+                    return `<span class="status-badge status-rejected">✕ ABGELEHNT</span>`;
                 case "superseded":
-                    return `<span class="status-badge status-superseded">↺ SUPERSEDED</span>`;
+                    return `<span class="status-badge status-superseded">↷ ERSETZT</span>`;
                 default:
                     return `<span class="status-badge status-extracted">● ${escapeHtml(s.toUpperCase())}</span>`;
             }
@@ -1611,6 +1685,7 @@ python -m http.server 8000</pre>
                     });
 
                     state.loadedTerritories[key] = terrData;
+                    if (terrData.budget_tree) state.budgetTrees[key] = terrData.budget_tree;
                     buildReverseIndexes(state.payload);
                     buildRecords();
                     return terrData;
@@ -2056,7 +2131,7 @@ python -m http.server 8000</pre>
         }
 
         function updateStatsAndBadges() {
-            const counts = { body: 0, ortsbezirk: 0, organization: 0, meeting: 0, paper: 0, verified: 0, hypothesis: 0 };
+            const counts = { body: 0, ortsbezirk: 0, organization: 0, meeting: 0, paper: 0, verified: 0, hypothesis: 0, extracted: 0 };
             if (state.mode === "modular" && !state.regionFilter && state.timeRange === "all" && state.confidence.verified) {
                 const summary = state.payload.sources_summary || {};
                 state.activeSources.forEach(qId => {
@@ -2168,7 +2243,17 @@ python -m http.server 8000</pre>
             });
 
             filtered.sort((a, b) => {
-                if (state.sort === "date_desc") return b.timestamp - a.timestamp || a.title.localeCompare(b.title);
+                const refNowMs = Math.max(Date.now(), Date.parse(state.payload.generated_at || "") || 0);
+                const horizonMs = refNowMs + 14 * 86400 * 1000;
+                
+                if (state.sort === "date_desc") {
+                    const catA = a.timestamp > horizonMs ? 2 : (a.timestamp > 0 ? 1 : 3);
+                    const catB = b.timestamp > horizonMs ? 2 : (b.timestamp > 0 ? 1 : 3);
+                    if (catA !== catB) return catA - catB;
+                    if (catA === 2) return a.timestamp - b.timestamp; // near future ascending
+                    return b.timestamp - a.timestamp || a.title.localeCompare(b.title);
+                }
+                if (state.sort === "date_future_desc") return b.timestamp - a.timestamp || a.title.localeCompare(b.title);
                 if (state.sort === "date_asc") return a.timestamp - b.timestamp || a.title.localeCompare(b.title);
                 return a.title.localeCompare(b.title);
             });
@@ -2793,6 +2878,296 @@ python -m http.server 8000</pre>
             document.getElementById("regionFilterPill").classList.remove("visible");
             state.page = 1;
             applyFiltersAndRender();
+        }
+
+
+        function filterDocumentsByAmt(amtCode, amtName) {
+            document.getElementById("globalSearch").value = "";
+            state.search = "";
+            
+            // set search query to specific amt filter
+            const filterStr = `amt:${amtCode}`;
+            document.getElementById("globalSearch").value = filterStr;
+            state.search = filterStr;
+            
+            // switch to documents tab
+            switchBottomTab("documents");
+            
+            // on mobile, switch to data tab
+            if (window.innerWidth <= 768) {
+                const dataBtn = document.querySelector('.mobile-tab-btn[data-mobile-pane="data"]');
+                if (dataBtn) dataBtn.click();
+            }
+            
+            state.page = 1;
+            applyFiltersAndRender();
+        }
+
+        let currentTreemapPath = [];
+
+        function renderBudgetTreemap(ags) {
+            const svg = document.getElementById("budgetTreemapSvg");
+            const emptyState = document.getElementById("budgetEmptyState");
+            const container = document.getElementById("budgetTreemapContainer");
+            const kpiBar = document.getElementById("budgetKpiBar");
+            const breadcrumb = document.getElementById("budgetBreadcrumb");
+            const metricSel = document.getElementById("budgetMetricSelect");
+            if (!svg || !emptyState) return;
+
+            const tree = state.budgetTrees[ags];
+            if (!tree) {
+                container.style.display = "none";
+                kpiBar.style.display = "none";
+                breadcrumb.style.display = "none";
+                metricSel.style.display = "none";
+                emptyState.style.display = "block";
+                
+                const cov = state.payload && state.payload.geo_coverage && state.payload.geo_coverage.by_ags ? state.payload.geo_coverage.by_ags[ags] : null;
+                const status = cov ? (cov.haushalt_csv || "UNSCANNED") : "UNSCANNED";
+                const reason = cov ? (cov.gap_reason || "") : "";
+                
+                let html = `<h4>Keine strukturierten Haushaltsdaten verfügbar</h4>`;
+                html += `<p style="margin:8px 0;">Status: <strong>${status}</strong> ${reason ? `(${reason})` : ""}</p>`;
+                if (ags !== "06414000") {
+                    html += `<button class="btn btn-primary" style="margin-top:16px;" onclick="document.getElementById('focusWiesbadenBtn').click(); switchBottomTab('budget');">Beispielhaushalt Wiesbaden ansehen</button>`;
+                }
+                emptyState.innerHTML = html;
+                return;
+            }
+
+            container.style.display = "block";
+            kpiBar.style.display = "flex";
+            breadcrumb.style.display = "block";
+            metricSel.style.display = "inline-block";
+            emptyState.style.display = "none";
+
+            const metric = metricSel.value || "aufwand"; // aufwand or saldo
+            
+            // KPI Bar
+            const t23 = tree.totals_by_year["2023"] || {};
+            const t25 = tree.totals_by_year["2025"] || {};
+            const a25 = (t25.aufwand_eur || 0) / 1e6;
+            const e25 = (t25.ertrag_eur || 0) / 1e6;
+            const s25 = (t25.saldo_eur || 0) / 1e6;
+            const s23 = (t23.saldo_eur || 0) / 1e6;
+            let deltaSaldo = 0;
+            if (s23 !== 0) deltaSaldo = ((s25 - s23) / Math.abs(s23)) * 100;
+            
+            const a25Fmt = a25 >= 1000 ? (a25/1000).toFixed(2) + " Mrd. €" : a25.toFixed(1) + " Mio. €";
+            const s25Fmt = s25 >= 1000 ? (s25/1000).toFixed(2) + " Mrd. €" : s25.toFixed(1) + " Mio. €";
+            
+            const sp25 = tree.spatial_split_2025 || {};
+            const wiSplit = sp25["Wiesbaden"] ? ((sp25["Wiesbaden"].aufwand_eur || 0) / 1e6).toFixed(1) : "?";
+            const akkSplit = sp25["AKK"] ? ((sp25["AKK"].aufwand_eur || 0) / 1e6).toFixed(1) : "?";
+
+            kpiBar.innerHTML = `
+                <div><strong>Aufwand 2025:</strong> ${a25Fmt}</div>
+                <div><strong>Zuschussbedarf 2025:</strong> ${s25Fmt}</div>
+                <div style="color: ${deltaSaldo > 0 ? '#ef4444' : '#10b981'}"><strong>Δ 2025 vs 2023:</strong> ${deltaSaldo > 0 ? '+' : ''}${deltaSaldo.toFixed(1)}%</div>
+                <div><strong>WI/AKK:</strong> ${wiSplit} / ${akkSplit} Mio.</div>
+                <div><span class="status-badge status-extracted">○ EXTRAHIERT</span> <a href="${escapeHtml(tree.landing_page || tree.source_url || '#')}" target="_blank" style="color:var(--accent); text-decoration:none;">Quelle ↗</a> <span style="font-family:var(--font-mono); font-size:10px;">sha256:${escapeHtml((tree.content_sha256 || "").slice(0,12))}</span></div>
+            `;
+
+            // Breadcrumb
+            let bcHtml = `<span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[]; renderBudgetTreemap('${ags}');">Alle Dezernate</span>`;
+            if (currentTreemapPath.length > 0) {
+                const dez = currentTreemapPath[0];
+                bcHtml += ` <span style="color:var(--text-muted);">/</span> <span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[currentTreemapPath[0]]; renderBudgetTreemap('${ags}');">${escapeHtml(dez.id || dez.name)}</span>`;
+            }
+            if (currentTreemapPath.length > 1) {
+                const amt = currentTreemapPath[1];
+                bcHtml += ` <span style="color:var(--text-muted);">/</span> <span>${escapeHtml(amt.amt_id || amt.name)}</span>`;
+            }
+            breadcrumb.innerHTML = bcHtml;
+
+            // Determine items to display
+            let items = [];
+            if (currentTreemapPath.length === 0) {
+                items = tree.dezernate || [];
+            } else if (currentTreemapPath.length === 1) {
+                items = currentTreemapPath[0].aemter || [];
+            } else {
+                items = currentTreemapPath[1].produktgruppen || [];
+            }
+
+            // Squarify simple binary split or slice-dice
+            svg.innerHTML = "";
+            let totalValue = 0;
+            const nodes = items.map(item => {
+                const b25 = (item.by_year && item.by_year["2025"]) || {};
+                const b23 = (item.by_year && item.by_year["2023"]) || {};
+                const val = metric === "aufwand" ? (b25.aufwand_eur || 0) : Math.max(0, b25.saldo_eur || 0);
+                totalValue += val;
+                
+                const s25 = b25.saldo_eur || 0;
+                const s23 = b23.saldo_eur || 0;
+                let delta = 0;
+                if (s23 !== 0) delta = ((s25 - s23) / Math.abs(s23)) * 100;
+                
+                return { item, val, delta };
+            }).filter(n => n.val > 0).sort((a, b) => b.val - a.val);
+
+            if (totalValue === 0) return;
+
+            function getColor(delta) {
+                if (delta <= -2) return "#0d9488";
+                if (delta <= 3) return "#1e293b";
+                if (delta <= 10) return "#0284c7";
+                if (delta <= 18) return "#d97706";
+                return "#e11d48";
+            }
+
+            function sliceDice(nodes, x, y, w, h) {
+                if (nodes.length === 0) return;
+                if (nodes.length === 1) {
+                    drawRect(nodes[0], x, y, w, h);
+                    return;
+                }
+                const half = totalSum(nodes) / 2;
+                let sum = 0, i = 0;
+                while (i < nodes.length && sum + nodes[i].val <= half) {
+                    sum += nodes[i].val;
+                    i++;
+                }
+                if (i === 0) i = 1;
+                if (i === nodes.length) i = nodes.length - 1;
+                
+                const leftNodes = nodes.slice(0, i);
+                const rightNodes = nodes.slice(i);
+                const rRatio = totalSum(leftNodes) / totalSum(nodes);
+                
+                if (w > h) {
+                    const lw = w * rRatio;
+                    sliceDice(leftNodes, x, y, lw, h);
+                    sliceDice(rightNodes, x + lw, y, w - lw, h);
+                } else {
+                    const lh = h * rRatio;
+                    sliceDice(leftNodes, x, y, w, lh);
+                    sliceDice(rightNodes, x, y + lh, w, h - lh);
+                }
+            }
+
+            function totalSum(nodes) {
+                return nodes.reduce((s, n) => s + n.val, 0);
+            }
+
+            function drawRect(node, x, y, w, h) {
+                const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                rect.setAttribute("x", x);
+                rect.setAttribute("y", y);
+                rect.setAttribute("width", w);
+                rect.setAttribute("height", h);
+                rect.setAttribute("fill", getColor(node.delta));
+                rect.setAttribute("stroke", "#0B1221");
+                rect.setAttribute("stroke-width", "1");
+                rect.style.cursor = currentTreemapPath.length < 2 ? "pointer" : "default";
+                
+                rect.addEventListener("click", () => {
+                    if (currentTreemapPath.length === 0) {
+                        currentTreemapPath.push(node.item);
+                        renderBudgetTreemap(ags);
+                    } else if (currentTreemapPath.length === 1) {
+                        currentTreemapPath.push(node.item);
+                        renderBudgetTreemap(ags);
+                        showAmtInspector(node.item, tree);
+                    }
+                });
+
+                const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+                title.textContent = `${node.item.name || node.item.id}
+${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
+Δ 2025 vs 2023: ${node.delta > 0 ? '+' : ''}${node.delta.toFixed(1)}%`;
+                
+                g.appendChild(rect);
+                g.appendChild(title);
+
+                if (w > 50 && h > 30) {
+                    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    text.setAttribute("x", x + 4);
+                    text.setAttribute("y", y + 14);
+                    text.setAttribute("fill", "#fff");
+                    text.setAttribute("font-size", "10");
+                    text.setAttribute("font-family", "sans-serif");
+                    text.setAttribute("clip-path", `url(#clip-${node.item.id || node.item.amt_code})`);
+                    
+                    const nameParts = (node.item.name || node.item.id || "").split(/[-–]/);
+                    const shortName = nameParts[nameParts.length - 1].trim();
+                    text.textContent = shortName.length > 20 ? shortName.slice(0, 18) + "…" : shortName;
+                    
+                    const valText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    valText.setAttribute("x", x + 4);
+                    valText.setAttribute("y", y + 26);
+                    valText.setAttribute("fill", "#cbd5e1");
+                    valText.setAttribute("font-size", "9");
+                    valText.textContent = `${(node.val / 1e6).toFixed(1)} Mio. (${node.delta > 0 ? '+' : ''}${node.delta.toFixed(1)}%)`;
+
+                    g.appendChild(text);
+                    g.appendChild(valText);
+                }
+                
+                svg.appendChild(g);
+            }
+
+            sliceDice(nodes, 0, 0, 960, 340);
+        }
+
+        function showAmtInspector(amt, tree) {
+            const insp = document.getElementById("inspectorBody");
+            if (!insp) return;
+            
+            const b23 = (amt.by_year && amt.by_year["2023"]) || {};
+            const b24 = (amt.by_year && amt.by_year["2024"]) || {};
+            const b25 = (amt.by_year && amt.by_year["2025"]) || {};
+            
+            const a23 = (b23.aufwand_eur || 0) / 1e6;
+            const a24 = (b24.aufwand_eur || 0) / 1e6;
+            const a25 = (b25.aufwand_eur || 0) / 1e6;
+            const maxA = Math.max(a23, a24, a25, 1);
+            
+            let html = `
+                <h3 class="inspector-title">${escapeHtml(amt.amt_id || amt.name)}</h3>
+                <div style="margin-bottom: 12px;">
+                    <span class="status-badge status-extracted">○ EXTRAHIERT</span>
+                    <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-left:8px;">sha256:${escapeHtml((tree.content_sha256 || "").slice(0,12))}</span>
+                </div>
+                
+                <div style="margin-top: 16px; margin-bottom: 16px;">
+                    <h4 style="font-size: 12px; margin-bottom: 8px; color: var(--text-secondary);">Aufwendungen (Mio. €)</h4>
+                    <div style="display:flex; align-items:flex-end; gap:8px; height:60px;">
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
+                            <div style="width:100%; background:var(--border); height:${(a23/maxA)*100}%; position:relative;">
+                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a23.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:10px; margin-top:4px;">2023 IST</div>
+                        </div>
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
+                            <div style="width:100%; background:#0ea5e9; height:${(a24/maxA)*100}%; position:relative;">
+                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a24.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:10px; margin-top:4px;">2024 PLAN</div>
+                        </div>
+                        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
+                            <div style="width:100%; background:#38bdf8; height:${(a25/maxA)*100}%; position:relative;">
+                                <div style="position:absolute; top:-16px; width:100%; text-align:center; font-size:10px;">${a25.toFixed(1)}</div>
+                            </div>
+                            <div style="font-size:10px; margin-top:4px;">2025 PLAN</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            if (amt.amt_code) {
+                html += `<button class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="filterDocumentsByAmt('${amt.amt_code}', '${escapeHtml(amt.name).replace(/'/g, "\'")}')">📄 Vorlagen für Amt ${amt.amt_code} filtern</button>`;
+            }
+            
+            insp.innerHTML = html;
+            
+            // on mobile, switch to inspector
+            if (window.innerWidth <= 768) {
+                const inspBtn = document.querySelector('.mobile-tab-btn[data-mobile-pane="inspector"]');
+                if (inspBtn) inspBtn.click();
+            }
         }
 
         function focusStateOnMap(stateName) {
@@ -3463,11 +3838,29 @@ python -m http.server 8000</pre>
         function switchBottomTab(tabName) {
             state.activeTab = tabName;
             const isDocs = tabName === "documents";
+            const isInv = tabName === "inventory";
+            const isBudg = tabName === "budget";
             document.getElementById("tabDocsBtn").classList.toggle("active", isDocs);
-            document.getElementById("tabInventoryBtn").classList.toggle("active", !isDocs);
+            document.getElementById("tabInventoryBtn").classList.toggle("active", isInv);
+            const budgetBtn = document.getElementById("tabBudgetBtn");
+            if (budgetBtn) budgetBtn.classList.toggle("active", isBudg);
+            
             document.getElementById("documentsView").style.display = isDocs ? "block" : "none";
             document.getElementById("docsTableControls").style.display = isDocs ? "flex" : "none";
-            document.getElementById("inventoryView").style.display = isDocs ? "none" : "block";
+            document.getElementById("inventoryView").style.display = isInv ? "block" : "none";
+            const budgetView = document.getElementById("budgetView");
+            if (budgetView) budgetView.style.display = isBudg ? "block" : "none";
+            
+            if (isBudg) {
+                const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
+                if (state.mode === "modular" && !state.loadedTerritories[targetAgs] && (state.payload.territory_files || {})[targetAgs]) {
+                    loadTerritory(targetAgs).then(() => {
+                        if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                    });
+                } else {
+                    if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                }
+            }
         }
 
         function exportFiltered(format) {
@@ -3579,6 +3972,11 @@ python -m http.server 8000</pre>
                 state.page = 1;
                 applyFiltersAndRender();
             });
+            document.getElementById("confExtracted").addEventListener("change", e => {
+                state.confidence.extracted = e.target.checked;
+                state.page = 1;
+                applyFiltersAndRender();
+            });
             document.getElementById("confHypothesis").addEventListener("change", e => {
                 state.confidence.hypothesis = e.target.checked;
                 state.page = 1;
@@ -3587,6 +3985,13 @@ python -m http.server 8000</pre>
 
             document.getElementById("tabDocsBtn").addEventListener("click", () => switchBottomTab("documents"));
             document.getElementById("tabInventoryBtn").addEventListener("click", () => switchBottomTab("inventory"));
+            const budgetBtn = document.getElementById("tabBudgetBtn");
+            if (budgetBtn) budgetBtn.addEventListener("click", () => switchBottomTab("budget"));
+            const budgetMetric = document.getElementById("budgetMetricSelect");
+            if (budgetMetric) budgetMetric.addEventListener("change", () => {
+                const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
+                if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+            });
 
             document.getElementById("sortSelect").addEventListener("change", e => {
                 state.sort = e.target.value;
@@ -3621,6 +4026,51 @@ python -m http.server 8000</pre>
                 if (state.map) state.map.flyTo(GERMANY_VIEW);
             });
             document.getElementById("focusActiveStatesBtn").addEventListener("click", focusActiveStatesOnMap);
+            
+            // Mobile Tab Logic
+            document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    document.querySelectorAll(".mobile-tab-btn").forEach(b => b.classList.remove("active"));
+                    e.currentTarget.classList.add("active");
+                    const pane = e.currentTarget.getAttribute("data-mobile-pane");
+                    
+                    const pMap = document.querySelector(".map-panel");
+                    const pData = document.querySelector(".bottom-panel");
+                    const pInsp = document.querySelector(".inspector-panel");
+                    const pFilt = document.getElementById("sidebarFilterPanel");
+                    
+                    if (window.innerWidth <= 768) {
+                        pMap.style.display = pane === "map" ? "block" : "none";
+                        pData.style.display = pane === "data" ? "block" : "none";
+                        pInsp.style.display = pane === "inspector" ? "block" : "none";
+                        pFilt.style.display = pane === "filters" ? "block" : "none";
+                        
+                        if (pane === "map" && state.map) {
+                            setTimeout(() => state.map.resize(), 60);
+                        }
+                    }
+                });
+            });
+            
+            // Add Mobile Inspector Back Button if not exists
+            const inspHeader = document.querySelector(".inspector-panel .panel-header");
+            if (inspHeader && !document.getElementById("mobileInspectorBackBtn")) {
+                const backBtn = document.createElement("button");
+                backBtn.setAttribute("id", "mobileInspectorBackBtn");
+                backBtn.className = "btn btn-sm"; // id="mobileInspectorBackBtn"
+                backBtn.style.display = "none";
+                backBtn.innerHTML = "← Zurück";
+                backBtn.onclick = () => {
+                    document.querySelector('.mobile-tab-btn[data-mobile-pane="data"]').click();
+                };
+                inspHeader.insertBefore(backBtn, inspHeader.firstChild);
+                
+                // Show only on mobile
+                const style = document.createElement("style");
+                style.textContent = `@media (max-width: 768px) { #mobileInspectorBackBtn { display: inline-block !important; margin-right: 8px; } }`;
+                document.head.appendChild(style);
+            }
+
             document.getElementById("focusWiesbadenBtn").addEventListener("click", () => {
                 if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
                     loadTerritory("06414000").then(loaded => {
@@ -3776,5 +4226,13 @@ python -m http.server 8000</pre>
 
         document.addEventListener("DOMContentLoaded", bootstrap);
     </script>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav id="mobileTabBar" style="display: none;">
+        <button class="mobile-tab-btn active" data-mobile-pane="map">Karte</button>
+        <button class="mobile-tab-btn" data-mobile-pane="data">Daten</button>
+        <button class="mobile-tab-btn" data-mobile-pane="inspector">Inspektor</button>
+        <button class="mobile-tab-btn" data-mobile-pane="filters">Filter</button>
+    </nav>
 </body>
 </html>

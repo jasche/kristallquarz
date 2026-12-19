@@ -12,6 +12,2501 @@
       "organization:piwi_18001"
     ]
   },
+  "budget_tree": {
+    "ags": "06414000",
+    "content_sha256": "6c359e5fa463d44fd727d274e698c9903c0b64cd2e43ed4d32289a7aa043a688",
+    "dataset_id": "ergebnis-und-planungshaushalt-wiesbaden",
+    "dezernate": [
+      {
+        "aemter": [
+          {
+            "amt_code": "37",
+            "amt_id": "37 - Feuerwehr",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 45585462.61,
+                "ertrag_eur": 5258150.95,
+                "saldo_eur": 40327311.66
+              },
+              "2024": {
+                "aufwand_eur": 45770333.04,
+                "ertrag_eur": 5385430.0,
+                "saldo_eur": 40384903.04
+              },
+              "2025": {
+                "aufwand_eur": 43127330.16,
+                "ertrag_eur": 5181380.0,
+                "saldo_eur": 37945950.16
+              }
+            },
+            "name": "Feuerwehr",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 42226257.46,
+                    "ertrag_eur": 2098124.74,
+                    "saldo_eur": 40128132.72
+                  },
+                  "2024": {
+                    "aufwand_eur": 43844703.54,
+                    "ertrag_eur": 2312020.0,
+                    "saldo_eur": 41532683.54
+                  },
+                  "2025": {
+                    "aufwand_eur": 40017543.16,
+                    "ertrag_eur": 2104950.0,
+                    "saldo_eur": 37912593.16
+                  }
+                },
+                "id": "02.03",
+                "name": "Brandschutz"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 2277623.81,
+                    "ertrag_eur": 125171.31,
+                    "saldo_eur": 2152452.5
+                  },
+                  "2024": {
+                    "aufwand_eur": 1185109.5,
+                    "ertrag_eur": 83910.0,
+                    "saldo_eur": 1101199.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 2049937.0,
+                    "ertrag_eur": 96430.0,
+                    "saldo_eur": 1953507.0
+                  }
+                },
+                "id": "02.05",
+                "name": "Zivil- und Katastrophenschutz"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1081581.34,
+                    "ertrag_eur": 3034854.9,
+                    "saldo_eur": -1953273.56
+                  },
+                  "2024": {
+                    "aufwand_eur": 740520.0,
+                    "ertrag_eur": 2989500.0,
+                    "saldo_eur": -2248980.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 1059850.0,
+                    "ertrag_eur": 2980000.0,
+                    "saldo_eur": -1920150.0
+                  }
+                },
+                "id": "02.04",
+                "name": "Rettungsdienst"
+              }
+            ]
+          },
+          {
+            "amt_code": "11",
+            "amt_id": "11 - Personalamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 26040748.79,
+                "ertrag_eur": 3013324.91,
+                "saldo_eur": 23027423.88
+              },
+              "2024": {
+                "aufwand_eur": 27151181.9,
+                "ertrag_eur": 2853490.0,
+                "saldo_eur": 24297691.9
+              },
+              "2025": {
+                "aufwand_eur": 27526878.6,
+                "ertrag_eur": 2924650.0,
+                "saldo_eur": 24602228.6
+              }
+            },
+            "name": "Personalamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 26040748.79,
+                    "ertrag_eur": 3013324.91,
+                    "saldo_eur": 23027423.88
+                  },
+                  "2024": {
+                    "aufwand_eur": 27151181.9,
+                    "ertrag_eur": 2853490.0,
+                    "saldo_eur": 24297691.9
+                  },
+                  "2025": {
+                    "aufwand_eur": 27526878.6,
+                    "ertrag_eur": 2924650.0,
+                    "saldo_eur": 24602228.6
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "10",
+            "amt_id": "10 - Hauptamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 21101895.94,
+                "ertrag_eur": 848562.41,
+                "saldo_eur": 20253333.53
+              },
+              "2024": {
+                "aufwand_eur": 19373196.8,
+                "ertrag_eur": 877870.0,
+                "saldo_eur": 18495326.8
+              },
+              "2025": {
+                "aufwand_eur": 17785810.44,
+                "ertrag_eur": 942750.0,
+                "saldo_eur": 16843060.44
+              }
+            },
+            "name": "Hauptamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 15438198.04,
+                    "ertrag_eur": 475314.51,
+                    "saldo_eur": 14962883.53
+                  },
+                  "2024": {
+                    "aufwand_eur": 14421183.58,
+                    "ertrag_eur": 643360.0,
+                    "saldo_eur": 13777823.58
+                  },
+                  "2025": {
+                    "aufwand_eur": 14603936.44,
+                    "ertrag_eur": 643360.0,
+                    "saldo_eur": 13960576.44
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5663697.9,
+                    "ertrag_eur": 373247.9,
+                    "saldo_eur": 5290450.0
+                  },
+                  "2024": {
+                    "aufwand_eur": 4952013.22,
+                    "ertrag_eur": 234510.0,
+                    "saldo_eur": 4717503.22
+                  },
+                  "2025": {
+                    "aufwand_eur": 3181874.0,
+                    "ertrag_eur": 299390.0,
+                    "saldo_eur": 2882484.0
+                  }
+                },
+                "id": "15.02",
+                "name": "Allgemeine Einrichtungen und Unternehmen"
+              }
+            ]
+          },
+          {
+            "amt_code": "52",
+            "amt_id": "52 - Sportamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 14906294.2,
+                "ertrag_eur": 1344700.88,
+                "saldo_eur": 13561593.32
+              },
+              "2024": {
+                "aufwand_eur": 16431435.72,
+                "ertrag_eur": 1116500.0,
+                "saldo_eur": 15314935.72
+              },
+              "2025": {
+                "aufwand_eur": 14807798.84,
+                "ertrag_eur": 1116500.0,
+                "saldo_eur": 13691298.84
+              }
+            },
+            "name": "Sportamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 11149300.11,
+                    "ertrag_eur": 322217.74,
+                    "saldo_eur": 10827082.37
+                  },
+                  "2024": {
+                    "aufwand_eur": 11876068.0,
+                    "ertrag_eur": 222670.0,
+                    "saldo_eur": 11653398.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 11688404.0,
+                    "ertrag_eur": 222670.0,
+                    "saldo_eur": 11465734.0
+                  }
+                },
+                "id": "08.02",
+                "name": "Sportstätten und Bäder"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3403733.51,
+                    "ertrag_eur": 240082.87,
+                    "saldo_eur": 3163650.64
+                  },
+                  "2024": {
+                    "aufwand_eur": 4236311.72,
+                    "ertrag_eur": 120630.0,
+                    "saldo_eur": 4115681.72
+                  },
+                  "2025": {
+                    "aufwand_eur": 2874527.84,
+                    "ertrag_eur": 120630.0,
+                    "saldo_eur": 2753897.84
+                  }
+                },
+                "id": "08.01",
+                "name": "Förderung des Sports"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 353260.58,
+                    "ertrag_eur": 782400.27,
+                    "saldo_eur": -429139.69
+                  },
+                  "2024": {
+                    "aufwand_eur": 319056.0,
+                    "ertrag_eur": 773200.0,
+                    "saldo_eur": -454144.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 244867.0,
+                    "ertrag_eur": 773200.0,
+                    "saldo_eur": -528333.0
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "61",
+            "amt_id": "61 - Stadtplanungsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 7713463.79,
+                "ertrag_eur": 200930.13,
+                "saldo_eur": 7512533.66
+              },
+              "2024": {
+                "aufwand_eur": 6526194.2,
+                "ertrag_eur": 242900.0,
+                "saldo_eur": 6283294.2
+              },
+              "2025": {
+                "aufwand_eur": 6034111.24,
+                "ertrag_eur": 192900.0,
+                "saldo_eur": 5841211.24
+              }
+            },
+            "name": "Stadtplanungsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 7713463.79,
+                    "ertrag_eur": 200930.13,
+                    "saldo_eur": 7512533.66
+                  },
+                  "2024": {
+                    "aufwand_eur": 6526194.2,
+                    "ertrag_eur": 242900.0,
+                    "saldo_eur": 6283294.2
+                  },
+                  "2025": {
+                    "aufwand_eur": 6034111.24,
+                    "ertrag_eur": 192900.0,
+                    "saldo_eur": 5841211.24
+                  }
+                },
+                "id": "09.01",
+                "name": "Räumliche Planungs- und Entwicklungsmaßnahmen"
+              }
+            ]
+          },
+          {
+            "amt_code": "16",
+            "amt_id": "16 - Amt der Stadtverordnetenversammlung",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 5157627.72,
+                "ertrag_eur": 14497.98,
+                "saldo_eur": 5143129.74
+              },
+              "2024": {
+                "aufwand_eur": 5183181.72,
+                "ertrag_eur": 18180.0,
+                "saldo_eur": 5165001.72
+              },
+              "2025": {
+                "aufwand_eur": 5021713.2,
+                "ertrag_eur": 18180.0,
+                "saldo_eur": 5003533.2
+              }
+            },
+            "name": "Amt der Stadtverordnetenversammlung",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5157627.72,
+                    "ertrag_eur": 14497.98,
+                    "saldo_eur": 5143129.74
+                  },
+                  "2024": {
+                    "aufwand_eur": 5183181.72,
+                    "ertrag_eur": 18180.0,
+                    "saldo_eur": 5165001.72
+                  },
+                  "2025": {
+                    "aufwand_eur": 5021713.2,
+                    "ertrag_eur": 18180.0,
+                    "saldo_eur": 5003533.2
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "14",
+            "amt_id": "14 - Revisionsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 1982714.75,
+                "ertrag_eur": 22680.55,
+                "saldo_eur": 1960034.2
+              },
+              "2024": {
+                "aufwand_eur": 2558743.0,
+                "ertrag_eur": 42500.0,
+                "saldo_eur": 2516243.0
+              },
+              "2025": {
+                "aufwand_eur": 2100331.96,
+                "ertrag_eur": 42500.0,
+                "saldo_eur": 2057831.96
+              }
+            },
+            "name": "Revisionsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1982714.75,
+                    "ertrag_eur": 22680.55,
+                    "saldo_eur": 1960034.2
+                  },
+                  "2024": {
+                    "aufwand_eur": 2558743.0,
+                    "ertrag_eur": 42500.0,
+                    "saldo_eur": 2516243.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 2100331.96,
+                    "ertrag_eur": 42500.0,
+                    "saldo_eur": 2057831.96
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 122488207.8,
+            "ertrag_eur": 10702847.81,
+            "saldo_eur": 111785359.99
+          },
+          "2024": {
+            "aufwand_eur": 122994266.38,
+            "ertrag_eur": 10536870.0,
+            "saldo_eur": 112457396.38
+          },
+          "2025": {
+            "aufwand_eur": 116403974.44,
+            "ertrag_eur": 10418860.0,
+            "saldo_eur": 105985114.44
+          }
+        },
+        "id": "Dezernat I",
+        "name": "1 - Dezernat I"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "67",
+            "amt_id": "67 - Grünflächenamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 31167833.1,
+                "ertrag_eur": 8692407.65,
+                "saldo_eur": 22475425.45
+              },
+              "2024": {
+                "aufwand_eur": 31519357.48,
+                "ertrag_eur": 8750580.0,
+                "saldo_eur": 22768777.48
+              },
+              "2025": {
+                "aufwand_eur": 26997756.76,
+                "ertrag_eur": 8905210.0,
+                "saldo_eur": 18092546.76
+              }
+            },
+            "name": "Grünflächenamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 16943444.37,
+                    "ertrag_eur": 746939.32,
+                    "saldo_eur": 16196505.05
+                  },
+                  "2024": {
+                    "aufwand_eur": 17294776.8,
+                    "ertrag_eur": 257100.0,
+                    "saldo_eur": 17037676.8
+                  },
+                  "2025": {
+                    "aufwand_eur": 14744528.76,
+                    "ertrag_eur": 318120.0,
+                    "saldo_eur": 14426408.76
+                  }
+                },
+                "id": "13.01",
+                "name": "Öffentliches Grün / Landschaftsbau"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 8540069.68,
+                    "ertrag_eur": 6921305.52,
+                    "saldo_eur": 1618764.16
+                  },
+                  "2024": {
+                    "aufwand_eur": 9136216.04,
+                    "ertrag_eur": 7309280.0,
+                    "saldo_eur": 1826936.04
+                  },
+                  "2025": {
+                    "aufwand_eur": 7593302.0,
+                    "ertrag_eur": 7458890.0,
+                    "saldo_eur": 134412.0
+                  }
+                },
+                "id": "13.03",
+                "name": "Friedhofs- und Bestattungswesen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3388325.72,
+                    "ertrag_eur": 836502.57,
+                    "saldo_eur": 2551823.15
+                  },
+                  "2024": {
+                    "aufwand_eur": 3331125.68,
+                    "ertrag_eur": 1140900.0,
+                    "saldo_eur": 2190225.68
+                  },
+                  "2025": {
+                    "aufwand_eur": 2992559.0,
+                    "ertrag_eur": 1084900.0,
+                    "saldo_eur": 1907659.0
+                  }
+                },
+                "id": "13.05",
+                "name": "Land- und Forstwirtschaft"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1978109.35,
+                    "ertrag_eur": 184285.51,
+                    "saldo_eur": 1793823.84
+                  },
+                  "2024": {
+                    "aufwand_eur": 1662658.96,
+                    "ertrag_eur": 40200.0,
+                    "saldo_eur": 1622458.96
+                  },
+                  "2025": {
+                    "aufwand_eur": 1616087.0,
+                    "ertrag_eur": 40200.0,
+                    "saldo_eur": 1575887.0
+                  }
+                },
+                "id": "04.03",
+                "name": "Zoologische und Botanische Gärten"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 284954.29,
+                    "ertrag_eur": 3374.73,
+                    "saldo_eur": 281579.56
+                  },
+                  "2024": {
+                    "aufwand_eur": 61280.0,
+                    "ertrag_eur": 3100.0,
+                    "saldo_eur": 58180.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 51280.0,
+                    "ertrag_eur": 3100.0,
+                    "saldo_eur": 48180.0
+                  }
+                },
+                "id": "06.05",
+                "name": "Einrichtungen der Jugendarbeit"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 32929.69,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 32929.69
+                  },
+                  "2024": {
+                    "aufwand_eur": 33300.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 33300.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  }
+                },
+                "id": "10.03",
+                "name": "Denkmalschutz und -pflege"
+              }
+            ]
+          },
+          {
+            "amt_code": "15",
+            "amt_id": "15 - Amt für Innovation, Organisation und Digitalisierung",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 23644615.73,
+                "ertrag_eur": 605265.4,
+                "saldo_eur": 23039350.33
+              },
+              "2024": {
+                "aufwand_eur": 18506102.06,
+                "ertrag_eur": 1095560.0,
+                "saldo_eur": 17410542.06
+              },
+              "2025": {
+                "aufwand_eur": 22950064.8,
+                "ertrag_eur": 294620.0,
+                "saldo_eur": 22655444.8
+              }
+            },
+            "name": "Amt für Innovation, Organisation und Digitalisierung",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 23644615.73,
+                    "ertrag_eur": 605265.4,
+                    "saldo_eur": 23039350.33
+                  },
+                  "2024": {
+                    "aufwand_eur": 18506102.06,
+                    "ertrag_eur": 1095560.0,
+                    "saldo_eur": 17410542.06
+                  },
+                  "2025": {
+                    "aufwand_eur": 22950064.8,
+                    "ertrag_eur": 294620.0,
+                    "saldo_eur": 22655444.8
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "36",
+            "amt_id": "36 - Umweltamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 13374218.9,
+                "ertrag_eur": 739765.46,
+                "saldo_eur": 12634453.44
+              },
+              "2024": {
+                "aufwand_eur": 14195700.9,
+                "ertrag_eur": 1003580.0,
+                "saldo_eur": 13192120.9
+              },
+              "2025": {
+                "aufwand_eur": 13317018.52,
+                "ertrag_eur": 1009400.0,
+                "saldo_eur": 12307618.52
+              }
+            },
+            "name": "Umweltamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 6785352.32,
+                    "ertrag_eur": 228065.13,
+                    "saldo_eur": 6557287.19
+                  },
+                  "2024": {
+                    "aufwand_eur": 7365408.9,
+                    "ertrag_eur": 444090.0,
+                    "saldo_eur": 6921318.9
+                  },
+                  "2025": {
+                    "aufwand_eur": 7517650.52,
+                    "ertrag_eur": 444090.0,
+                    "saldo_eur": 7073560.52
+                  }
+                },
+                "id": "14.01",
+                "name": "Umweltschutzmaßnahmen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3315781.01,
+                    "ertrag_eur": 174430.79,
+                    "saldo_eur": 3141350.22
+                  },
+                  "2024": {
+                    "aufwand_eur": 3236930.0,
+                    "ertrag_eur": 99350.0,
+                    "saldo_eur": 3137580.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 3236195.0,
+                    "ertrag_eur": 99350.0,
+                    "saldo_eur": 3136845.0
+                  }
+                },
+                "id": "13.04",
+                "name": "Naturschutz und Landschaftspflege"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3273085.57,
+                    "ertrag_eur": 337269.54,
+                    "saldo_eur": 2935816.03
+                  },
+                  "2024": {
+                    "aufwand_eur": 3593362.0,
+                    "ertrag_eur": 460140.0,
+                    "saldo_eur": 3133222.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 2563173.0,
+                    "ertrag_eur": 465960.0,
+                    "saldo_eur": 2097213.0
+                  }
+                },
+                "id": "13.02",
+                "name": "Öffentliche Gewässer / wasserbauliche Anlagen"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 68186667.73,
+            "ertrag_eur": 10037438.51,
+            "saldo_eur": 58149229.22
+          },
+          "2024": {
+            "aufwand_eur": 64221160.44,
+            "ertrag_eur": 10849720.0,
+            "saldo_eur": 53371440.44
+          },
+          "2025": {
+            "aufwand_eur": 63264840.08,
+            "ertrag_eur": 10209230.0,
+            "saldo_eur": 53055610.08
+          }
+        },
+        "id": "Dezernat II",
+        "name": "2 - Dezernat II"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "40",
+            "amt_id": "40 - Schulamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 88100600.6,
+                "ertrag_eur": 10743619.86,
+                "saldo_eur": 77356980.74
+              },
+              "2024": {
+                "aufwand_eur": 84006532.84,
+                "ertrag_eur": 3634920.0,
+                "saldo_eur": 80371612.84
+              },
+              "2025": {
+                "aufwand_eur": 90888707.92,
+                "ertrag_eur": 3871030.0,
+                "saldo_eur": 87017677.92
+              }
+            },
+            "name": "Schulamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 25251820.49,
+                    "ertrag_eur": 5143096.32,
+                    "saldo_eur": 20108724.17
+                  },
+                  "2024": {
+                    "aufwand_eur": 16845627.5,
+                    "ertrag_eur": 171520.0,
+                    "saldo_eur": 16674107.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 23419444.0,
+                    "ertrag_eur": 50310.0,
+                    "saldo_eur": 23369134.0
+                  }
+                },
+                "id": "03.01",
+                "name": "Grundschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 17810472.05,
+                    "ertrag_eur": 1893250.66,
+                    "saldo_eur": 15917221.39
+                  },
+                  "2024": {
+                    "aufwand_eur": 27687419.62,
+                    "ertrag_eur": 1372610.0,
+                    "saldo_eur": 26314809.62
+                  },
+                  "2025": {
+                    "aufwand_eur": 21191510.92,
+                    "ertrag_eur": 1917230.0,
+                    "saldo_eur": 19274280.92
+                  }
+                },
+                "id": "03.13",
+                "name": "Sonstige schulische Aufgaben"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 14046715.95,
+                    "ertrag_eur": 803146.04,
+                    "saldo_eur": 13243569.91
+                  },
+                  "2024": {
+                    "aufwand_eur": 14569322.5,
+                    "ertrag_eur": 489010.0,
+                    "saldo_eur": 14080312.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 14767395.0,
+                    "ertrag_eur": 412590.0,
+                    "saldo_eur": 14354805.0
+                  }
+                },
+                "id": "03.07",
+                "name": "Gymnasien, Kollegs"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 7349082.53,
+                    "ertrag_eur": 1589719.83,
+                    "saldo_eur": 5759362.7
+                  },
+                  "2024": {
+                    "aufwand_eur": 9490206.5,
+                    "ertrag_eur": 1194990.0,
+                    "saldo_eur": 8295216.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 13137764.0,
+                    "ertrag_eur": 1137380.0,
+                    "saldo_eur": 12000384.0
+                  }
+                },
+                "id": "03.10",
+                "name": "Berufliche Schulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5495681.85,
+                    "ertrag_eur": 120.69,
+                    "saldo_eur": 5495561.16
+                  },
+                  "2024": {
+                    "aufwand_eur": 4533300.0,
+                    "ertrag_eur": 850.0,
+                    "saldo_eur": 4532450.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 6268300.0,
+                    "ertrag_eur": 850.0,
+                    "saldo_eur": 6267450.0
+                  }
+                },
+                "id": "03.11",
+                "name": "Schülerbeförderung"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 7430000.89,
+                    "ertrag_eur": 613152.23,
+                    "saldo_eur": 6816848.66
+                  },
+                  "2024": {
+                    "aufwand_eur": 4164371.0,
+                    "ertrag_eur": 95880.0,
+                    "saldo_eur": 4068491.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 4100925.0,
+                    "ertrag_eur": 62920.0,
+                    "saldo_eur": 4038005.0
+                  }
+                },
+                "id": "03.08",
+                "name": "Gesamtschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 4443061.43,
+                    "ertrag_eur": 408996.32,
+                    "saldo_eur": 4034065.11
+                  },
+                  "2024": {
+                    "aufwand_eur": 2934793.5,
+                    "ertrag_eur": 202110.0,
+                    "saldo_eur": 2732683.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 3946237.0,
+                    "ertrag_eur": 194770.0,
+                    "saldo_eur": 3751467.0
+                  }
+                },
+                "id": "03.09",
+                "name": "Förderschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 4006985.38,
+                    "ertrag_eur": 166973.02,
+                    "saldo_eur": 3840012.36
+                  },
+                  "2024": {
+                    "aufwand_eur": 2170773.0,
+                    "ertrag_eur": 22070.0,
+                    "saldo_eur": 2148703.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 2193212.0,
+                    "ertrag_eur": 3450.0,
+                    "saldo_eur": 2189762.0
+                  }
+                },
+                "id": "03.06",
+                "name": "Kombinierte Haupt- und Realschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 2266780.03,
+                    "ertrag_eur": 125164.75,
+                    "saldo_eur": 2141615.28
+                  },
+                  "2024": {
+                    "aufwand_eur": 1610719.22,
+                    "ertrag_eur": 85880.0,
+                    "saldo_eur": 1524839.22
+                  },
+                  "2025": {
+                    "aufwand_eur": 1863920.0,
+                    "ertrag_eur": 91530.0,
+                    "saldo_eur": 1772390.0
+                  }
+                },
+                "id": "40.rest",
+                "name": "Sonstige Produktgruppen"
+              }
+            ]
+          },
+          {
+            "amt_code": "41",
+            "amt_id": "41 - Kulturamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 56469139.63,
+                "ertrag_eur": 8954298.31,
+                "saldo_eur": 47514841.32
+              },
+              "2024": {
+                "aufwand_eur": 56904810.24,
+                "ertrag_eur": 9085090.0,
+                "saldo_eur": 47819720.24
+              },
+              "2025": {
+                "aufwand_eur": 54296127.44,
+                "ertrag_eur": 8991770.0,
+                "saldo_eur": 45304357.44
+              }
+            },
+            "name": "Kulturamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 22762681.74,
+                    "ertrag_eur": 5727680.52,
+                    "saldo_eur": 17035001.22
+                  },
+                  "2024": {
+                    "aufwand_eur": 24344328.0,
+                    "ertrag_eur": 5890760.0,
+                    "saldo_eur": 18453568.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 24396335.0,
+                    "ertrag_eur": 5977740.0,
+                    "saldo_eur": 18418595.0
+                  }
+                },
+                "id": "04.04",
+                "name": "Theater"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 14761081.84,
+                    "ertrag_eur": 1672769.02,
+                    "saldo_eur": 13088312.82
+                  },
+                  "2024": {
+                    "aufwand_eur": 14393969.02,
+                    "ertrag_eur": 1732630.0,
+                    "saldo_eur": 12661339.02
+                  },
+                  "2025": {
+                    "aufwand_eur": 12934341.44,
+                    "ertrag_eur": 1536650.0,
+                    "saldo_eur": 11397691.44
+                  }
+                },
+                "id": "04.10",
+                "name": "Heimat- und sonstige Kulturpflege"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5995499.83,
+                    "ertrag_eur": 57779.34,
+                    "saldo_eur": 5937720.49
+                  },
+                  "2024": {
+                    "aufwand_eur": 5819499.0,
+                    "ertrag_eur": 95370.0,
+                    "saldo_eur": 5724129.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 5948483.0,
+                    "ertrag_eur": 95560.0,
+                    "saldo_eur": 5852923.0
+                  }
+                },
+                "id": "04.08",
+                "name": "Büchereien"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 4436798.44,
+                    "ertrag_eur": 169948.13,
+                    "saldo_eur": 4266850.31
+                  },
+                  "2024": {
+                    "aufwand_eur": 4163051.76,
+                    "ertrag_eur": 123800.0,
+                    "saldo_eur": 4039251.76
+                  },
+                  "2025": {
+                    "aufwand_eur": 4365108.0,
+                    "ertrag_eur": 207400.0,
+                    "saldo_eur": 4157708.0
+                  }
+                },
+                "id": "04.02",
+                "name": "Nichtwissenschaftliche Museen, Sammlungen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 4128493.9,
+                    "ertrag_eur": 1152989.86,
+                    "saldo_eur": 2975504.04
+                  },
+                  "2024": {
+                    "aufwand_eur": 3968117.46,
+                    "ertrag_eur": 1216110.0,
+                    "saldo_eur": 2752007.46
+                  },
+                  "2025": {
+                    "aufwand_eur": 3962259.0,
+                    "ertrag_eur": 1147990.0,
+                    "saldo_eur": 2814269.0
+                  }
+                },
+                "id": "04.06",
+                "name": "Musikschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3421358.68,
+                    "ertrag_eur": 25000.0,
+                    "saldo_eur": 3396358.68
+                  },
+                  "2024": {
+                    "aufwand_eur": 3381238.0,
+                    "ertrag_eur": 25000.0,
+                    "saldo_eur": 3356238.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 2476719.0,
+                    "ertrag_eur": 25000.0,
+                    "saldo_eur": 2451719.0
+                  }
+                },
+                "id": "04.07",
+                "name": "Volkshochschulen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 579684.77,
+                    "ertrag_eur": 140420.0,
+                    "saldo_eur": 439264.77
+                  },
+                  "2024": {
+                    "aufwand_eur": 634607.0,
+                    "ertrag_eur": 1420.0,
+                    "saldo_eur": 633187.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 112882.0,
+                    "ertrag_eur": 1430.0,
+                    "saldo_eur": 111452.0
+                  }
+                },
+                "id": "10.03",
+                "name": "Denkmalschutz und -pflege"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 383540.43,
+                    "ertrag_eur": 7711.44,
+                    "saldo_eur": 375828.99
+                  },
+                  "2024": {
+                    "aufwand_eur": 200000.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 200000.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 100000.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 100000.0
+                  }
+                },
+                "id": "04.09",
+                "name": "Sonstige Volksbildung"
+              }
+            ]
+          },
+          {
+            "amt_code": "21",
+            "amt_id": "21 - Kassen- und Steueramt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 10514399.47,
+                "ertrag_eur": 3161807.95,
+                "saldo_eur": 7352591.52
+              },
+              "2024": {
+                "aufwand_eur": 11329997.14,
+                "ertrag_eur": 2942000.0,
+                "saldo_eur": 8387997.14
+              },
+              "2025": {
+                "aufwand_eur": 12252402.6,
+                "ertrag_eur": 3241500.0,
+                "saldo_eur": 9010902.6
+              }
+            },
+            "name": "Kassen- und Steueramt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 10514084.62,
+                    "ertrag_eur": 3161807.95,
+                    "saldo_eur": 7352276.67
+                  },
+                  "2024": {
+                    "aufwand_eur": 11329997.14,
+                    "ertrag_eur": 2942000.0,
+                    "saldo_eur": 8387997.14
+                  },
+                  "2025": {
+                    "aufwand_eur": 12252402.6,
+                    "ertrag_eur": 3241500.0,
+                    "saldo_eur": 9010902.6
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 314.85,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 314.85
+                  },
+                  "2024": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  }
+                },
+                "id": "16.02",
+                "name": "Sonstige allgemeine Finanzwirtschaft"
+              }
+            ]
+          },
+          {
+            "amt_code": "20",
+            "amt_id": "20 - Kämmerei",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 4595129.8,
+                "ertrag_eur": 618923.71,
+                "saldo_eur": 3976206.09
+              },
+              "2024": {
+                "aufwand_eur": 6065126.88,
+                "ertrag_eur": 5500.0,
+                "saldo_eur": 6059626.88
+              },
+              "2025": {
+                "aufwand_eur": 7027911.88,
+                "ertrag_eur": 169790.0,
+                "saldo_eur": 6858121.88
+              }
+            },
+            "name": "Kämmerei",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 4589655.86,
+                    "ertrag_eur": 119397.66,
+                    "saldo_eur": 4470258.2
+                  },
+                  "2024": {
+                    "aufwand_eur": 6065126.88,
+                    "ertrag_eur": 5500.0,
+                    "saldo_eur": 6059626.88
+                  },
+                  "2025": {
+                    "aufwand_eur": 7027911.88,
+                    "ertrag_eur": 169790.0,
+                    "saldo_eur": 6858121.88
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5473.94,
+                    "ertrag_eur": 499526.05,
+                    "saldo_eur": -494052.11
+                  },
+                  "2024": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  }
+                },
+                "id": "10.02",
+                "name": "Wohnbauförderung"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 159679269.5,
+            "ertrag_eur": 23478649.83,
+            "saldo_eur": 136200619.67
+          },
+          "2024": {
+            "aufwand_eur": 158306467.1,
+            "ertrag_eur": 15667510.0,
+            "saldo_eur": 142638957.1
+          },
+          "2025": {
+            "aufwand_eur": 164465149.84,
+            "ertrag_eur": 16274090.0,
+            "saldo_eur": 148191059.84
+          }
+        },
+        "id": "Dezernat III",
+        "name": "3 - Dezernat III"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "53",
+            "amt_id": "53 - Gesundheitsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 10779505.78,
+                "ertrag_eur": 1839806.18,
+                "saldo_eur": 8939699.6
+              },
+              "2024": {
+                "aufwand_eur": 12274292.96,
+                "ertrag_eur": 3262210.0,
+                "saldo_eur": 9012082.96
+              },
+              "2025": {
+                "aufwand_eur": 11514658.64,
+                "ertrag_eur": 4067207.0,
+                "saldo_eur": 7447451.64
+              }
+            },
+            "name": "Gesundheitsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 9002932.94,
+                    "ertrag_eur": 1622724.23,
+                    "saldo_eur": 7380208.71
+                  },
+                  "2024": {
+                    "aufwand_eur": 8768501.96,
+                    "ertrag_eur": 2657210.0,
+                    "saldo_eur": 6111291.96
+                  },
+                  "2025": {
+                    "aufwand_eur": 9948352.0,
+                    "ertrag_eur": 3764707.0,
+                    "saldo_eur": 6183645.0
+                  }
+                },
+                "id": "07.03",
+                "name": "Maßnahmen der Gesundheitspflege"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1776572.84,
+                    "ertrag_eur": 217081.95,
+                    "saldo_eur": 1559490.89
+                  },
+                  "2024": {
+                    "aufwand_eur": 3505791.0,
+                    "ertrag_eur": 605000.0,
+                    "saldo_eur": 2900791.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 1566306.64,
+                    "ertrag_eur": 302500.0,
+                    "saldo_eur": 1263806.64
+                  }
+                },
+                "id": "07.02",
+                "name": "Gesundheitseinrichtungen"
+              }
+            ]
+          },
+          {
+            "amt_code": "33",
+            "amt_id": "33 - Amt für Zuwanderung und Integration",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 9260301.95,
+                "ertrag_eur": 1336685.39,
+                "saldo_eur": 7923616.56
+              },
+              "2024": {
+                "aufwand_eur": 10299306.26,
+                "ertrag_eur": 1548300.0,
+                "saldo_eur": 8751006.26
+              },
+              "2025": {
+                "aufwand_eur": 9751120.4,
+                "ertrag_eur": 1362250.0,
+                "saldo_eur": 8388870.4
+              }
+            },
+            "name": "Amt für Zuwanderung und Integration",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 8755958.35,
+                    "ertrag_eur": 1333285.39,
+                    "saldo_eur": 7422672.96
+                  },
+                  "2024": {
+                    "aufwand_eur": 9998686.26,
+                    "ertrag_eur": 1544550.0,
+                    "saldo_eur": 8454136.26
+                  },
+                  "2025": {
+                    "aufwand_eur": 9442710.4,
+                    "ertrag_eur": 1358500.0,
+                    "saldo_eur": 8084210.4
+                  }
+                },
+                "id": "02.02",
+                "name": "Ordnungsangelegenheiten"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 458902.33,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 458902.33
+                  },
+                  "2024": {
+                    "aufwand_eur": 260040.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 260040.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 267830.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 267830.0
+                  }
+                },
+                "id": "07.03",
+                "name": "Maßnahmen der Gesundheitspflege"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 45441.27,
+                    "ertrag_eur": 3400.0,
+                    "saldo_eur": 42041.27
+                  },
+                  "2024": {
+                    "aufwand_eur": 40580.0,
+                    "ertrag_eur": 3750.0,
+                    "saldo_eur": 36830.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 40580.0,
+                    "ertrag_eur": 3750.0,
+                    "saldo_eur": 36830.0
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "30",
+            "amt_id": "30 - Rechtsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 3764770.01,
+                "ertrag_eur": 47961.48,
+                "saldo_eur": 3716808.53
+              },
+              "2024": {
+                "aufwand_eur": 4330938.24,
+                "ertrag_eur": 215660.0,
+                "saldo_eur": 4115278.24
+              },
+              "2025": {
+                "aufwand_eur": 4300353.88,
+                "ertrag_eur": 218660.0,
+                "saldo_eur": 4081693.88
+              }
+            },
+            "name": "Rechtsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 3578608.18,
+                    "ertrag_eur": 47161.48,
+                    "saldo_eur": 3531446.7
+                  },
+                  "2024": {
+                    "aufwand_eur": 3955938.24,
+                    "ertrag_eur": 45660.0,
+                    "saldo_eur": 3910278.24
+                  },
+                  "2025": {
+                    "aufwand_eur": 3548783.88,
+                    "ertrag_eur": 38660.0,
+                    "saldo_eur": 3510123.88
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 186161.83,
+                    "ertrag_eur": 800.0,
+                    "saldo_eur": 185361.83
+                  },
+                  "2024": {
+                    "aufwand_eur": 375000.0,
+                    "ertrag_eur": 170000.0,
+                    "saldo_eur": 205000.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 751570.0,
+                    "ertrag_eur": 180000.0,
+                    "saldo_eur": 571570.0
+                  }
+                },
+                "id": "02.01",
+                "name": "Statistik und Wahlen"
+              }
+            ]
+          },
+          {
+            "amt_code": "39",
+            "amt_id": "39 - Amt für Veterinärwesen und Verbraucherschutz",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 1847009.62,
+                "ertrag_eur": 891190.56,
+                "saldo_eur": 955819.06
+              },
+              "2024": {
+                "aufwand_eur": 1888145.48,
+                "ertrag_eur": 942470.0,
+                "saldo_eur": 945675.48
+              },
+              "2025": {
+                "aufwand_eur": 2204284.72,
+                "ertrag_eur": 920270.0,
+                "saldo_eur": 1284014.72
+              }
+            },
+            "name": "Amt für Veterinärwesen und Verbraucherschutz",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1847009.62,
+                    "ertrag_eur": 891190.56,
+                    "saldo_eur": 955819.06
+                  },
+                  "2024": {
+                    "aufwand_eur": 1888145.48,
+                    "ertrag_eur": 942470.0,
+                    "saldo_eur": 945675.48
+                  },
+                  "2025": {
+                    "aufwand_eur": 2204284.72,
+                    "ertrag_eur": 920270.0,
+                    "saldo_eur": 1284014.72
+                  }
+                },
+                "id": "02.02",
+                "name": "Ordnungsangelegenheiten"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 25651587.36,
+            "ertrag_eur": 4115643.61,
+            "saldo_eur": 21535943.75
+          },
+          "2024": {
+            "aufwand_eur": 28792682.94,
+            "ertrag_eur": 5968640.0,
+            "saldo_eur": 22824042.94
+          },
+          "2025": {
+            "aufwand_eur": 27770417.64,
+            "ertrag_eur": 6568387.0,
+            "saldo_eur": 21202030.64
+          }
+        },
+        "id": "Dezernat IV",
+        "name": "4 - Dezernat IV"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "66",
+            "amt_id": "66 - Tiefbau- und Vermessungsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 61521394.4,
+                "ertrag_eur": 10551711.53,
+                "saldo_eur": 50969682.87
+              },
+              "2024": {
+                "aufwand_eur": 58786690.48,
+                "ertrag_eur": 10228240.0,
+                "saldo_eur": 48558450.48
+              },
+              "2025": {
+                "aufwand_eur": 44484227.0,
+                "ertrag_eur": 7571630.0,
+                "saldo_eur": 36912597.0
+              }
+            },
+            "name": "Tiefbau- und Vermessungsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 48384341.96,
+                    "ertrag_eur": 4764283.27,
+                    "saldo_eur": 43620058.69
+                  },
+                  "2024": {
+                    "aufwand_eur": 48395002.48,
+                    "ertrag_eur": 4942200.0,
+                    "saldo_eur": 43452802.48
+                  },
+                  "2025": {
+                    "aufwand_eur": 35580078.0,
+                    "ertrag_eur": 3232280.0,
+                    "saldo_eur": 32347798.0
+                  }
+                },
+                "id": "12.01",
+                "name": "Gemeindestraßen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 5523187.21,
+                    "ertrag_eur": 397334.28,
+                    "saldo_eur": 5125852.93
+                  },
+                  "2024": {
+                    "aufwand_eur": 4217658.5,
+                    "ertrag_eur": 333680.0,
+                    "saldo_eur": 3883978.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 4232099.0,
+                    "ertrag_eur": 325820.0,
+                    "saldo_eur": 3906279.0
+                  }
+                },
+                "id": "09.01",
+                "name": "Räumliche Planungs- und Entwicklungsmaßnahmen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 2723790.97,
+                    "ertrag_eur": 671304.58,
+                    "saldo_eur": 2052486.39
+                  },
+                  "2024": {
+                    "aufwand_eur": 2308427.0,
+                    "ertrag_eur": 501000.0,
+                    "saldo_eur": 1807427.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 1829793.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 1829793.0
+                  }
+                },
+                "id": "12.02",
+                "name": "Kreisstraßen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1917806.85,
+                    "ertrag_eur": 605444.65,
+                    "saldo_eur": 1312362.2
+                  },
+                  "2024": {
+                    "aufwand_eur": 1455269.0,
+                    "ertrag_eur": 373000.0,
+                    "saldo_eur": 1082269.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 1224238.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 1224238.0
+                  }
+                },
+                "id": "12.04",
+                "name": "Bundesstraßen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1955719.33,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 1955719.33
+                  },
+                  "2024": {
+                    "aufwand_eur": 1511294.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 1511294.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 911153.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 911153.0
+                  }
+                },
+                "id": "13.05",
+                "name": "Land- und Forstwirtschaft"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 377832.8,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 377832.8
+                  },
+                  "2024": {
+                    "aufwand_eur": 344400.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 344400.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 345000.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 345000.0
+                  }
+                },
+                "id": "12.07",
+                "name": "ÖPNV"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 0.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 0.0
+                  },
+                  "2024": {
+                    "aufwand_eur": 204750.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 204750.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 200000.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 200000.0
+                  }
+                },
+                "id": "11.01",
+                "name": "Elektrizitätsversorgung"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 278054.63,
+                    "ertrag_eur": 3002561.15,
+                    "saldo_eur": -2724506.52
+                  },
+                  "2024": {
+                    "aufwand_eur": 208580.0,
+                    "ertrag_eur": 3029080.0,
+                    "saldo_eur": -2820500.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 135207.0,
+                    "ertrag_eur": 3030000.0,
+                    "saldo_eur": -2894793.0
+                  }
+                },
+                "id": "12.06",
+                "name": "Parkeinrichtungen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 360660.65,
+                    "ertrag_eur": 1110783.6,
+                    "saldo_eur": -750122.95
+                  },
+                  "2024": {
+                    "aufwand_eur": 141309.5,
+                    "ertrag_eur": 1049280.0,
+                    "saldo_eur": -907970.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 26659.0,
+                    "ertrag_eur": 983530.0,
+                    "saldo_eur": -956871.0
+                  }
+                },
+                "id": "66.rest",
+                "name": "Sonstige Produktgruppen"
+              }
+            ]
+          },
+          {
+            "amt_code": "64",
+            "amt_id": "64 - Hochbauamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 12523803.77,
+                "ertrag_eur": 818342.65,
+                "saldo_eur": 11705461.12
+              },
+              "2024": {
+                "aufwand_eur": 14170636.88,
+                "ertrag_eur": 730630.0,
+                "saldo_eur": 13440006.88
+              },
+              "2025": {
+                "aufwand_eur": 13222067.36,
+                "ertrag_eur": 448980.0,
+                "saldo_eur": 12773087.36
+              }
+            },
+            "name": "Hochbauamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 12523803.77,
+                    "ertrag_eur": 818342.65,
+                    "saldo_eur": 11705461.12
+                  },
+                  "2024": {
+                    "aufwand_eur": 14170636.88,
+                    "ertrag_eur": 730630.0,
+                    "saldo_eur": 13440006.88
+                  },
+                  "2025": {
+                    "aufwand_eur": 13222067.36,
+                    "ertrag_eur": 448980.0,
+                    "saldo_eur": 12773087.36
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              }
+            ]
+          },
+          {
+            "amt_code": "34",
+            "amt_id": "34 - Straßenverkehrsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 12205792.75,
+                "ertrag_eur": 8455465.86,
+                "saldo_eur": 3750326.89
+              },
+              "2024": {
+                "aufwand_eur": 12785834.26,
+                "ertrag_eur": 9133020.0,
+                "saldo_eur": 3652814.26
+              },
+              "2025": {
+                "aufwand_eur": 12171041.44,
+                "ertrag_eur": 9582620.0,
+                "saldo_eur": 2588421.44
+              }
+            },
+            "name": "Straßenverkehrsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 12205792.75,
+                    "ertrag_eur": 8455465.86,
+                    "saldo_eur": 3750326.89
+                  },
+                  "2024": {
+                    "aufwand_eur": 12785834.26,
+                    "ertrag_eur": 9133020.0,
+                    "saldo_eur": 3652814.26
+                  },
+                  "2025": {
+                    "aufwand_eur": 12171041.44,
+                    "ertrag_eur": 9582620.0,
+                    "saldo_eur": 2588421.44
+                  }
+                },
+                "id": "02.02",
+                "name": "Ordnungsangelegenheiten"
+              }
+            ]
+          },
+          {
+            "amt_code": "63",
+            "amt_id": "63 - Bauaufsichtsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 10712048.08,
+                "ertrag_eur": 8038002.62,
+                "saldo_eur": 2674045.46
+              },
+              "2024": {
+                "aufwand_eur": 8430675.5,
+                "ertrag_eur": 4881723.0,
+                "saldo_eur": 3548952.5
+              },
+              "2025": {
+                "aufwand_eur": 8594421.28,
+                "ertrag_eur": 6767190.0,
+                "saldo_eur": 1827231.28
+              }
+            },
+            "name": "Bauaufsichtsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 9754861.56,
+                    "ertrag_eur": 8005013.42,
+                    "saldo_eur": 1749848.14
+                  },
+                  "2024": {
+                    "aufwand_eur": 7418920.5,
+                    "ertrag_eur": 4840053.0,
+                    "saldo_eur": 2578867.5
+                  },
+                  "2025": {
+                    "aufwand_eur": 7673321.28,
+                    "ertrag_eur": 6657800.0,
+                    "saldo_eur": 1015521.28
+                  }
+                },
+                "id": "10.01",
+                "name": "Bau- und Grundstücksordnung"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 957186.52,
+                    "ertrag_eur": 32989.2,
+                    "saldo_eur": 924197.32
+                  },
+                  "2024": {
+                    "aufwand_eur": 1011755.0,
+                    "ertrag_eur": 41670.0,
+                    "saldo_eur": 970085.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 921100.0,
+                    "ertrag_eur": 109390.0,
+                    "saldo_eur": 811710.0
+                  }
+                },
+                "id": "10.03",
+                "name": "Denkmalschutz und -pflege"
+              }
+            ]
+          },
+          {
+            "amt_code": "31",
+            "amt_id": "31 - Ordnungsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 8521442.26,
+                "ertrag_eur": 78808.72,
+                "saldo_eur": 8442633.54
+              },
+              "2024": {
+                "aufwand_eur": 8096509.64,
+                "ertrag_eur": 116500.0,
+                "saldo_eur": 7980009.64
+              },
+              "2025": {
+                "aufwand_eur": 8545508.0,
+                "ertrag_eur": 116500.0,
+                "saldo_eur": 8429008.0
+              }
+            },
+            "name": "Ordnungsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 8521442.26,
+                    "ertrag_eur": 78808.72,
+                    "saldo_eur": 8442633.54
+                  },
+                  "2024": {
+                    "aufwand_eur": 8096509.64,
+                    "ertrag_eur": 116500.0,
+                    "saldo_eur": 7980009.64
+                  },
+                  "2025": {
+                    "aufwand_eur": 8545508.0,
+                    "ertrag_eur": 116500.0,
+                    "saldo_eur": 8429008.0
+                  }
+                },
+                "id": "02.02",
+                "name": "Ordnungsangelegenheiten"
+              }
+            ]
+          },
+          {
+            "amt_code": "23",
+            "amt_id": "23 - Liegenschaftsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 7190084.02,
+                "ertrag_eur": 7595473.19,
+                "saldo_eur": -405389.17
+              },
+              "2024": {
+                "aufwand_eur": 8328194.16,
+                "ertrag_eur": 5685540.0,
+                "saldo_eur": 2642654.16
+              },
+              "2025": {
+                "aufwand_eur": 6837653.36,
+                "ertrag_eur": 6533420.0,
+                "saldo_eur": 304233.36
+              }
+            },
+            "name": "Liegenschaftsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 6945424.78,
+                    "ertrag_eur": 7595473.19,
+                    "saldo_eur": -650048.41
+                  },
+                  "2024": {
+                    "aufwand_eur": 8089167.16,
+                    "ertrag_eur": 5685540.0,
+                    "saldo_eur": 2403627.16
+                  },
+                  "2025": {
+                    "aufwand_eur": 6592427.36,
+                    "ertrag_eur": 6533420.0,
+                    "saldo_eur": 59007.36
+                  }
+                },
+                "id": "01.01",
+                "name": "Verwaltungssteuerung und -service"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 244659.24,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 244659.24
+                  },
+                  "2024": {
+                    "aufwand_eur": 239027.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 239027.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 245226.0,
+                    "ertrag_eur": 0.0,
+                    "saldo_eur": 245226.0
+                  }
+                },
+                "id": "12.06",
+                "name": "Parkeinrichtungen"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 112674565.28,
+            "ertrag_eur": 35537804.57,
+            "saldo_eur": 77136760.71
+          },
+          "2024": {
+            "aufwand_eur": 110598540.92,
+            "ertrag_eur": 30775653.0,
+            "saldo_eur": 79822887.92
+          },
+          "2025": {
+            "aufwand_eur": 93854918.44,
+            "ertrag_eur": 31020340.0,
+            "saldo_eur": 62834578.44
+          }
+        },
+        "id": "Dezernat V",
+        "name": "5 - Dezernat V"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "51",
+            "amt_id": "51 - Amt für Soziale Arbeit",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 844181936.04,
+                "ertrag_eur": 420431644.78,
+                "saldo_eur": 423750291.26
+              },
+              "2024": {
+                "aufwand_eur": 813280135.96,
+                "ertrag_eur": 419678689.0,
+                "saldo_eur": 393601446.96
+              },
+              "2025": {
+                "aufwand_eur": 858703235.04,
+                "ertrag_eur": 446562560.0,
+                "saldo_eur": 412140675.04
+              }
+            },
+            "name": "Amt für Soziale Arbeit",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 308112267.3,
+                    "ertrag_eur": 262037436.24,
+                    "saldo_eur": 46074831.06
+                  },
+                  "2024": {
+                    "aufwand_eur": 297895181.42,
+                    "ertrag_eur": 247240050.0,
+                    "saldo_eur": 50655131.42
+                  },
+                  "2025": {
+                    "aufwand_eur": 289783967.0,
+                    "ertrag_eur": 248480340.0,
+                    "saldo_eur": 41303627.0
+                  }
+                },
+                "id": "05.02",
+                "name": "Grundsicherung für Arbeitsuchende nach dem Zweiten Buch Sozialgesetzbuch (SGB II)"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 178270268.92,
+                    "ertrag_eur": 44845946.36,
+                    "saldo_eur": 133424322.56
+                  },
+                  "2024": {
+                    "aufwand_eur": 178059508.54,
+                    "ertrag_eur": 47739655.0,
+                    "saldo_eur": 130319853.54
+                  },
+                  "2025": {
+                    "aufwand_eur": 199076841.0,
+                    "ertrag_eur": 49096040.0,
+                    "saldo_eur": 149980801.0
+                  }
+                },
+                "id": "06.04",
+                "name": "Tageseinrichtungen für Kinder"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 133027027.48,
+                    "ertrag_eur": 60249006.59,
+                    "saldo_eur": 72778020.89
+                  },
+                  "2024": {
+                    "aufwand_eur": 135371598.08,
+                    "ertrag_eur": 75876760.0,
+                    "saldo_eur": 59494838.08
+                  },
+                  "2025": {
+                    "aufwand_eur": 142741655.32,
+                    "ertrag_eur": 86417830.0,
+                    "saldo_eur": 56323825.32
+                  }
+                },
+                "id": "05.01",
+                "name": "Grundversorgung und Hilfen nach dem Zwölften Buch Sozialgesetzbuch (SGB XII)"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 105257139.21,
+                    "ertrag_eur": 10147239.23,
+                    "saldo_eur": 95109899.98
+                  },
+                  "2024": {
+                    "aufwand_eur": 108606405.92,
+                    "ertrag_eur": 12706844.0,
+                    "saldo_eur": 95899561.92
+                  },
+                  "2025": {
+                    "aufwand_eur": 112377915.91,
+                    "ertrag_eur": 16686460.0,
+                    "saldo_eur": 95691455.91
+                  }
+                },
+                "id": "06.03",
+                "name": "Sonstige Leistungen der Kinder-, Jugend- und Familienhilfe"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 39126912.08,
+                    "ertrag_eur": 23615659.3,
+                    "saldo_eur": 15511252.78
+                  },
+                  "2024": {
+                    "aufwand_eur": 23451421.54,
+                    "ertrag_eur": 19447140.0,
+                    "saldo_eur": 4004281.54
+                  },
+                  "2025": {
+                    "aufwand_eur": 36674537.0,
+                    "ertrag_eur": 27291120.0,
+                    "saldo_eur": 9383417.0
+                  }
+                },
+                "id": "05.03",
+                "name": "Hilfen für Asylbewerber"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 31358028.59,
+                    "ertrag_eur": 445051.4,
+                    "saldo_eur": 30912977.19
+                  },
+                  "2024": {
+                    "aufwand_eur": 27131980.0,
+                    "ertrag_eur": 221950.0,
+                    "saldo_eur": 26910030.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 33112800.0,
+                    "ertrag_eur": 221950.0,
+                    "saldo_eur": 32890850.0
+                  }
+                },
+                "id": "05.04",
+                "name": "Eingliederungshilfe nach SGB IX"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 13587101.53,
+                    "ertrag_eur": 12946524.34,
+                    "saldo_eur": 640577.19
+                  },
+                  "2024": {
+                    "aufwand_eur": 11870000.0,
+                    "ertrag_eur": 10411000.0,
+                    "saldo_eur": 1459000.0
+                  },
+                  "2025": {
+                    "aufwand_eur": 11849900.0,
+                    "ertrag_eur": 11616780.0,
+                    "saldo_eur": 233120.0
+                  }
+                },
+                "id": "05.08",
+                "name": "Unterhaltsvorschussleistungen"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 9824627.57,
+                    "ertrag_eur": 418610.09,
+                    "saldo_eur": 9406017.48
+                  },
+                  "2024": {
+                    "aufwand_eur": 9131690.56,
+                    "ertrag_eur": 334290.0,
+                    "saldo_eur": 8797400.56
+                  },
+                  "2025": {
+                    "aufwand_eur": 9888825.22,
+                    "ertrag_eur": 530820.0,
+                    "saldo_eur": 9358005.22
+                  }
+                },
+                "id": "06.02",
+                "name": "Jugendarbeit"
+              },
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 25618563.36,
+                    "ertrag_eur": 5726171.23,
+                    "saldo_eur": 19892392.13
+                  },
+                  "2024": {
+                    "aufwand_eur": 21762349.9,
+                    "ertrag_eur": 5701000.0,
+                    "saldo_eur": 16061349.9
+                  },
+                  "2025": {
+                    "aufwand_eur": 23196793.59,
+                    "ertrag_eur": 6221220.0,
+                    "saldo_eur": 16975573.59
+                  }
+                },
+                "id": "51.rest",
+                "name": "Sonstige Produktgruppen"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 844181936.04,
+            "ertrag_eur": 420431644.78,
+            "saldo_eur": 423750291.26
+          },
+          "2024": {
+            "aufwand_eur": 813280135.96,
+            "ertrag_eur": 419678689.0,
+            "saldo_eur": 393601446.96
+          },
+          "2025": {
+            "aufwand_eur": 858703235.04,
+            "ertrag_eur": 446562560.0,
+            "saldo_eur": 412140675.04
+          }
+        },
+        "id": "Dezernat VI",
+        "name": "6 - Dezernat VI"
+      },
+      {
+        "aemter": [
+          {
+            "amt_code": "31",
+            "amt_id": "31 - Ordnungsamt",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 23504691.77,
+                "ertrag_eur": 14839614.31,
+                "saldo_eur": 8665077.46
+              },
+              "2024": {
+                "aufwand_eur": 20883582.44,
+                "ertrag_eur": 12238941.0,
+                "saldo_eur": 8644641.44
+              },
+              "2025": {
+                "aufwand_eur": 24182295.28,
+                "ertrag_eur": 15368510.0,
+                "saldo_eur": 8813785.28
+              }
+            },
+            "name": "Ordnungsamt",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 23504691.77,
+                    "ertrag_eur": 14839614.31,
+                    "saldo_eur": 8665077.46
+                  },
+                  "2024": {
+                    "aufwand_eur": 20883582.44,
+                    "ertrag_eur": 12238941.0,
+                    "saldo_eur": 8644641.44
+                  },
+                  "2025": {
+                    "aufwand_eur": 24182295.28,
+                    "ertrag_eur": 15368510.0,
+                    "saldo_eur": 8813785.28
+                  }
+                },
+                "id": "02.02",
+                "name": "Ordnungsangelegenheiten"
+              }
+            ]
+          },
+          {
+            "amt_code": "12",
+            "amt_id": "12 - Amt für Statistik und Stadtforschung",
+            "by_year": {
+              "2023": {
+                "aufwand_eur": 1422144.48,
+                "ertrag_eur": 185965.57,
+                "saldo_eur": 1236178.91
+              },
+              "2024": {
+                "aufwand_eur": 1548248.42,
+                "ertrag_eur": 14100.0,
+                "saldo_eur": 1534148.42
+              },
+              "2025": {
+                "aufwand_eur": 1573965.84,
+                "ertrag_eur": 14240.0,
+                "saldo_eur": 1559725.84
+              }
+            },
+            "name": "Amt für Statistik und Stadtforschung",
+            "produktgruppen": [
+              {
+                "by_year": {
+                  "2023": {
+                    "aufwand_eur": 1422144.48,
+                    "ertrag_eur": 185965.57,
+                    "saldo_eur": 1236178.91
+                  },
+                  "2024": {
+                    "aufwand_eur": 1548248.42,
+                    "ertrag_eur": 14100.0,
+                    "saldo_eur": 1534148.42
+                  },
+                  "2025": {
+                    "aufwand_eur": 1573965.84,
+                    "ertrag_eur": 14240.0,
+                    "saldo_eur": 1559725.84
+                  }
+                },
+                "id": "02.01",
+                "name": "Statistik und Wahlen"
+              }
+            ]
+          }
+        ],
+        "by_year": {
+          "2023": {
+            "aufwand_eur": 24926836.25,
+            "ertrag_eur": 15025579.88,
+            "saldo_eur": 9901256.37
+          },
+          "2024": {
+            "aufwand_eur": 22431830.86,
+            "ertrag_eur": 12253041.0,
+            "saldo_eur": 10178789.86
+          },
+          "2025": {
+            "aufwand_eur": 25756261.12,
+            "ertrag_eur": 15382750.0,
+            "saldo_eur": 10373511.12
+          }
+        },
+        "id": "Dezernat VII",
+        "name": "7 - Dezernat VII"
+      }
+    ],
+    "konfidenz": 0.95,
+    "landing_page": "https://opendata.cloud.wiesbaden.de/dpi/datasets?locale=de&edit=true&id=ergebnis-und-planungshaushalt-wiesbaden&catalog=20_kaemmerei_lhw",
+    "license": "Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International (CC-BY-SA 4.0)",
+    "retrieved_at": "2026-12-19T12:47:55.138676+00:00",
+    "source_url": "https://opendata.cloud.wiesbaden.de/api/hub/store/data/69cbc4f24da6a86120cf2143",
+    "spatial_split_2025": {
+      "AKK": {
+        "aufwand_eur": 28377131.0,
+        "ertrag_eur": 7032600.0,
+        "saldo_eur": 21344531.0
+      },
+      "Wiesbaden": {
+        "aufwand_eur": 1321841665.6,
+        "ertrag_eur": 529403617.0,
+        "saldo_eur": 792438048.6
+      }
+    },
+    "status": "extracted",
+    "title": "Ergebnishaushalt der Landeshauptstadt Wiesbaden - 2023 bis 2025",
+    "totals_by_year": {
+      "2023": {
+        "aufwand_eur": 1357789069.96,
+        "ertrag_eur": 519329608.99,
+        "saldo_eur": 838459460.97
+      },
+      "2024": {
+        "aufwand_eur": 1320625084.6,
+        "ertrag_eur": 505730123.0,
+        "saldo_eur": 814894961.6
+      },
+      "2025": {
+        "aufwand_eur": 1350218796.6,
+        "ertrag_eur": 536436217.0,
+        "saldo_eur": 813782579.6
+      }
+    },
+    "years": {
+      "2023": "IST",
+      "2024": "PLAN",
+      "2025": "PLAN"
+    }
+  },
   "entities": {
     "body:wiesbaden": {
       "ags": "06414000",

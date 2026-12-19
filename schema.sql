@@ -76,10 +76,12 @@ CREATE TABLE IF NOT EXISTS observability_status (
         'UNSCANNED', 'L0_BLIND', 'L1_SILO_PDF', 'L2_AGGREGIERT', 'L3_OPEN_API'
     )),
     confidence TEXT NOT NULL DEFAULT 'verified' CHECK (confidence IN (
-        'verified', 'hypothesis', 'conflict'
+        'verified', 'extracted', 'attested', 'hypothesis', 'conflict'
     )),
     vendor_system TEXT,
     source_url TEXT,
+    http_status INTEGER,
+    content_sha256 TEXT,
     gap_reason TEXT,
     entity_count INTEGER NOT NULL DEFAULT 0,
     raw_payload TEXT,

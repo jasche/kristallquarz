@@ -1,5 +1,34 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "bucket_values": {
+      "type": "object",
+      "required": [
+        "aufwand_eur",
+        "ertrag_eur",
+        "saldo_eur"
+      ],
+      "properties": {
+        "aufwand_eur": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ertrag_eur": {
+          "type": "number",
+          "minimum": 0
+        },
+        "saldo_eur": {
+          "type": "number"
+        }
+      }
+    },
+    "year_buckets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/bucket_values"
+      }
+    }
+  },
   "title": "KristallquarzTerritoryShard",
   "description": "Schema for modular territory shard files (<ags>.json).",
   "type": "object",
@@ -53,6 +82,151 @@
     "paper_to_originators": {
       "type": "object",
       "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "budget_tree": {
+      "type": "object",
+      "required": [
+        "ags",
+        "content_sha256",
+        "dataset_id",
+        "dezernate",
+        "konfidenz",
+        "landing_page",
+        "license",
+        "retrieved_at",
+        "source_url",
+        "spatial_split_2025",
+        "status",
+        "title",
+        "totals_by_year",
+        "years"
+      ],
+      "properties": {
+        "ags": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "dataset_id": {
+          "type": "string"
+        },
+        "dezernate": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "aemter",
+              "by_year",
+              "id",
+              "name"
+            ],
+            "properties": {
+              "aemter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "amt_code",
+                    "amt_id",
+                    "by_year",
+                    "name",
+                    "produktgruppen"
+                  ],
+                  "properties": {
+                    "amt_code": {
+                      "type": "string",
+                      "pattern": "^([0-9]{2}|99)$"
+                    },
+                    "amt_id": {
+                      "type": "string"
+                    },
+                    "by_year": {
+                      "$ref": "#/$defs/year_buckets"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "produktgruppen": {
+                      "type": "array",
+                      "maxItems": 9,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "by_year",
+                          "id",
+                          "name"
+                        ],
+                        "properties": {
+                          "by_year": {
+                            "$ref": "#/$defs/year_buckets"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "by_year": {
+                "$ref": "#/$defs/year_buckets"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "konfidenz": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1.0
+        },
+        "landing_page": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "spatial_split_2025": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/bucket_values"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "extracted",
+            "attested",
+            "verified"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "totals_by_year": {
+          "$ref": "#/$defs/year_buckets"
+        },
+        "years": {
+          "type": "object"
+        }
+      }
     }
   },
   "additionalProperties": true
