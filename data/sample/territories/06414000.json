@@ -13,13 +13,20 @@
     ]
   },
   "budget_tree": {
+    "@context": "../../schemas/context.jsonld",
+    "@id": "urn:kristallquarz:de:06414000:budget",
+    "@type": "kq:BudgetTree",
     "ags": "06414000",
     "content_sha256": "6c359e5fa463d44fd727d274e698c9903c0b64cd2e43ed4d32289a7aa043a688",
     "dataset_id": "ergebnis-und-planungshaushalt-wiesbaden",
     "dezernate": [
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:1",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:37",
+            "@type": "kq:BudgetAmt",
             "amt_code": "37",
             "amt_id": "37 - Feuerwehr",
             "by_year": {
@@ -42,6 +49,8 @@
             "name": "Feuerwehr",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:37:pg:02.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 42226257.46,
@@ -63,6 +72,8 @@
                 "name": "Brandschutz"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:37:pg:02.05",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 2277623.81,
@@ -84,6 +95,8 @@
                 "name": "Zivil- und Katastrophenschutz"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:37:pg:02.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1081581.34,
@@ -107,6 +120,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:11",
+            "@type": "kq:BudgetAmt",
             "amt_code": "11",
             "amt_id": "11 - Personalamt",
             "by_year": {
@@ -129,6 +144,8 @@
             "name": "Personalamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:11:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 26040748.79,
@@ -152,6 +169,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:10",
+            "@type": "kq:BudgetAmt",
             "amt_code": "10",
             "amt_id": "10 - Hauptamt",
             "by_year": {
@@ -174,6 +193,8 @@
             "name": "Hauptamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:10:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 15438198.04,
@@ -195,6 +216,8 @@
                 "name": "Verwaltungssteuerung und -service"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:10:pg:15.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5663697.9,
@@ -218,6 +241,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:52",
+            "@type": "kq:BudgetAmt",
             "amt_code": "52",
             "amt_id": "52 - Sportamt",
             "by_year": {
@@ -240,6 +265,8 @@
             "name": "Sportamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:52:pg:08.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 11149300.11,
@@ -261,6 +288,8 @@
                 "name": "Sportstätten und Bäder"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:52:pg:08.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3403733.51,
@@ -282,6 +311,8 @@
                 "name": "Förderung des Sports"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:52:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 353260.58,
@@ -305,6 +336,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:61",
+            "@type": "kq:BudgetAmt",
             "amt_code": "61",
             "amt_id": "61 - Stadtplanungsamt",
             "by_year": {
@@ -327,6 +360,8 @@
             "name": "Stadtplanungsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:61:pg:09.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 7713463.79,
@@ -350,6 +385,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:16",
+            "@type": "kq:BudgetAmt",
             "amt_code": "16",
             "amt_id": "16 - Amt der Stadtverordnetenversammlung",
             "by_year": {
@@ -372,6 +409,8 @@
             "name": "Amt der Stadtverordnetenversammlung",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:16:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5157627.72,
@@ -395,6 +434,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:14",
+            "@type": "kq:BudgetAmt",
             "amt_code": "14",
             "amt_id": "14 - Revisionsamt",
             "by_year": {
@@ -417,6 +458,8 @@
             "name": "Revisionsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:14:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1982714.75,
@@ -461,8 +504,12 @@
         "name": "1 - Dezernat I"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:2",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:67",
+            "@type": "kq:BudgetAmt",
             "amt_code": "67",
             "amt_id": "67 - Grünflächenamt",
             "by_year": {
@@ -485,6 +532,8 @@
             "name": "Grünflächenamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:13.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 16943444.37,
@@ -506,6 +555,8 @@
                 "name": "Öffentliches Grün / Landschaftsbau"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:13.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 8540069.68,
@@ -527,6 +578,8 @@
                 "name": "Friedhofs- und Bestattungswesen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:13.05",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3388325.72,
@@ -548,6 +601,8 @@
                 "name": "Land- und Forstwirtschaft"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:04.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1978109.35,
@@ -569,6 +624,8 @@
                 "name": "Zoologische und Botanische Gärten"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:06.05",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 284954.29,
@@ -590,6 +647,8 @@
                 "name": "Einrichtungen der Jugendarbeit"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:67:pg:10.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 32929.69,
@@ -613,6 +672,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:15",
+            "@type": "kq:BudgetAmt",
             "amt_code": "15",
             "amt_id": "15 - Amt für Innovation, Organisation und Digitalisierung",
             "by_year": {
@@ -635,6 +696,8 @@
             "name": "Amt für Innovation, Organisation und Digitalisierung",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:15:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 23644615.73,
@@ -658,6 +721,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:36",
+            "@type": "kq:BudgetAmt",
             "amt_code": "36",
             "amt_id": "36 - Umweltamt",
             "by_year": {
@@ -680,6 +745,8 @@
             "name": "Umweltamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:36:pg:14.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 6785352.32,
@@ -701,6 +768,8 @@
                 "name": "Umweltschutzmaßnahmen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:36:pg:13.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3315781.01,
@@ -722,6 +791,8 @@
                 "name": "Naturschutz und Landschaftspflege"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:36:pg:13.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3273085.57,
@@ -766,8 +837,12 @@
         "name": "2 - Dezernat II"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:3",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:40",
+            "@type": "kq:BudgetAmt",
             "amt_code": "40",
             "amt_id": "40 - Schulamt",
             "by_year": {
@@ -790,6 +865,8 @@
             "name": "Schulamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 25251820.49,
@@ -811,6 +888,8 @@
                 "name": "Grundschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.13",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 17810472.05,
@@ -832,6 +911,8 @@
                 "name": "Sonstige schulische Aufgaben"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.07",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 14046715.95,
@@ -853,6 +934,8 @@
                 "name": "Gymnasien, Kollegs"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.10",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 7349082.53,
@@ -874,6 +957,8 @@
                 "name": "Berufliche Schulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.11",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5495681.85,
@@ -895,6 +980,8 @@
                 "name": "Schülerbeförderung"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.08",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 7430000.89,
@@ -916,6 +1003,8 @@
                 "name": "Gesamtschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.09",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 4443061.43,
@@ -937,6 +1026,8 @@
                 "name": "Förderschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:03.06",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 4006985.38,
@@ -958,6 +1049,8 @@
                 "name": "Kombinierte Haupt- und Realschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:40:pg:40.rest",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 2266780.03,
@@ -981,6 +1074,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:41",
+            "@type": "kq:BudgetAmt",
             "amt_code": "41",
             "amt_id": "41 - Kulturamt",
             "by_year": {
@@ -1003,6 +1098,8 @@
             "name": "Kulturamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 22762681.74,
@@ -1024,6 +1121,8 @@
                 "name": "Theater"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.10",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 14761081.84,
@@ -1045,6 +1144,8 @@
                 "name": "Heimat- und sonstige Kulturpflege"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.08",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5995499.83,
@@ -1066,6 +1167,8 @@
                 "name": "Büchereien"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 4436798.44,
@@ -1087,6 +1190,8 @@
                 "name": "Nichtwissenschaftliche Museen, Sammlungen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.06",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 4128493.9,
@@ -1108,6 +1213,8 @@
                 "name": "Musikschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.07",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3421358.68,
@@ -1129,6 +1236,8 @@
                 "name": "Volkshochschulen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:10.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 579684.77,
@@ -1150,6 +1259,8 @@
                 "name": "Denkmalschutz und -pflege"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:41:pg:04.09",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 383540.43,
@@ -1173,6 +1284,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:21",
+            "@type": "kq:BudgetAmt",
             "amt_code": "21",
             "amt_id": "21 - Kassen- und Steueramt",
             "by_year": {
@@ -1195,6 +1308,8 @@
             "name": "Kassen- und Steueramt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:21:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 10514084.62,
@@ -1216,6 +1331,8 @@
                 "name": "Verwaltungssteuerung und -service"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:21:pg:16.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 314.85,
@@ -1239,6 +1356,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:20",
+            "@type": "kq:BudgetAmt",
             "amt_code": "20",
             "amt_id": "20 - Kämmerei",
             "by_year": {
@@ -1261,6 +1380,8 @@
             "name": "Kämmerei",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:20:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 4589655.86,
@@ -1282,6 +1403,8 @@
                 "name": "Verwaltungssteuerung und -service"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:20:pg:10.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5473.94,
@@ -1326,8 +1449,12 @@
         "name": "3 - Dezernat III"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:4",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:53",
+            "@type": "kq:BudgetAmt",
             "amt_code": "53",
             "amt_id": "53 - Gesundheitsamt",
             "by_year": {
@@ -1350,6 +1477,8 @@
             "name": "Gesundheitsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:53:pg:07.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 9002932.94,
@@ -1371,6 +1500,8 @@
                 "name": "Maßnahmen der Gesundheitspflege"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:53:pg:07.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1776572.84,
@@ -1394,6 +1525,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:33",
+            "@type": "kq:BudgetAmt",
             "amt_code": "33",
             "amt_id": "33 - Amt für Zuwanderung und Integration",
             "by_year": {
@@ -1416,6 +1549,8 @@
             "name": "Amt für Zuwanderung und Integration",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:33:pg:02.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 8755958.35,
@@ -1437,6 +1572,8 @@
                 "name": "Ordnungsangelegenheiten"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:33:pg:07.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 458902.33,
@@ -1458,6 +1595,8 @@
                 "name": "Maßnahmen der Gesundheitspflege"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:33:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 45441.27,
@@ -1481,6 +1620,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:30",
+            "@type": "kq:BudgetAmt",
             "amt_code": "30",
             "amt_id": "30 - Rechtsamt",
             "by_year": {
@@ -1503,6 +1644,8 @@
             "name": "Rechtsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:30:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 3578608.18,
@@ -1524,6 +1667,8 @@
                 "name": "Verwaltungssteuerung und -service"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:30:pg:02.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 186161.83,
@@ -1547,6 +1692,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:39",
+            "@type": "kq:BudgetAmt",
             "amt_code": "39",
             "amt_id": "39 - Amt für Veterinärwesen und Verbraucherschutz",
             "by_year": {
@@ -1569,6 +1716,8 @@
             "name": "Amt für Veterinärwesen und Verbraucherschutz",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:39:pg:02.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1847009.62,
@@ -1613,8 +1762,12 @@
         "name": "4 - Dezernat IV"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:5",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:66",
+            "@type": "kq:BudgetAmt",
             "amt_code": "66",
             "amt_id": "66 - Tiefbau- und Vermessungsamt",
             "by_year": {
@@ -1637,6 +1790,8 @@
             "name": "Tiefbau- und Vermessungsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:12.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 48384341.96,
@@ -1658,6 +1813,8 @@
                 "name": "Gemeindestraßen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:09.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 5523187.21,
@@ -1679,6 +1836,8 @@
                 "name": "Räumliche Planungs- und Entwicklungsmaßnahmen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:12.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 2723790.97,
@@ -1700,6 +1859,8 @@
                 "name": "Kreisstraßen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:12.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1917806.85,
@@ -1721,6 +1882,8 @@
                 "name": "Bundesstraßen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:13.05",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1955719.33,
@@ -1742,6 +1905,8 @@
                 "name": "Land- und Forstwirtschaft"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:12.07",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 377832.8,
@@ -1763,6 +1928,8 @@
                 "name": "ÖPNV"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:11.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 0.0,
@@ -1784,6 +1951,8 @@
                 "name": "Elektrizitätsversorgung"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:12.06",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 278054.63,
@@ -1805,6 +1974,8 @@
                 "name": "Parkeinrichtungen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:66:pg:66.rest",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 360660.65,
@@ -1828,6 +1999,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:64",
+            "@type": "kq:BudgetAmt",
             "amt_code": "64",
             "amt_id": "64 - Hochbauamt",
             "by_year": {
@@ -1850,6 +2023,8 @@
             "name": "Hochbauamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:64:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 12523803.77,
@@ -1873,6 +2048,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:34",
+            "@type": "kq:BudgetAmt",
             "amt_code": "34",
             "amt_id": "34 - Straßenverkehrsamt",
             "by_year": {
@@ -1895,6 +2072,8 @@
             "name": "Straßenverkehrsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:34:pg:02.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 12205792.75,
@@ -1918,6 +2097,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:63",
+            "@type": "kq:BudgetAmt",
             "amt_code": "63",
             "amt_id": "63 - Bauaufsichtsamt",
             "by_year": {
@@ -1940,6 +2121,8 @@
             "name": "Bauaufsichtsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:63:pg:10.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 9754861.56,
@@ -1961,6 +2144,8 @@
                 "name": "Bau- und Grundstücksordnung"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:63:pg:10.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 957186.52,
@@ -1984,6 +2169,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:31",
+            "@type": "kq:BudgetAmt",
             "amt_code": "31",
             "amt_id": "31 - Ordnungsamt",
             "by_year": {
@@ -2006,6 +2193,8 @@
             "name": "Ordnungsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:31:pg:02.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 8521442.26,
@@ -2029,6 +2218,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:23",
+            "@type": "kq:BudgetAmt",
             "amt_code": "23",
             "amt_id": "23 - Liegenschaftsamt",
             "by_year": {
@@ -2051,6 +2242,8 @@
             "name": "Liegenschaftsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:23:pg:01.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 6945424.78,
@@ -2072,6 +2265,8 @@
                 "name": "Verwaltungssteuerung und -service"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:23:pg:12.06",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 244659.24,
@@ -2116,8 +2311,12 @@
         "name": "5 - Dezernat V"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:6",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:51",
+            "@type": "kq:BudgetAmt",
             "amt_code": "51",
             "amt_id": "51 - Amt für Soziale Arbeit",
             "by_year": {
@@ -2140,6 +2339,8 @@
             "name": "Amt für Soziale Arbeit",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:05.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 308112267.3,
@@ -2161,6 +2362,8 @@
                 "name": "Grundsicherung für Arbeitsuchende nach dem Zweiten Buch Sozialgesetzbuch (SGB II)"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:06.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 178270268.92,
@@ -2182,6 +2385,8 @@
                 "name": "Tageseinrichtungen für Kinder"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:05.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 133027027.48,
@@ -2203,6 +2408,8 @@
                 "name": "Grundversorgung und Hilfen nach dem Zwölften Buch Sozialgesetzbuch (SGB XII)"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:06.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 105257139.21,
@@ -2224,6 +2431,8 @@
                 "name": "Sonstige Leistungen der Kinder-, Jugend- und Familienhilfe"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:05.03",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 39126912.08,
@@ -2245,6 +2454,8 @@
                 "name": "Hilfen für Asylbewerber"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:05.04",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 31358028.59,
@@ -2266,6 +2477,8 @@
                 "name": "Eingliederungshilfe nach SGB IX"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:05.08",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 13587101.53,
@@ -2287,6 +2500,8 @@
                 "name": "Unterhaltsvorschussleistungen"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:06.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 9824627.57,
@@ -2308,6 +2523,8 @@
                 "name": "Jugendarbeit"
               },
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:51:pg:51.rest",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 25618563.36,
@@ -2352,8 +2569,12 @@
         "name": "6 - Dezernat VI"
       },
       {
+        "@id": "urn:kristallquarz:de:06414000:budget:dez:7",
+        "@type": "kq:BudgetDezernat",
         "aemter": [
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:31",
+            "@type": "kq:BudgetAmt",
             "amt_code": "31",
             "amt_id": "31 - Ordnungsamt",
             "by_year": {
@@ -2376,6 +2597,8 @@
             "name": "Ordnungsamt",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:31:pg:02.02",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 23504691.77,
@@ -2399,6 +2622,8 @@
             ]
           },
           {
+            "@id": "urn:kristallquarz:de:06414000:budget:amt:12",
+            "@type": "kq:BudgetAmt",
             "amt_code": "12",
             "amt_id": "12 - Amt für Statistik und Stadtforschung",
             "by_year": {
@@ -2421,6 +2646,8 @@
             "name": "Amt für Statistik und Stadtforschung",
             "produktgruppen": [
               {
+                "@id": "urn:kristallquarz:de:06414000:budget:amt:12:pg:02.01",
+                "@type": "kq:BudgetProduktgruppe",
                 "by_year": {
                   "2023": {
                     "aufwand_eur": 1422144.48,
@@ -2468,7 +2695,7 @@
     "konfidenz": 0.95,
     "landing_page": "https://opendata.cloud.wiesbaden.de/dpi/datasets?locale=de&edit=true&id=ergebnis-und-planungshaushalt-wiesbaden&catalog=20_kaemmerei_lhw",
     "license": "Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International (CC-BY-SA 4.0)",
-    "retrieved_at": "2026-12-19T12:47:55.138676+00:00",
+    "retrieved_at": "2026-12-19T14:09:46.347165+00:00",
     "source_url": "https://opendata.cloud.wiesbaden.de/api/hub/store/data/69cbc4f24da6a86120cf2143",
     "spatial_split_2025": {
       "AKK": {

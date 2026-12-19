@@ -14,7 +14,7 @@
     "sample_shards": 3,
     "total_entities": 120
   },
-  "generated_at": "2026-12-19T12:47:57.856028+00:00",
+  "generated_at": "2026-12-19T14:09:49.701366+00:00",
   "geo_coverage": {
     "by_ags": {
       "01001000": {
@@ -7134,7 +7134,7 @@
             "entity_count": 7,
             "gap_reason": null,
             "maturity": "L3_OPEN_API",
-            "observed_at": "2026-12-19T12:47:55.236910+00:00",
+            "observed_at": "2026-12-19T14:09:46.381834+00:00",
             "source_url": "https://opendata.cloud.wiesbaden.de/api/hub/store/data/69cbc4f24da6a86120cf2143",
             "vendor_system": "Piveau / DKSR"
           },

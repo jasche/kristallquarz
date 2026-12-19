@@ -44,19 +44,58 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["typ", "name"],
+        "required": [
+          "typ",
+          "name"
+        ],
         "properties": {
-          "typ": { "type": "string" },
-          "name": { "type": "string" },
-          "quelle_id": { "type": "string" },
-          "status": { "type": "string" },
-          "konfidenz": { "type": "number", "minimum": 0, "maximum": 1 },
-          "ags": { "type": ["string", "null"] },
-          "source_url": { "type": ["string", "null"] },
-          "has_raw_payload": { "type": "boolean" },
-          "bundesland": { "type": ["string", "null"] },
-          "kreis": { "type": ["string", "null"] },
-          "props": { "type": "object" }
+          "typ": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quelle_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "konfidenz": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "ags": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_raw_payload": {
+            "type": "boolean"
+          },
+          "bundesland": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kreis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "props": {
+            "type": "object"
+          }
         }
       }
     },
@@ -65,27 +104,55 @@
     },
     "body_to_orgs": {
       "type": "object",
-      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     },
     "org_to_meetings": {
       "type": "object",
-      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     },
     "meeting_to_papers": {
       "type": "object",
-      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     },
     "org_to_persons": {
       "type": "object",
-      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     },
     "paper_to_originators": {
       "type": "object",
-      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     },
     "budget_tree": {
       "type": "object",
       "required": [
+        "@context",
+        "@id",
+        "@type",
         "ags",
         "content_sha256",
         "dataset_id",
@@ -117,6 +184,8 @@
           "items": {
             "type": "object",
             "required": [
+              "@id",
+              "@type",
               "aemter",
               "by_year",
               "id",
@@ -128,6 +197,8 @@
                 "items": {
                   "type": "object",
                   "required": [
+                    "@id",
+                    "@type",
                     "amt_code",
                     "amt_id",
                     "by_year",
@@ -154,6 +225,8 @@
                       "items": {
                         "type": "object",
                         "required": [
+                          "@id",
+                          "@type",
                           "by_year",
                           "id",
                           "name"
@@ -167,9 +240,23 @@
                           },
                           "name": {
                             "type": "string"
+                          },
+                          "@id": {
+                            "type": "string",
+                            "pattern": "^urn:kristallquarz:"
+                          },
+                          "@type": {
+                            "const": "kq:BudgetProduktgruppe"
                           }
                         }
                       }
+                    },
+                    "@id": {
+                      "type": "string",
+                      "pattern": "^urn:kristallquarz:"
+                    },
+                    "@type": {
+                      "const": "kq:BudgetAmt"
                     }
                   }
                 }
@@ -182,6 +269,13 @@
               },
               "name": {
                 "type": "string"
+              },
+              "@id": {
+                "type": "string",
+                "pattern": "^urn:kristallquarz:"
+              },
+              "@type": {
+                "const": "kq:BudgetDezernat"
               }
             }
           }
@@ -225,6 +319,16 @@
         },
         "years": {
           "type": "object"
+        },
+        "@context": {
+          "type": "string"
+        },
+        "@id": {
+          "type": "string",
+          "pattern": "^urn:kristallquarz:"
+        },
+        "@type": {
+          "const": "kq:BudgetTree"
         }
       }
     }

@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "@vocab": "https://kristallquarz.org/ns/core#",
+    "aemter": {
+      "@container": "@set",
+      "@id": "kq:hasAmt"
+    },
+    "amt_code": "kq:amtCode",
+    "aufwand_eur": "kq:aufwandEur",
+    "budget_tree": "kq:budgetTree",
+    "by_year": "kq:byYear",
+    "cofog": "http://data.europa.eu/edp/cofog/",
+    "content_sha256": "kq:contentSha256",
+    "dataset_id": "dct:identifier",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dezernate": {
+      "@container": "@set",
+      "@id": "kq:hasDezernat"
+    },
+    "ertrag_eur": "kq:ertragEur",
+    "konfidenz": "kq:confidence",
+    "kq": "https://kristallquarz.org/ns/core#",
+    "landing_page": "dcat:landingPage",
+    "license": "dct:license",
+    "popolo": "http://www.popoloproject.com/specs/#",
+    "produktgruppen": {
+      "@container": "@set",
+      "@id": "kq:hasProduktgruppe"
+    },
+    "prov": "http://www.w3.org/ns/prov#",
+    "retrieved_at": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "saldo_eur": "kq:saldoEur",
+    "source_url": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "spatial_split_2025": "kq:spatialSplit2025",
+    "status": "kq:epistemicStatus",
+    "title": "dct:title",
+    "totals_by_year": "kq:totalsByYear",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  }
+}

@@ -859,6 +859,7 @@
         <div class="topbar-controls">
             <input type="search" id="globalSearch" class="search-input" placeholder="Suche Titel, Kommune, Kreis, Land, Ref...">
             <span class="sync-pill" id="syncStatus">● Daten-Sync Live</span>
+            <button class="btn" id="copyLinkBtn" title="Aktuelle Ansicht als Deep-Link kopieren">🔗 Link</button>
             <button class="btn" id="exportCsvBtn">Export CSV</button>
             <button class="btn btn-accent" id="exportJsonBtn">Export JSON</button>
         </div>
@@ -1084,7 +1085,7 @@ python -m http.server 8000</pre>
                 </div>
                 <div id="budgetBreadcrumb" style="margin-bottom: 12px; font-size: 13px; color: var(--text-secondary);"></div>
                 <div id="budgetTreemapContainer" style="width: 100%; overflow-x: auto;">
-                    <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; min-width: 600px; height: auto; display: block;"></svg>
+                    <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; height: auto; display: block;"></svg>
                 </div>
                 <div id="budgetEmptyState" style="display: none; padding: 32px; text-align: center; color: var(--text-secondary);"></div>
             </div>
@@ -2109,7 +2110,7 @@ python -m http.server 8000</pre>
                     if (cb.checked) state.activeSources.add(qId);
                     else state.activeSources.delete(qId);
                     state.page = 1;
-                    applyFiltersAndRender();
+                    applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 });
 
                 const span = document.createElement("span");
@@ -2678,7 +2679,7 @@ python -m http.server 8000</pre>
             });
         }
 
-        function selectEntity(entityId) {
+        function selectEntity(entityId, { skipUriSync = false } = {}) {
             const entities = state.payload.entities || {};
             const ent = entities[entityId];
             if (!ent) return;
@@ -2689,13 +2690,13 @@ python -m http.server 8000</pre>
                     loadTerritory(ags8).then(loaded => {
                         if (loaded && state.selectedId === entityId) {
                             selectEntity(entityId);
-                            applyFiltersAndRender();
+                            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                         }
                     });
                 }
             }
 
-            state.selectedId = entityId;
+            state.selectedId = entityId; if (!skipUriSync && typeof syncStateToUri === "function") syncStateToUri({ push: true });
             renderTable();
             if (state.activeTab === "inventory") renderInventoryTable();
 
@@ -2831,15 +2832,15 @@ python -m http.server 8000</pre>
             document.getElementById("regionFilterLabel").innerHTML = `<b>${escapeHtml(rf.label)}</b>`;
             document.getElementById("regionFilterPill").classList.add("visible");
             state.page = 1;
-            applyFiltersAndRender();
+            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
 
             if (state.mode === "modular") {
                 if (rf.level === "kreis" && rf.ags) {
                     await loadTerritory(rf.ags);
-                    applyFiltersAndRender();
+                    applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 } else if (rf.level === "ortsbezirk") {
                     await loadTerritory("06414000");
-                    applyFiltersAndRender();
+                    applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 } else if (rf.level === "state") {
                     const byAgs = (state.payload.geo_coverage && state.payload.geo_coverage.by_ags) || {};
                     const tFiles = state.payload.territory_files || {};
@@ -2848,7 +2849,7 @@ python -m http.server 8000</pre>
                         .map(([ags]) => ags);
                     if (agsList.length > 0) {
                         await Promise.all(agsList.map(ags => loadTerritory(ags)));
-                        applyFiltersAndRender();
+                        applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                     }
                 }
             }
@@ -2877,7 +2878,7 @@ python -m http.server 8000</pre>
             state.regionFilter = null;
             document.getElementById("regionFilterPill").classList.remove("visible");
             state.page = 1;
-            applyFiltersAndRender();
+            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
         }
 
 
@@ -2900,7 +2901,7 @@ python -m http.server 8000</pre>
             }
             
             state.page = 1;
-            applyFiltersAndRender();
+            applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
         }
 
         let currentTreemapPath = [];
@@ -2969,16 +2970,32 @@ python -m http.server 8000</pre>
             `;
 
             // Breadcrumb
-            let bcHtml = `<span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[]; renderBudgetTreemap('${ags}');">Alle Dezernate</span>`;
-            if (currentTreemapPath.length > 0) {
+            let activeUrn = "urn:kristallquarz:de:" + ags + ":budget";
+            let bcHtml = `<span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[]; renderBudgetTreemap('${ags}'); syncStateToUri({ push: true });">Alle Dezernate</span>`;
+            if (currentTreemapPath && currentTreemapPath.length > 0) {
                 const dez = currentTreemapPath[0];
-                bcHtml += ` <span style="color:var(--text-muted);">/</span> <span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[currentTreemapPath[0]]; renderBudgetTreemap('${ags}');">${escapeHtml(dez.id || dez.name)}</span>`;
+                activeUrn = dez["@id"] || activeUrn;
+                bcHtml += ` <span style="color:var(--text-muted);">/</span> <span style="cursor:pointer; color:var(--accent);" onclick="currentTreemapPath=[currentTreemapPath[0]]; renderBudgetTreemap('${ags}'); syncStateToUri({ push: true });">${escapeHtml(dez.id || dez.name)}</span>`;
             }
-            if (currentTreemapPath.length > 1) {
+            if (currentTreemapPath && currentTreemapPath.length > 1) {
                 const amt = currentTreemapPath[1];
+                activeUrn = amt["@id"] || activeUrn;
                 bcHtml += ` <span style="color:var(--text-muted);">/</span> <span>${escapeHtml(amt.amt_id || amt.name)}</span>`;
             }
+            
+            const urnUrl = new URL(window.location.href);
+            urnUrl.searchParams.set("id", activeUrn);
+            const copyUrnFn = `navigator.clipboard.writeText('${urnUrl.toString()}').then(() => { const el = document.getElementById('urnChipVal'); if(el){ const old = el.innerText; el.innerText = '✓ Kopiert'; setTimeout(()=>el.innerText=old, 1600); } })`;
+            
+            bcHtml += ` <span style="color:var(--text-muted); margin: 0 8px;">|</span> <span class="urn-chip" style="cursor:pointer; display:inline-flex; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-family:var(--font-mono); font-size:11px;" onclick="${copyUrnFn}" title="Deep-Link zu diesem Knoten kopieren"><span class="urn-chip-lbl" style="color:var(--text-muted); margin-right:4px;">@id</span><span class="urn-chip-val" id="urnChipVal" style="color:var(--accent);">${escapeHtml(activeUrn)}</span></span>`;
+
             breadcrumb.innerHTML = bcHtml;
+
+            const treemapHost = document.getElementById("budgetTreemapContainer");
+            const budgetViewEl = document.getElementById("budgetView");
+            const containerW = Math.max(320, Math.floor(treemapHost.clientWidth || budgetViewEl.clientWidth || 960));
+            const containerH = containerW < 560 ? 400 : 340;
+            svg.setAttribute("viewBox", `0 0 ${containerW} ${containerH}`);
 
             // Determine items to display
             let items = [];
@@ -3067,10 +3084,12 @@ python -m http.server 8000</pre>
                     if (currentTreemapPath.length === 0) {
                         currentTreemapPath.push(node.item);
                         renderBudgetTreemap(ags);
+                        if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
                     } else if (currentTreemapPath.length === 1) {
                         currentTreemapPath.push(node.item);
                         renderBudgetTreemap(ags);
                         showAmtInspector(node.item, tree);
+                        if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
                     }
                 });
 
@@ -3109,13 +3128,20 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 svg.appendChild(g);
             }
 
-            sliceDice(nodes, 0, 0, 960, 340);
+            sliceDice(nodes, 0, 0, containerW, containerH);
         }
 
         function showAmtInspector(amt, tree) {
             const insp = document.getElementById("inspectorBody");
             if (!insp) return;
+
+            let activeUrn = amt["@id"] || "urn:kristallquarz:de:" + (window.currentBudgetAgs || "06414000") + ":budget";
+            const urnUrl = new URL(window.location.href);
+            urnUrl.searchParams.set("id", activeUrn);
+            const copyUrnFn = `navigator.clipboard.writeText('${urnUrl.toString()}').then(() => { const el = document.getElementById('urnChipValInsp'); if(el){ const old = el.innerText; el.innerText = '✓ Kopiert'; setTimeout(()=>el.innerText=old, 1600); } })`;
             
+            const urnHtml = `<div style="margin-bottom:12px;"><span class="urn-chip" style="cursor:pointer; display:inline-flex; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-family:var(--font-mono); font-size:11px;" onclick="${copyUrnFn}" title="Deep-Link zu diesem Amt kopieren"><span class="urn-chip-lbl" style="color:var(--text-muted); margin-right:4px;">@id</span><span class="urn-chip-val" id="urnChipValInsp" style="color:var(--accent);">${escapeHtml(activeUrn)}</span></span></div>`;
+
             const b23 = (amt.by_year && amt.by_year["2023"]) || {};
             const b24 = (amt.by_year && amt.by_year["2024"]) || {};
             const b25 = (amt.by_year && amt.by_year["2025"]) || {};
@@ -3126,7 +3152,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             const maxA = Math.max(a23, a24, a25, 1);
             
             let html = `
-                <h3 class="inspector-title">${escapeHtml(amt.amt_id || amt.name)}</h3>
+                ${urnHtml}<h3 class="inspector-title">${escapeHtml(amt.amt_id || amt.name)}</h3>
                 <div style="margin-bottom: 12px;">
                     <span class="status-badge status-extracted">○ EXTRAHIERT</span>
                     <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-left:8px;">sha256:${escapeHtml((tree.content_sha256 || "").slice(0,12))}</span>
@@ -3366,7 +3392,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 wiBtn.addEventListener("click", () => {
                     if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
                         loadTerritory("06414000").then(loaded => {
-                            if (loaded) applyFiltersAndRender();
+                            if (loaded) applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                         });
                     }
                     if (state.map) state.map.flyTo(WIESBADEN_VIEW);
@@ -3835,8 +3861,8 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             updateZoomBadge();
         }
 
-        function switchBottomTab(tabName) {
-            state.activeTab = tabName;
+        function switchBottomTab(tabName, { skipUriSync = false } = {}) {
+            state.activeTab = tabName; if (!skipUriSync && typeof syncStateToUri === "function") syncStateToUri({ push: true });
             const isDocs = tabName === "documents";
             const isInv = tabName === "inventory";
             const isBudg = tabName === "budget";
@@ -3855,10 +3881,10 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
                 if (state.mode === "modular" && !state.loadedTerritories[targetAgs] && (state.payload.territory_files || {})[targetAgs]) {
                     loadTerritory(targetAgs).then(() => {
-                        if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                        if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                     });
                 } else {
-                    if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                    if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 }
             }
         }
@@ -3900,11 +3926,218 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             URL.revokeObjectURL(url);
         }
 
+
+        let isApplyingUriState = false;
+
+        function extractDezernatCode(dezNode) {
+            if (!dezNode) return null;
+            if (dezNode["@id"]) {
+                const m = dezNode["@id"].match(/:dez:([^:]+)$/);
+                if (m) return m[1];
+            }
+            const nameOrId = dezNode.name || dezNode.id || "";
+            const mDigit = nameOrId.match(/^\s*(\d+)\b/);
+            if (mDigit) return mDigit[1];
+            const mRoman = nameOrId.match(/\bDezernat\s+(VII|VI|IV|V|III|II|I)\b/i);
+            if (mRoman) {
+                const map = { "I": "1", "II": "2", "III": "3", "IV": "4", "V": "5", "VI": "6", "VII": "7" };
+                return map[mRoman[1].toUpperCase()];
+            }
+            if (dezNode._dezernat_slug) return dezNode._dezernat_slug;
+            return nameOrId.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        }
+
+        function syncStateToUri({ push = false } = {}) {
+            if (isApplyingUriState) return;
+            const params = new URLSearchParams();
+            if (state.regionFilter && state.regionFilter.ags) {
+                params.set("ags", state.regionFilter.ags);
+            } else if (state.activeTab === "budget" && window.currentBudgetAgs) {
+                params.set("ags", window.currentBudgetAgs);
+            }
+            if (state.activeTab && state.activeTab !== "documents") {
+                params.set("tab", state.activeTab);
+            }
+            if (state.activeTab === "budget" && currentTreemapPath && currentTreemapPath.length > 0) {
+                params.set("dez", extractDezernatCode(currentTreemapPath[0]));
+                if (currentTreemapPath.length >= 2 && currentTreemapPath[1].amt_code) {
+                    params.set("amt", currentTreemapPath[1].amt_code);
+                }
+            }
+            if (state.activeTab === "budget") {
+                const metricSelect = document.getElementById("budgetMetricSelect");
+                if (metricSelect && metricSelect.value === "saldo") {
+                    params.set("metric", "saldo");
+                }
+            }
+            if (state.selectedId && !window.suppressEntityUriSync) {
+                params.set("entity", state.selectedId);
+            }
+            if (state.search && state.search.trim()) {
+                params.set("q", state.search.trim());
+            }
+
+            const qs = params.toString();
+            const nextUrl = window.location.pathname + (qs ? "?" + qs : "");
+            if (nextUrl !== window.location.pathname + window.location.search) {
+                try {
+                    window.history[push ? "pushState" : "replaceState"](null, "", nextUrl);
+                } catch (_) {}
+            }
+        }
+
+        async function applyUriState({ fromPopstate = false } = {}) {
+            if (isApplyingUriState) return;
+            if (!window.location.search && !fromPopstate) return;
+            isApplyingUriState = true;
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (!window.location.search && fromPopstate) {
+                    state.regionFilter = null;
+                    state.search = "";
+                    const searchInput = document.getElementById("globalSearch");
+                    if (searchInput) searchInput.value = "";
+                    currentTreemapPath = [];
+                    switchBottomTab("documents", { skipUriSync: true });
+                    applyFiltersAndRender();
+                    return;
+                }
+                const idParam = params.get("id");
+                
+                let urnAgs = null;
+                let urnDez = null;
+                let urnAmt = null;
+                let urnEntity = null;
+                
+                if (idParam && idParam.startsWith("urn:kristallquarz:")) {
+                    const budgetMatch = idParam.match(/^urn:kristallquarz:de:(\d{8}):budget(?::dez:([^:]+))?(?::amt:(\d{2}|99))?(?::pg:([^:]+))?$/);
+                    const budgetMatchDirectAmt = idParam.match(/^urn:kristallquarz:de:(\d{8}):budget:amt:(\d{2}|99)$/);
+                    const entityMatch = idParam.match(/^urn:kristallquarz:de:(\d{8}):entity:(.+)$/);
+                    
+                    if (budgetMatchDirectAmt) {
+                        urnAgs = budgetMatchDirectAmt[1];
+                        urnAmt = budgetMatchDirectAmt[2];
+                        if (!params.has("tab")) params.set("tab", "budget");
+                    } else if (budgetMatch) {
+                        urnAgs = budgetMatch[1];
+                        urnDez = budgetMatch[2];
+                        urnAmt = budgetMatch[3];
+                        if (!params.has("tab")) params.set("tab", "budget");
+                    } else if (entityMatch) {
+                        urnAgs = entityMatch[1];
+                        urnEntity = entityMatch[2];
+                    }
+                }
+                
+                const q = params.get("q");
+                if (q !== null) {
+                    const searchInput = document.getElementById("globalSearch");
+                    if (searchInput) searchInput.value = q;
+                    state.search = q;
+                }
+                
+                const ags = urnAgs || params.get("ags");
+                if (ags && /^\d{8}$/.test(ags)) {
+                    state.regionFilter = { level: "ags", ags: ags, label: ags };
+                    if (state.activeCoverage && state.activeCoverage.by_ags && state.activeCoverage.by_ags[ags]) {
+                        state.regionFilter.label = state.activeCoverage.by_ags[ags].name;
+                    }
+                    if (typeof loadTerritory === "function") {
+                        await loadTerritory(ags);
+                    }
+                    if (typeof applyFiltersAndRender === "function") {
+                        applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
+                    }
+                }
+                
+                const metric = params.get("metric");
+                if (metric === "saldo" || metric === "aufwand") {
+                    const metricSelect = document.getElementById("budgetMetricSelect");
+                    if (metricSelect) metricSelect.value = metric;
+                }
+                
+                const tab = params.get("tab") || "documents";
+                if (["documents", "inventory", "budget"].includes(tab)) {
+                    if (typeof switchBottomTab === "function") {
+                        switchBottomTab(tab, { skipUriSync: true });
+                        if (window.innerWidth <= 768 && (tab === "budget" || q || ags)) {
+                            switchMobilePane("data");
+                        }
+                    }
+                    
+                    if (tab === "budget") {
+                        const targetAgs = ags || "06414000";
+                        window.currentBudgetAgs = targetAgs;
+                        if (typeof loadTerritory === "function") {
+                            await loadTerritory(targetAgs);
+                        }
+                        const tree = state.budgetTrees[targetAgs];
+                        if (tree) {
+                            const amt = urnAmt || params.get("amt");
+                            const dez = urnDez || params.get("dez");
+                            currentTreemapPath = [];
+                            let foundAmtNode = null;
+                            let foundDezNode = null;
+                            
+                            if (amt && tree.dezernate) {
+                                for (const d of tree.dezernate) {
+                                    if (d.aemter) {
+                                        for (const a of d.aemter) {
+                                            if (a.amt_code === amt) {
+                                                foundAmtNode = a;
+                                                foundDezNode = d;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    if (foundAmtNode) break;
+                                }
+                                if (foundAmtNode && foundDezNode) {
+                                    currentTreemapPath = [foundDezNode, foundAmtNode];
+                                }
+                            } else if (dez && tree.dezernate) {
+                                for (const d of tree.dezernate) {
+                                    if (extractDezernatCode(d) === dez || String(d.id) === dez || (d.name && d.name.startsWith(dez + " "))) {
+                                        currentTreemapPath = [d];
+                                        break;
+                                    }
+                                }
+                            }
+                            if (typeof renderBudgetTreemap === "function") {
+                                renderBudgetTreemap(targetAgs);
+                            }
+                            if (foundAmtNode && typeof showAmtInspector === "function") {
+                                showAmtInspector(foundAmtNode, tree);
+                                if (window.innerWidth <= 768) switchMobilePane("inspector");
+                            }
+                        }
+                    }
+                }
+                
+                const entity = urnEntity || params.get("entity");
+                if (entity && state.payload && state.payload.entities) {
+                    if (ags && typeof loadTerritory === "function") {
+                        await loadTerritory(ags);
+                    }
+                    if (typeof selectEntity === "function") {
+                        selectEntity(entity, { skipUriSync: true });
+                        if (window.innerWidth <= 768 && tab !== "budget") {
+                            switchMobilePane("inspector");
+                        }
+                    }
+                }
+            } finally {
+                isApplyingUriState = false;
+            }
+        }
+        
+        window.addEventListener("popstate", () => { applyUriState({ fromPopstate: true }); });
+
         function wireEvents() {
             document.getElementById("globalSearch").addEventListener("input", e => {
                 state.search = e.target.value;
                 state.page = 1;
-                applyFiltersAndRender();
+                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
             document.getElementById("globalSearch").addEventListener("keydown", e => {
                 if (e.key === "Enter") {
@@ -3947,7 +4180,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                     btn.classList.add("active");
                     state.timeRange = btn.dataset.time;
                     state.page = 1;
-                    applyFiltersAndRender();
+                    applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 });
             });
 
@@ -3963,24 +4196,24 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 document.getElementById(elId).addEventListener("change", e => {
                     state.layers[key] = e.target.checked;
                     state.page = 1;
-                    applyFiltersAndRender();
+                    applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                 });
             });
 
             document.getElementById("confVerified").addEventListener("change", e => {
                 state.confidence.verified = e.target.checked;
                 state.page = 1;
-                applyFiltersAndRender();
+                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
             document.getElementById("confExtracted").addEventListener("change", e => {
                 state.confidence.extracted = e.target.checked;
                 state.page = 1;
-                applyFiltersAndRender();
+                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
             document.getElementById("confHypothesis").addEventListener("change", e => {
                 state.confidence.hypothesis = e.target.checked;
                 state.page = 1;
-                applyFiltersAndRender();
+                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
 
             document.getElementById("tabDocsBtn").addEventListener("click", () => switchBottomTab("documents"));
@@ -3990,12 +4223,12 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             const budgetMetric = document.getElementById("budgetMetricSelect");
             if (budgetMetric) budgetMetric.addEventListener("change", () => {
                 const targetAgs = (state.regionFilter && state.regionFilter.ags) || "06414000";
-                if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs);
+                if (typeof renderBudgetTreemap === "function") renderBudgetTreemap(targetAgs); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
 
             document.getElementById("sortSelect").addEventListener("change", e => {
                 state.sort = e.target.value;
-                applyFiltersAndRender();
+                applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
             });
             document.getElementById("pageSizeSelect").addEventListener("change", e => {
                 state.pageSize = Number(e.target.value);
@@ -4074,10 +4307,34 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
             document.getElementById("focusWiesbadenBtn").addEventListener("click", () => {
                 if (state.mode === "modular" && !state.loadedTerritories["06414000"]) {
                     loadTerritory("06414000").then(loaded => {
-                        if (loaded) applyFiltersAndRender();
+                        if (loaded) applyFiltersAndRender(); if (typeof syncStateToUri === "function") syncStateToUri({ push: false });
                     });
                 }
                 if (state.map) state.map.flyTo(WIESBADEN_VIEW);
+            });
+
+
+            document.getElementById("copyLinkBtn").addEventListener("click", () => {
+                syncStateToUri({ push: false });
+                const doCopy = () => {
+                    const btn = document.getElementById("copyLinkBtn");
+                    const oldHtml = btn.innerHTML;
+                    btn.innerHTML = "✓ Kopiert";
+                    setTimeout(() => btn.innerHTML = oldHtml, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(window.location.href).then(doCopy).catch(fallback);
+                } else {
+                    fallback();
+                }
+                function fallback() {
+                    const el = document.createElement('textarea');
+                    el.value = window.location.href;
+                    document.body.appendChild(el);
+                    el.select();
+                    try { document.execCommand('copy'); doCopy(); } catch (e) {}
+                    document.body.removeChild(el);
+                }
             });
 
             document.getElementById("exportCsvBtn").addEventListener("click", () => exportFiltered("csv"));
@@ -4212,9 +4469,34 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 applyFiltersAndRender();
                 await initMap();
 
-                if (state.filtered.length > 0) {
-                    selectEntity(state.filtered[0].id);
+                await applyUriState();
+
+                if (!state.selectedId && state.activeTab !== "budget" && state.filtered.length > 0) {
+                    selectEntity(state.filtered[0].id, { skipUriSync: true });
                 }
+                
+                let resizeTimeout;
+                let lastW = 0;
+                const doResize = () => {
+                    clearTimeout(resizeTimeout);
+                    resizeTimeout = setTimeout(() => {
+                        const view = document.getElementById("budgetView");
+                        if (view && view.style.display !== "none" && window.currentBudgetAgs) {
+                            const newW = view.clientWidth;
+                            if (Math.abs(newW - lastW) > 8) {
+                                lastW = newW;
+                                renderBudgetTreemap(window.currentBudgetAgs);
+                            }
+                        }
+                    }, 100);
+                };
+                if (window.ResizeObserver) {
+                    const ro = new ResizeObserver(doResize);
+                    ro.observe(document.getElementById("budgetTreemapContainer") || document.body);
+                } else {
+                    window.addEventListener("resize", doResize);
+                }
+                
             } catch (err) {
                 showErrorOverlay(
                     "Export-Daten konnten nicht geladen werden",

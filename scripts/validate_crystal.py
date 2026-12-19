@@ -8,7 +8,7 @@ from pathlib import Path
 
 def validate_json_syntax(root: Path) -> int:
     errors = 0
-    for p in root.rglob("*.json"):
+    for p in list(root.rglob("*.json")) + list(root.rglob("*.jsonld")):
         if ".git" in p.parts:
             continue
         try:
