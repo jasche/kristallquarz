@@ -4,7 +4,7 @@ Data Rights, Privacy, AI Act & Takedown Protocol
 ---
 
 ## §1 Separation of Code License and Data Licenses
-- Repository source code (`src/`, `schema*.sql`, `report.html`, tests) is governed independently of ingested third-party datasets, boundary files, and municipal documents.
+- Repository source code (`src/`, `schema*.sql`, `index.html`, tests) is governed independently of ingested third-party datasets, boundary files, and municipal documents.
 - **Boundary Principle:** Ingestion into `core.db` / `fakten.db` or vendoring under `static/geo/` never relicenses upstream public-sector, OpenStreetMap, parliamentary, or press materials.
 
 ---
@@ -25,7 +25,7 @@ Data Rights, Privacy, AI Act & Takedown Protocol
 - **Legal Basis:** Publicly available municipal mandate, council-member, and legislative records are processed strictly under **GDPR Art. 6(1)(e)** (public interest / democratic oversight) and **Art. 9(2)(e)** (manifestly made public by the data subject), limited to official parliamentary roles.
 - **No Private Scraping:** Never scrape private social media profiles, private addresses, or non-public personal dossiers.
 - **Zero PII in Git:** Contributor logs, attestation ledgers, `KEYRING.md`, and `.gitea/CODEOWNERS` must use pseudonymous handles (`rev:<region>-<nn>`) and `.local` / `noreply` addresses only — never real names or private emails of volunteers.
-- **No External SaaS Auth Telemetry:** Do not embed external analytics, tracking pixels, or third-party SaaS auth telemetry in `report.html` or local tooling.
+- **No External SaaS Auth Telemetry:** Do not embed external analytics, tracking pixels, or third-party SaaS auth telemetry in `index.html` or local tooling.
 - **Mandatory Art. 35 DPIA (DSFA) Gate:** Before enabling any Phase-2 multi-user public deployment involving free-text person search across jurisdictions, automated cross-source entity resolution of natural persons, or user login/accounts, a formal **GDPR Art. 35 Data Protection Impact Assessment (DSFA)** must be completed and signed off.
 
 ---

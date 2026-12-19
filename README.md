@@ -13,7 +13,7 @@ It defines the public data contracts, schemas, sample cold-state datasets, bound
 - `overlays/example-civic/`: Reference Ring-3 civic overlay demonstration.
 - `static/geo/`: Official administrative boundary GeoJSON files (`bundeslaender.geo.json`, `kreise.geo.json`, `wiesbaden_ortsbezirke.geo.json`).
 - `schema.sql`: Core SQLite schema for public entities, facts, sources, and observability status.
-- `report.html`: Zero-build single-page application situation room viewer powered by MapLibre GL JS.
+- `index.html`: Zero-build single-page application situation room viewer powered by MapLibre GL JS.
 - `LICENSE`: Apache License Version 2.0.
 - `GOVERNANCE.md`: Multi-agent constitution and cryptographic ring boundaries.
 - `LICENSING.md`: Data rights, ODbL collective database isolation, and privacy rules.
@@ -27,7 +27,7 @@ Start a local HTTP server in this directory:
 ```bash
 python3 -m http.server 8000
 ```
-Open `http://localhost:8000/report.html` in your browser.
+Open `http://localhost:8000/` in your browser.
 
 ---
 

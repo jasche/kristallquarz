@@ -83,15 +83,15 @@ def validate_geojson_layers(root: Path) -> int:
     return errors
 
 
-def validate_report_html(root: Path) -> int:
-    report = root / "report.html"
+def validate_index_html(root: Path) -> int:
+    report = root / "index.html"
     if not report.exists():
-        print("[FAIL] Missing report.html", file=sys.stderr)
+        print("[FAIL] Missing index.html", file=sys.stderr)
         return 1
     with open(report, "r", encoding="utf-8") as f:
         html = f.read()
     if "<title>Kristallquarz" not in html and "Kristallquarz" not in html:
-        print("[FAIL] report.html missing Kristallquarz title branding", file=sys.stderr)
+        print("[FAIL] index.html missing Kristallquarz title branding", file=sys.stderr)
         return 1
     return 0
 
@@ -114,7 +114,7 @@ def main() -> int:
     errors += validate_json_syntax(root)
     errors += validate_sample_manifest(root)
     errors += validate_geojson_layers(root)
-    errors += validate_report_html(root)
+    errors += validate_index_html(root)
 
     if errors == 0:
         print("[OK] All Kristallquarz crystal validation checks passed successfully.")
