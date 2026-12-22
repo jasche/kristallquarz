@@ -4,17 +4,17 @@
       "body": 3,
       "datensatz": 0,
       "file": 0,
-      "meeting": 26,
+      "meeting": 25,
       "organization": 51,
       "ortsbezirk": 26,
-      "paper": 14,
+      "paper": 15,
       "person": 0
     },
     "recent_items": 43,
     "sample_shards": 3,
     "total_entities": 120
   },
-  "generated_at": "2026-12-19T22:25:44.185440+00:00",
+  "generated_at": "2026-12-21T23:50:10.105342+00:00",
   "geo_coverage": {
     "by_ags": {
       "01001000": {
@@ -8638,12 +8638,12 @@
           }
         },
         "lon": 8.24965,
-        "meeting_count": 10,
+        "meeting_count": 18,
         "name": "Wiesbaden",
         "observability_score": 58,
         "org_count": 21,
         "overall_maturity": "L3_OPEN_API",
-        "paper_count": 0,
+        "paper_count": 2,
         "person_count": 0,
         "source_endpoints": [
           {
@@ -27648,9 +27648,9 @@
         "body_ids": [
           "body:wiesbaden"
         ],
-        "meeting_count": 10,
+        "meeting_count": 18,
         "org_count": 21,
-        "paper_count": 0,
+        "paper_count": 2,
         "person_count": 0,
         "state_name": "Hessen"
       },
@@ -27755,9 +27755,9 @@
           "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1",
           "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1"
         ],
-        "meeting_count": 574,
+        "meeting_count": 582,
         "org_count": 171,
-        "paper_count": 575,
+        "paper_count": 577,
         "person_count": 255
       },
       "Mecklenburg-Vorpommern": {
@@ -27985,22 +27985,6 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    {
-      "ags": "06440000",
-      "bundesland": "Hessen",
-      "id": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
-      "konfidenz": 1.0,
-      "kreis": "Wetteraukreis",
-      "name": "Ortsbeirat Heilsberg (11. Sitzung)",
-      "props": {
-        "hat_datum": "2027-12-02T19:00:00+01:00",
-        "hat_name": "Ortsbeirat Heilsberg (11. Sitzung)"
-      },
-      "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
       "status": "extracted",
       "typ": "meeting"
     },
@@ -28236,20 +28220,44 @@
       "typ": "meeting"
     },
     {
-      "ags": "06434000",
+      "ags": "06414000",
       "bundesland": "Hessen",
-      "id": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
-      "konfidenz": 1.0,
-      "kreis": "Hochtaunuskreis",
-      "name": "OB Schneidhain (5. Sitzung)",
+      "id": "paper:piwi_3592407",
+      "konfidenz": 0.95,
+      "kreis": "Wiesbaden",
+      "name": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen",
       "props": {
-        "hat_datum": "2026-11-23T20:00:00+01:00",
-        "hat_name": "OB Schneidhain (5. Sitzung)"
+        "hat_datum": "2026-02-04",
+        "hat_papier_typ": "sitzungsvorlage",
+        "hat_referenz": "25-V-51-0036",
+        "hat_titel": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen",
+        "hat_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+        "zustaendiges_amt": "urn:kristallquarz:de:06414000:budget:amt:51"
       },
-      "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
       "status": "extracted",
-      "typ": "meeting"
+      "typ": "paper"
+    },
+    {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "id": "paper:piwi_3248316",
+      "konfidenz": 0.95,
+      "kreis": "Wiesbaden",
+      "name": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung",
+      "props": {
+        "hat_datum": "2024-01-24",
+        "hat_papier_typ": "sitzungsvorlage",
+        "hat_referenz": "23-V-51-0050",
+        "hat_titel": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung",
+        "hat_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+        "zustaendiges_amt": "urn:kristallquarz:de:06414000:budget:amt:51"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+      "status": "extracted",
+      "typ": "paper"
     },
     {
       "ags": "06414000",
@@ -28296,6 +28304,45 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701513;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
+      "status": "extracted",
+      "typ": "meeting"
+    },
+    {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "id": "meeting:piwi_3701141",
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3701141",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701141/tagesordnung/oeffentlich?dokument=v3720112",
+      "status": "extracted",
+      "typ": "meeting"
+    },
+    {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "id": "meeting:piwi_3700690",
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3700690",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3700690/tagesordnung/oeffentlich?dokument=v3747044",
+      "status": "extracted",
+      "typ": "meeting"
+    },
+    {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "id": "meeting:piwi_3700494",
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3700494",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3700494/tagesordnung/oeffentlich?dokument=v3740807",
       "status": "extracted",
       "typ": "meeting"
     },
@@ -28376,38 +28423,6 @@
       },
       "quelle_id": "piwi:wiesbaden_links",
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3546463;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "id": "meeting:piwi_3532183",
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
-      "props": {
-        "hat_name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
-        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "id": "meeting:piwi_3491183",
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
-      "props": {
-        "hat_name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
-        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
       "status": "extracted",
       "typ": "meeting"
     },
@@ -28507,22 +28522,6 @@
       "typ": "paper"
     },
     {
-      "ags": "06434000",
-      "bundesland": "Hessen",
-      "id": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
-      "konfidenz": 1.0,
-      "kreis": "Hochtaunuskreis",
-      "name": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)",
-      "props": {
-        "hat_referenz": "3345/2007",
-        "hat_titel": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)"
-      },
-      "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
-      "status": "extracted",
-      "typ": "paper"
-    },
-    {
       "ags": "06414000",
       "bundesland": "Hessen",
       "id": "body:wiesbaden",
@@ -28534,7 +28533,7 @@
         "hat_name": "Landeshauptstadt Wiesbaden"
       },
       "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://opendata.cloud.wiesbaden.de",
+      "source_url": "https://piwi.wiesbaden.de",
       "status": "extracted",
       "typ": "body"
     },
@@ -28574,10 +28573,10 @@
       "body": 2,
       "datensatz": 0,
       "file": 0,
-      "meeting": 16,
-      "organization": 48,
+      "meeting": 14,
+      "organization": 51,
       "ortsbezirk": 0,
-      "paper": 14,
+      "paper": 13,
       "person": 0,
       "total": 80
     },
@@ -28585,10 +28584,10 @@
       "body": 1,
       "datensatz": 0,
       "file": 0,
-      "meeting": 10,
-      "organization": 3,
+      "meeting": 11,
+      "organization": 0,
       "ortsbezirk": 0,
-      "paper": 0,
+      "paper": 2,
       "person": 0,
       "total": 14
     },

@@ -25,7 +25,8 @@
       "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
       "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
       "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
-      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8"
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8",
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-9"
     ]
   },
   "entities": {
@@ -153,22 +154,6 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480": {
-      "ags": "06440000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wetteraukreis",
-      "name": "Ortsbeirat Heilsberg (11. Sitzung)",
-      "props": {
-        "hat_datum": "2027-12-02T19:00:00+01:00",
-        "hat_name": "Ortsbeirat Heilsberg (11. Sitzung)"
-      },
-      "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480",
       "status": "extracted",
       "typ": "meeting"
     },
@@ -532,6 +517,21 @@
       "status": "extracted",
       "typ": "organization"
     },
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-9": {
+      "ags": "06440000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wetteraukreis",
+      "name": "Ortsbeirat Massenheim",
+      "props": {
+        "hat_name": "Ortsbeirat Massenheim"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-9",
+      "status": "extracted",
+      "typ": "organization"
+    },
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/paper/15255": {
       "ags": "06440000",
       "bundesland": "Hessen",
@@ -670,8 +670,8 @@
     "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5": [
       "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445"
     ],
-    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8": [
-      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480"
+    "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-9": [
+      "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475"
     ]
   },
   "org_to_persons": {},
@@ -740,8 +740,7 @@
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4445",
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4450",
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4455",
-        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475",
-        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4480"
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/meeting/4475"
       ],
       "organization": [
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-1",
@@ -767,7 +766,8 @@
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-5",
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-6",
         "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-7",
-        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8"
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-8",
+        "https://rim.ekom21.de/bad-vilbel/webservice/oparl/v1.1/body/1/organization/1-9"
       ],
       "ortsbezirk": [],
       "paper": [

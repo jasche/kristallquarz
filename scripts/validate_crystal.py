@@ -104,6 +104,33 @@ def validate_sample_manifest(root: Path) -> int:
                         if ref.get("source_system") not in ("PIWi", "OParl"):
                             print(f"[FAIL] Shard {rel} decision_refs item has invalid source_system", file=sys.stderr)
                             return 1
+            if "paper_trails" in s_data:
+                trails = s_data["paper_trails"]
+                if not isinstance(trails, list):
+                    print(f"[FAIL] Shard {rel} paper_trails is not a list", file=sys.stderr)
+                    return 1
+                for trail in trails:
+                    if not isinstance(trail, dict) or "raw_payload" in trail:
+                        print(f"[FAIL] Shard {rel} contains invalid paper_trail entry", file=sys.stderr)
+                        return 1
+                    if not str(trail.get("amt_ref") or "").startswith("urn:kristallquarz:"):
+                        print(f"[FAIL] Shard {rel} paper_trail has invalid amt_ref", file=sys.stderr)
+                        return 1
+                    for ms in trail.get("milestones") or []:
+                        if not isinstance(ms, dict) or "raw_payload" in ms:
+                            print(f"[FAIL] Shard {rel} paper_trail milestone invalid or leaked raw_payload", file=sys.stderr)
+                            return 1
+                        if ms.get("edge_status") not in ("extracted", "hypothesis"):
+                            print(f"[FAIL] Shard {rel} paper_trail milestone invalid edge_status", file=sys.stderr)
+                            return 1
+                        konf = ms.get("konfidenz")
+                        if not isinstance(konf, (int, float)) or konf < 0 or konf >= 1.0:
+                            print(f"[FAIL] Shard {rel} paper_trail milestone has konfidenz >= 1.0", file=sys.stderr)
+                            return 1
+                        sha = ms.get("content_sha256")
+                        if sha is not None and (not isinstance(sha, str) or len(sha) != 64):
+                            print(f"[FAIL] Shard {rel} paper_trail milestone has invalid content_sha256", file=sys.stderr)
+                            return 1
     except Exception as e:  # noqa: BLE001
         print(f"[FAIL] Error validating sample manifest: {e}", file=sys.stderr)
         return 1

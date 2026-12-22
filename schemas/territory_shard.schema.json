@@ -65,6 +65,275 @@
       "maxItems": 8,
       "type": "array"
     },
+    "paper_trail": {
+      "additionalProperties": false,
+      "properties": {
+        "@id": {
+          "pattern": "^urn:kristallquarz:",
+          "type": "string"
+        },
+        "amt_code": {
+          "pattern": "^([0-9]{2}|99)$",
+          "type": "string"
+        },
+        "amt_ref": {
+          "pattern": "^urn:kristallquarz:",
+          "type": "string"
+        },
+        "capacity_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capacity_places": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cost_arc": {
+          "additionalProperties": false,
+          "properties": {
+            "delta_eur": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "delta_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "points": {
+              "items": {
+                "$ref": "#/$defs/paper_trail_cost_point"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "delta_eur",
+            "delta_pct",
+            "points"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "milestones": {
+          "items": {
+            "$ref": "#/$defs/paper_trail_milestone"
+          },
+          "type": "array"
+        },
+        "psp_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "risk_corridor_pct": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/risk_corridor_pct"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sk_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amt_code",
+        "amt_ref",
+        "cost_arc",
+        "id",
+        "milestones",
+        "title"
+      ],
+      "type": "object"
+    },
+    "paper_trail_cost_point": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_eur": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "amount_eur",
+        "label",
+        "year"
+      ],
+      "type": "object"
+    },
+    "paper_trail_milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_eur": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "beschluss_nr": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_sha256": {
+          "oneOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "delta_eur": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dokument_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edge_status": {
+          "enum": [
+            "extracted",
+            "hypothesis"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "konfidenz": {
+          "exclusiveMaximum": 1.0,
+          "minimum": 0,
+          "type": "number"
+        },
+        "match_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paper_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "psp_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "risk_corridor_pct": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/risk_corridor_pct"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sk_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "tagesordnung": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "vorlage_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "edge_status",
+        "id",
+        "konfidenz",
+        "source_url",
+        "summary",
+        "title"
+      ],
+      "type": "object"
+    },
+    "risk_corridor_pct": {
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "type": "integer"
+        },
+        "low": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "low",
+        "high"
+      ],
+      "type": "object"
+    },
     "source_endpoint": {
       "additionalProperties": false,
       "properties": {
@@ -496,6 +765,12 @@
         "type": "array"
       },
       "type": "object"
+    },
+    "paper_trails": {
+      "items": {
+        "$ref": "#/$defs/paper_trail"
+      },
+      "type": "array"
     },
     "source_endpoints": {
       "$ref": "#/$defs/source_endpoints"

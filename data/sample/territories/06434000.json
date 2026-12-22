@@ -25,7 +25,9 @@
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23",
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24",
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28",
-      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32"
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-33",
+      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-38"
     ]
   },
   "entities": {
@@ -137,22 +139,6 @@
       },
       "quelle_id": "oparl:rim.ekom21.de",
       "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676": {
-      "ags": "06434000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Hochtaunuskreis",
-      "name": "OB Schneidhain (5. Sitzung)",
-      "props": {
-        "hat_datum": "2026-11-23T20:00:00+01:00",
-        "hat_name": "OB Schneidhain (5. Sitzung)"
-      },
-      "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
       "status": "extracted",
       "typ": "meeting"
     },
@@ -532,21 +518,35 @@
       "status": "extracted",
       "typ": "organization"
     },
-    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898": {
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-33": {
       "ags": "06434000",
       "bundesland": "Hessen",
       "has_raw_payload": true,
       "konfidenz": 1.0,
       "kreis": "Hochtaunuskreis",
-      "name": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)",
+      "name": "Fachdienst Betriebshof",
       "props": {
-        "hat_referenz": "3345/2007",
-        "hat_titel": "Bauvoranfrage Herrn Axel Peter Ohse, Am Feldgarten 9, 61462 Königstein im Taunus\nfür das Anwesen Hattsteiner Straße 18, Königstein, Gemarkung Falkenstein,\nFlur 4, Flurstücke 153/5, 153/27, 154/12\nBauvorhaben: Bauvoranfrage Teilabbruch eines Wohnhauses und Neubau\neines Wohnhauses mit 2 Wohneinheiten (Planungsrechtliche Beurteilung)"
+        "hat_name": "Fachdienst Betriebshof"
       },
       "quelle_id": "oparl:rim.ekom21.de",
-      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-33",
       "status": "extracted",
-      "typ": "paper"
+      "typ": "organization"
+    },
+    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-38": {
+      "ags": "06434000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Hochtaunuskreis",
+      "name": "Fachdienst Recht",
+      "props": {
+        "hat_name": "Fachdienst Recht"
+      },
+      "quelle_id": "oparl:rim.ekom21.de",
+      "source_url": "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-38",
+      "status": "extracted",
+      "typ": "organization"
     },
     "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044": {
       "ags": "06434000",
@@ -658,9 +658,6 @@
     "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-36": [
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670"
     ],
-    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-37": [
-      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676"
-    ],
     "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/1-38": [
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5645",
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5646"
@@ -671,9 +668,6 @@
   },
   "org_to_persons": {},
   "paper_to_originators": {
-    "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898": [
-      "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23"
-    ],
     "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065": [
       "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23"
     ],
@@ -754,7 +748,6 @@
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5652",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5658",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5670",
-        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5676",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/meeting/5699"
       ],
       "organization": [
@@ -781,11 +774,12 @@
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-23",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-24",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-28",
-        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32"
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-32",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-33",
+        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/organization/3-38"
       ],
       "ortsbezirk": [],
       "paper": [
-        "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/6898",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7044",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7065",
         "https://rim.ekom21.de/koenigstein/webservice/oparl/v1.1/body/1/paper/7283",

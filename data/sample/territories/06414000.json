@@ -1,12 +1,6 @@
 {
   "ags": "06414000",
-  "body_to_orgs": {
-    "body:wiesbaden": [
-      "organization:piwi_1",
-      "organization:piwi_100",
-      "organization:piwi_1001"
-    ]
-  },
+  "body_to_orgs": {},
   "budget_tree": {
     "@context": "../../schemas/context.jsonld",
     "@id": "urn:kristallquarz:de:06414000:budget",
@@ -41,6 +35,16 @@
                 "saldo_eur": 37945950.16
               }
             },
+            "decision_refs": [
+              {
+                "date": "2026-02-04",
+                "edge_status": "hypothesis",
+                "entity_id": "paper:piwi_3592407",
+                "source_system": "PIWi",
+                "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+              }
+            ],
             "name": "Feuerwehr",
             "produktgruppen": [
               {
@@ -63,6 +67,16 @@
                     "saldo_eur": 37912593.16
                   }
                 },
+                "decision_refs": [
+                  {
+                    "date": "2026-02-04",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3592407",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+                  }
+                ],
                 "id": "02.03",
                 "name": "Brandschutz"
               },
@@ -495,6 +509,16 @@
             "saldo_eur": 105985114.44
           }
         },
+        "decision_refs": [
+          {
+            "date": "2026-02-04",
+            "edge_status": "hypothesis",
+            "entity_id": "paper:piwi_3592407",
+            "source_system": "PIWi",
+            "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+            "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+          }
+        ],
         "id": "Dezernat I",
         "name": "1 - Dezernat I"
       },
@@ -1469,6 +1493,16 @@
                 "saldo_eur": 7447451.64
               }
             },
+            "decision_refs": [
+              {
+                "date": "2026-02-04",
+                "edge_status": "hypothesis",
+                "entity_id": "paper:piwi_3592407",
+                "source_system": "PIWi",
+                "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+              }
+            ],
             "name": "Gesundheitsamt",
             "produktgruppen": [
               {
@@ -1491,6 +1525,16 @@
                     "saldo_eur": 6183645.0
                   }
                 },
+                "decision_refs": [
+                  {
+                    "date": "2026-02-04",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3592407",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+                  }
+                ],
                 "id": "07.03",
                 "name": "Maßnahmen der Gesundheitspflege"
               },
@@ -1541,6 +1585,16 @@
                 "saldo_eur": 8388870.4
               }
             },
+            "decision_refs": [
+              {
+                "date": "2026-02-04",
+                "edge_status": "hypothesis",
+                "entity_id": "paper:piwi_3592407",
+                "source_system": "PIWi",
+                "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+              }
+            ],
             "name": "Amt für Zuwanderung und Integration",
             "produktgruppen": [
               {
@@ -1586,6 +1640,16 @@
                     "saldo_eur": 267830.0
                   }
                 },
+                "decision_refs": [
+                  {
+                    "date": "2026-02-04",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3592407",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+                  }
+                ],
                 "id": "07.03",
                 "name": "Maßnahmen der Gesundheitspflege"
               },
@@ -1753,6 +1817,16 @@
             "saldo_eur": 21202030.64
           }
         },
+        "decision_refs": [
+          {
+            "date": "2026-02-04",
+            "edge_status": "hypothesis",
+            "entity_id": "paper:piwi_3592407",
+            "source_system": "PIWi",
+            "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+            "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+          }
+        ],
         "id": "Dezernat IV",
         "name": "4 - Dezernat IV"
       },
@@ -2331,6 +2405,24 @@
                 "saldo_eur": 412140675.04
               }
             },
+            "decision_refs": [
+              {
+                "date": "2026-02-04",
+                "edge_status": "extracted",
+                "entity_id": "paper:piwi_3592407",
+                "source_system": "PIWi",
+                "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+              },
+              {
+                "date": "2024-01-24",
+                "edge_status": "extracted",
+                "entity_id": "paper:piwi_3248316",
+                "source_system": "PIWi",
+                "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+                "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung"
+              }
+            ],
             "name": "Amt für Soziale Arbeit",
             "produktgruppen": [
               {
@@ -2376,6 +2468,24 @@
                     "saldo_eur": 149980801.0
                   }
                 },
+                "decision_refs": [
+                  {
+                    "date": "2026-02-04",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3592407",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+                  },
+                  {
+                    "date": "2024-01-24",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3248316",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung"
+                  }
+                ],
                 "id": "06.04",
                 "name": "Tageseinrichtungen für Kinder"
               },
@@ -2422,6 +2532,24 @@
                     "saldo_eur": 95691455.91
                   }
                 },
+                "decision_refs": [
+                  {
+                    "date": "2026-02-04",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3592407",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+                  },
+                  {
+                    "date": "2024-01-24",
+                    "edge_status": "hypothesis",
+                    "entity_id": "paper:piwi_3248316",
+                    "source_system": "PIWi",
+                    "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+                    "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung"
+                  }
+                ],
                 "id": "06.03",
                 "name": "Sonstige Leistungen der Kinder-, Jugend- und Familienhilfe"
               },
@@ -2560,6 +2688,24 @@
             "saldo_eur": 412140675.04
           }
         },
+        "decision_refs": [
+          {
+            "date": "2026-02-04",
+            "edge_status": "extracted",
+            "entity_id": "paper:piwi_3592407",
+            "source_system": "PIWi",
+            "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+            "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen"
+          },
+          {
+            "date": "2024-01-24",
+            "edge_status": "extracted",
+            "entity_id": "paper:piwi_3248316",
+            "source_system": "PIWi",
+            "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+            "title": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung"
+          }
+        ],
         "id": "Dezernat VI",
         "name": "6 - Dezernat VI"
       },
@@ -2742,41 +2888,9 @@
         "hat_name": "Landeshauptstadt Wiesbaden"
       },
       "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://opendata.cloud.wiesbaden.de",
+      "source_url": "https://piwi.wiesbaden.de",
       "status": "extracted",
       "typ": "body"
-    },
-    "meeting:piwi_3491183": {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
-      "props": {
-        "hat_name": "Dienstag, 15. Dezember 2026, 17:00 Uhr",
-        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3491183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "meeting"
-    },
-    "meeting:piwi_3532183": {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
-      "props": {
-        "hat_name": "Mittwoch, 9. Dezember 2026, 16:45 Uhr",
-        "hat_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3532183;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "meeting"
     },
     "meeting:piwi_3546463": {
       "ags": "06414000",
@@ -2858,6 +2972,45 @@
       "status": "extracted",
       "typ": "meeting"
     },
+    "meeting:piwi_3700494": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3700494",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3700494/tagesordnung/oeffentlich?dokument=v3740807",
+      "status": "extracted",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3700690": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3700690",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3700690/tagesordnung/oeffentlich?dokument=v3747044",
+      "status": "extracted",
+      "typ": "meeting"
+    },
+    "meeting:piwi_3701141": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 1.0,
+      "kreis": "Wiesbaden",
+      "name": "Sitzung 3701141",
+      "props": {},
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3701141/tagesordnung/oeffentlich?dokument=v3720112",
+      "status": "extracted",
+      "typ": "meeting"
+    },
     "meeting:piwi_3701513": {
       "ags": "06414000",
       "bundesland": "Hessen",
@@ -2905,54 +3058,6 @@
       "source_url": "https://piwi.wiesbaden.de/sitzung/detail/3888221;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
       "status": "extracted",
       "typ": "meeting"
-    },
-    "organization:piwi_1": {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Stadtverordnetenversammlung",
-      "props": {
-        "hat_name": "Stadtverordnetenversammlung",
-        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/1/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/gremium/detail/1/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "organization"
-    },
-    "organization:piwi_100": {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Magistrat",
-      "props": {
-        "hat_name": "Magistrat",
-        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/100/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/gremium/detail/100/mitgliederaktuell;jsessionid=3DCCAF67FEB5CD853F7F10CF53E2DB66",
-      "status": "extracted",
-      "typ": "organization"
-    },
-    "organization:piwi_1001": {
-      "ags": "06414000",
-      "bundesland": "Hessen",
-      "has_raw_payload": true,
-      "konfidenz": 1.0,
-      "kreis": "Wiesbaden",
-      "name": "Ortsbeirat Mitte",
-      "props": {
-        "hat_name": "Ortsbeirat Mitte",
-        "hat_url": "https://piwi.wiesbaden.de/gremium/detail/1001/mitgliederaktuell"
-      },
-      "quelle_id": "piwi:wiesbaden_links",
-      "source_url": "https://piwi.wiesbaden.de/gremium/detail/1001/mitgliederaktuell",
-      "status": "extracted",
-      "typ": "organization"
     },
     "ortsbezirk:01": {
       "ags": "06414000",
@@ -3369,12 +3474,216 @@
       "source_url": "https://opendata.cloud.wiesbaden.de",
       "status": "extracted",
       "typ": "ortsbezirk"
+    },
+    "paper:piwi_3248316": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 0.95,
+      "kreis": "Wiesbaden",
+      "name": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung",
+      "props": {
+        "hat_datum": "2024-01-24",
+        "hat_papier_typ": "sitzungsvorlage",
+        "hat_referenz": "23-V-51-0050",
+        "hat_titel": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte in der Helenenstraße 14-18 durch Terminal for Kids gGmbH, Ergebnis der Plausibilitätsprüfung",
+        "hat_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+        "zustaendiges_amt": "urn:kristallquarz:de:06414000:budget:amt:51"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+      "status": "extracted",
+      "typ": "paper"
+    },
+    "paper:piwi_3592407": {
+      "ags": "06414000",
+      "bundesland": "Hessen",
+      "has_raw_payload": true,
+      "konfidenz": 0.95,
+      "kreis": "Wiesbaden",
+      "name": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen",
+      "props": {
+        "hat_datum": "2026-02-04",
+        "hat_papier_typ": "sitzungsvorlage",
+        "hat_referenz": "25-V-51-0036",
+        "hat_titel": "Ausbau der Kinderbetreuung in Wiesbaden 48/90; Einrichtung einer Kindertagesstätte \"Flotte Ente\" in der Helenenstraße 14-16 durch Terminal for Kids gGmbH, Mehrbedarf aufgrund von Brandschutzmaßnahmen",
+        "hat_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+        "zustaendiges_amt": "urn:kristallquarz:de:06414000:budget:amt:51"
+      },
+      "quelle_id": "piwi:wiesbaden_links",
+      "source_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+      "status": "extracted",
+      "typ": "paper"
     }
   },
-  "meeting_to_papers": {},
+  "meeting_to_papers": {
+    "meeting:piwi_3700494": [
+      "paper:piwi_3592407"
+    ],
+    "meeting:piwi_3700690": [
+      "paper:piwi_3592407"
+    ],
+    "meeting:piwi_3701141": [
+      "paper:piwi_3592407"
+    ]
+  },
   "org_to_meetings": {},
   "org_to_persons": {},
   "paper_to_originators": {},
+  "paper_trails": [
+    {
+      "@id": "urn:kristallquarz:de:06414000:trail:kita-helenenstrasse",
+      "amt_code": "51",
+      "amt_ref": "urn:kristallquarz:de:06414000:budget:amt:51",
+      "capacity_label": "82 Plätze",
+      "capacity_places": 82,
+      "cost_arc": {
+        "delta_eur": 753492.0,
+        "delta_pct": 25.7,
+        "points": [
+          {
+            "amount_eur": 2934250.0,
+            "label": "22-V-51-0039",
+            "year": 2022
+          },
+          {
+            "amount_eur": 3116550.0,
+            "label": "23-V-51-0050",
+            "year": 2024
+          },
+          {
+            "amount_eur": 3687742.0,
+            "label": "25-V-51-0036",
+            "year": 2026
+          }
+        ]
+      },
+      "id": "kita-helenenstrasse",
+      "milestones": [
+        {
+          "amount_eur": 2934250.0,
+          "beschluss_nr": "0538",
+          "content_sha256": "171da0c8c2743dec2afd19d1aff6376f5b7672fb56b693b700a1a36eb098b6f5",
+          "date": "2022-12-15",
+          "delta_eur": null,
+          "dokument_name": "Anlage 2_StVV Beschluss 0538 vom 15.12.2022.pdf",
+          "edge_status": "extracted",
+          "id": "kita-helenenstrasse:beschluss-0538",
+          "konfidenz": 0.95,
+          "match_rationale": null,
+          "paper_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+          "psp_codes": [
+            "I.05280",
+            "I.0579"
+          ],
+          "risk_corridor_pct": null,
+          "sk_codes": [],
+          "source_url": "https://piwi.wiesbaden.de/dokument/v/3248330",
+          "summary": "Ausgangsbeschluss der Stadtverordnetenversammlung (0538) zum Projektvolumen.",
+          "tagesordnung": "TO II",
+          "title": "StVV-Beschluss 0538 (Ausgangsgenehmigung)",
+          "vorlage_ref": "22-V-51-0039"
+        },
+        {
+          "amount_eur": 3116550.0,
+          "beschluss_nr": "0053",
+          "content_sha256": "2d176423d3a43dd76c79a324dacf4a5b23abab95e5198fd97df172b7c931acb0",
+          "date": "2024-03-21",
+          "delta_eur": 182300.0,
+          "dokument_name": "0053_Beschluss.pdf",
+          "edge_status": "extracted",
+          "id": "kita-helenenstrasse:beschluss-0053",
+          "konfidenz": 0.95,
+          "match_rationale": null,
+          "paper_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3248316",
+          "psp_codes": [
+            "5.51.0095"
+          ],
+          "risk_corridor_pct": {
+            "high": 76,
+            "low": -16
+          },
+          "sk_codes": [
+            "842380"
+          ],
+          "source_url": "https://piwi.wiesbaden.de/dokument/v/3279237",
+          "summary": "Ergebnis der Plausibilitätsprüfung beschlossen; Mehrbedarf über Projektkonto gedeckt.",
+          "tagesordnung": "TO II",
+          "title": "StVV-Beschluss 0053 · Plausibilitätsprüfung",
+          "vorlage_ref": "23-V-51-0050"
+        },
+        {
+          "amount_eur": 3687742.0,
+          "beschluss_nr": null,
+          "content_sha256": "1933eaf1bbfc15fd7ab12a28a7f8e2517dd2658bc617fff3e6f400d2054653a3",
+          "date": "2026-02-04",
+          "delta_eur": 571192.0,
+          "dokument_name": "Sitzungsvorlage .pdf",
+          "edge_status": "extracted",
+          "id": "kita-helenenstrasse:vorlage-25-v-51-0036",
+          "konfidenz": 0.95,
+          "match_rationale": null,
+          "paper_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+          "psp_codes": [
+            "5.51.0086",
+            "5.51.0095"
+          ],
+          "risk_corridor_pct": {
+            "high": 76,
+            "low": -16
+          },
+          "sk_codes": [
+            "842380"
+          ],
+          "source_url": "https://piwi.wiesbaden.de/dokument/v/3592412",
+          "summary": "Sitzungsvorlage zum Mehrbedarf aufgrund zusätzlicher Brandschutzmaßnahmen.",
+          "tagesordnung": null,
+          "title": "Sitzungsvorlage 25-V-51-0036 · Mehrbedarf Brandschutz",
+          "vorlage_ref": "25-V-51-0036"
+        },
+        {
+          "amount_eur": 3687742.0,
+          "beschluss_nr": "0117",
+          "content_sha256": "ec31eac0cdf82e70075bac4d8235b2f4d8afb3fcf5c4742caefc22933fd471ce",
+          "date": "2026-05-28",
+          "delta_eur": 571192.0,
+          "dokument_name": "0117_Beschluss.pdf",
+          "edge_status": "extracted",
+          "id": "kita-helenenstrasse:beschluss-0117",
+          "konfidenz": 0.95,
+          "match_rationale": null,
+          "paper_url": "https://piwi.wiesbaden.de/sitzungsvorlage/detail/3592407",
+          "psp_codes": [
+            "5.51.0095"
+          ],
+          "risk_corridor_pct": {
+            "high": 76,
+            "low": -16
+          },
+          "sk_codes": [
+            "842380"
+          ],
+          "source_url": "https://piwi.wiesbaden.de/dokument/v/3747044",
+          "summary": "Abschließender Beschluss der Stadtverordnetenversammlung zum Mehrbedarf Brandschutz.",
+          "tagesordnung": "TO II",
+          "title": "StVV-Beschluss 0117 · Zustimmung Mehrbedarf",
+          "vorlage_ref": "25-V-51-0036"
+        }
+      ],
+      "psp_codes": [
+        "5.51.0095"
+      ],
+      "risk_corridor_pct": {
+        "high": 76,
+        "low": -16
+      },
+      "sk_codes": [
+        "842380"
+      ],
+      "subtitle": "Helenenstraße 14–18 · Träger: Terminal for Kids gGmbH",
+      "title": "Kita Helenenstraße (\"Flotte Ente\")"
+    }
+  ],
   "source_endpoints": [
     {
       "api_url": "https://opendata.cloud.wiesbaden.de/api/hub/search/search?filter=dataset",
@@ -3433,24 +3742,24 @@
       "datensatz": [],
       "file": [],
       "meeting": [
-        "meeting:piwi_3491183",
-        "meeting:piwi_3532183",
         "meeting:piwi_3546463",
         "meeting:piwi_3550011",
         "meeting:piwi_3574379",
         "meeting:piwi_3586105",
         "meeting:piwi_3586736",
+        "meeting:piwi_3700494",
+        "meeting:piwi_3700690",
+        "meeting:piwi_3701141",
         "meeting:piwi_3701513",
         "meeting:piwi_3710949",
         "meeting:piwi_3888221"
       ],
-      "organization": [
-        "organization:piwi_1",
-        "organization:piwi_100",
-        "organization:piwi_1001"
-      ],
+      "organization": [],
       "ortsbezirk": [],
-      "paper": [],
+      "paper": [
+        "paper:piwi_3248316",
+        "paper:piwi_3592407"
+      ],
       "person": []
     },
     "seed:wiesbaden_ortsbezirke_v1": {

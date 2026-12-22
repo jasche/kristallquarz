@@ -1005,6 +1005,224 @@
             margin-bottom: 4px;
             text-transform: uppercase;
         }
+        /* Glasscheibe Paper-Trail Timeline Card */
+        .paper-trail-host {
+            margin-bottom: 16px;
+        }
+        .paper-trail-card {
+            background: #0F172A;
+            border: 1px solid #1E3A5F;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .paper-trail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .paper-trail-kicker {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #38BDF8;
+            margin-bottom: 4px;
+        }
+        .paper-trail-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+        .paper-trail-subtitle {
+            font-size: 12.5px;
+            color: #94A3B8;
+            margin-top: 3px;
+        }
+        .paper-trail-header-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .paper-trail-cost-arc {
+            background: #132038;
+            border: 1px solid #1E3A5F;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: #E2E8F0;
+            line-height: 1.5;
+        }
+        .paper-trail-cost-delta {
+            color: #F59E0B;
+            font-weight: 700;
+        }
+        .paper-trail-kpi-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .paper-trail-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            background: #17253B;
+            border: 1px solid #2A4064;
+            color: #CBD5E1;
+        }
+        .paper-trail-pill.risk-pill {
+            border-color: #D97706;
+            color: #FCD34D;
+        }
+        .paper-trail-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            padding-left: 16px;
+            border-left: 2px solid #1E3A5F;
+        }
+        .paper-trail-step {
+            position: relative;
+            background: #111C30;
+            border: 1px solid #1F3252;
+            border-radius: 8px;
+            padding: 11px 12px;
+        }
+        .paper-trail-step.is-hypothesis {
+            border-style: dashed;
+            border-color: #D97706;
+        }
+        .paper-trail-step::before {
+            content: "";
+            position: absolute;
+            left: -22px;
+            top: 15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 2px solid #0F172A;
+        }
+        .paper-trail-step.is-hypothesis::before {
+            background: #F59E0B;
+        }
+        .paper-trail-step-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+        .paper-trail-step-date {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #38BDF8;
+        }
+        .paper-trail-step-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin-bottom: 4px;
+        }
+        .paper-trail-step-summary {
+            font-size: 12.5px;
+            color: #CBD5E1;
+            margin-bottom: 7px;
+            line-height: 1.45;
+        }
+        .paper-trail-rationale {
+            font-size: 11.5px;
+            font-style: italic;
+            color: #FCD34D;
+            margin-bottom: 6px;
+        }
+        .paper-trail-step-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: #94A3B8;
+        }
+        .trail-badge-extracted {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid #10B981;
+            color: #6EE7B7;
+        }
+        .trail-badge-hypothesis {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px dashed #F59E0B;
+            color: #FCD34D;
+        }
+        .trail-tag-to {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid #38BDF8;
+            color: #BAE6FD;
+            font-weight: 700;
+        }
+        .trail-tag-account {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(148, 163, 184, 0.14);
+            border: 1px solid #475569;
+            color: #E2E8F0;
+        }
+        .trail-pdf-link {
+            color: #38BDF8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .trail-pdf-link:hover {
+            text-decoration: underline;
+        }
+        .trail-sha {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #64748B;
+        }
+        .trail-launcher-box {
+            margin: 10px 0 12px;
+            background: #132038;
+            border: 1px solid #1E3A5F;
+            border-radius: 8px;
+            padding: 9px 10px;
+        }
         /* Inspector 4-Channel Source Health Box */
         .sources-health-box {
             margin-top: 12px;
@@ -1136,6 +1354,18 @@
                 z-index: 15;
             }
             #budgetUpBtn {
+                min-height: 38px;
+            }
+            .paper-trail-card {
+                padding: 12px;
+            }
+            .paper-trail-title {
+                font-size: 15px;
+            }
+            .paper-trail-cost-arc {
+                font-size: 11.5px;
+            }
+            .paper-trail-header-actions .btn {
                 min-height: 38px;
             }
         }
@@ -1402,6 +1632,7 @@ python -m http.server 8000</pre>
                     <button type="button" class="btn btn-sm" id="budgetUpBtn" style="display: none;">← Ebene höher</button>
                     <div id="budgetBreadcrumb" style="font-size: 13px; color: var(--text-secondary);"></div>
                 </div>
+                <section id="paperTrailContainer" class="paper-trail-host" style="display: none;" aria-label="Projekt-Aktenverlauf"></section>
                 <div id="budgetWorkspace" class="budget-workspace" data-budget-view="split">
                     <div id="budgetTreemapContainer" style="width: 100%; overflow-x: auto;">
                         <svg id="budgetTreemapSvg" viewBox="0 0 960 340" style="width: 100%; height: auto; display: block;"></svg>
@@ -1519,6 +1750,8 @@ python -m http.server 8000</pre>
             manifest: null,
             loadedTerritories: {},
             budgetTrees: {},
+            paperTrails: {},
+            activeTrailId: null,
             loadingTerritories: {},
             payload: null,
             rawGeo: {
@@ -2051,6 +2284,7 @@ python -m http.server 8000</pre>
 
                     state.loadedTerritories[key] = terrData;
                     if (terrData.budget_tree) state.budgetTrees[key] = terrData.budget_tree;
+                    if (Array.isArray(terrData.paper_trails)) state.paperTrails[key] = terrData.paper_trails;
                     buildReverseIndexes(state.payload);
                     buildRecords();
                     return terrData;
@@ -3596,6 +3830,14 @@ python -m http.server 8000</pre>
 
             if (ctx.level === "amt" && node.amt_code) {
                 html += `<button type="button" class="btn" style="width:100%; margin-bottom:10px;" data-filter-amt="${escapeHtml(node.amt_code)}" data-filter-amt-name="${escapeHtml(node.name || "")}">📄 Vorlagen für Amt ${escapeHtml(node.amt_code)} filtern</button>`;
+                const amtTrails = getTrailsForBudgetNode(ags, node);
+                if (amtTrails.length > 0) {
+                    html += `<div class="trail-launcher-box"><div style="font-family:var(--font-mono); font-size:10.5px; color:#38BDF8; font-weight:700; margin-bottom:6px; text-transform:uppercase;">Dokumentierter Projektverlauf</div>`;
+                    amtTrails.forEach(tr => {
+                        html += `<button type="button" class="btn btn-sm btn-accent" style="width:100%; justify-content:space-between; margin-bottom:4px;" data-open-trail-id="${escapeHtml(tr.id)}"><span>${escapeHtml(tr.title)}</span><span>↗</span></button>`;
+                    });
+                    html += `</div>`;
+                }
             }
 
             if (decisions.factual.length > 0) {
@@ -3714,6 +3956,17 @@ python -m http.server 8000</pre>
                 });
             });
 
+            container.querySelectorAll("[data-open-trail-id]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tid = btn.getAttribute("data-open-trail-id");
+                    if (!tid) return;
+                    const ags = ctx.ags || window.currentBudgetAgs || "06414000";
+                    state.activeTrailId = tid;
+                    renderPaperTrailCard(ags, tid);
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
+                });
+            });
+
             container.querySelectorAll("[data-copy-query]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const query = btn.getAttribute("data-copy-query") || "";
@@ -3726,6 +3979,153 @@ python -m http.server 8000</pre>
                     }
                 });
             });
+        }
+
+        function formatEurDe(value) {
+            if (typeof value !== "number" || !Number.isFinite(value)) return "";
+            return value.toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " €";
+        }
+
+        function formatMioDe(value) {
+            if (typeof value !== "number" || !Number.isFinite(value)) return "";
+            return (value / 1e6).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Mio. €";
+        }
+
+        function formatDateDe(isoDate) {
+            const text = String(isoDate || "").trim();
+            const m = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (!m) return text || "o. Datum";
+            return `${m[3]}.${m[2]}.${m[1]}`;
+        }
+
+        function getTrailsForBudgetNode(ags, node) {
+            const list = (state.paperTrails && state.paperTrails[ags]) || [];
+            if (!node || !Array.isArray(list)) return [];
+            const nodeUrn = node["@id"] || "";
+            const amtCode = String(node.amt_code || "").trim();
+            return list.filter(tr => (nodeUrn && tr.amt_ref === nodeUrn) || (amtCode && tr.amt_code === amtCode));
+        }
+
+        function renderPaperTrailCard(ags, trailId) {
+            const host = document.getElementById("paperTrailContainer");
+            if (!host) return;
+            const list = (state.paperTrails && state.paperTrails[ags]) || [];
+            const trail = trailId ? list.find(tr => tr.id === trailId) : null;
+            if (!trail || state.activeTab !== "budget") {
+                host.style.display = "none";
+                host.innerHTML = "";
+                return;
+            }
+
+            const arc = trail.cost_arc || {};
+            const points = Array.isArray(arc.points) ? arc.points : [];
+            const arcText = points.map(pt => `${formatMioDe(pt.amount_eur)} (${escapeHtml(String(pt.year))})`).join(" → ");
+            const deltaPctVal = typeof arc.delta_pct === "number" ? arc.delta_pct : null;
+            const deltaPctLabel = deltaPctVal !== null
+                ? ` · ${deltaPctVal > 0 ? "+" : ""}${deltaPctVal.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`
+                : "";
+
+            const pills = [];
+            if (trail.risk_corridor_pct && typeof trail.risk_corridor_pct.low === "number" && typeof trail.risk_corridor_pct.high === "number") {
+                const lo = trail.risk_corridor_pct.low;
+                const hi = trail.risk_corridor_pct.high;
+                pills.push(`<span class="paper-trail-pill risk-pill">Risikokorridor: ${lo > 0 ? "+" : ""}${lo} % bis ${hi > 0 ? "+" : ""}${hi} %</span>`);
+            }
+            if (trail.capacity_label) {
+                pills.push(`<span class="paper-trail-pill">${escapeHtml(trail.capacity_label)}</span>`);
+            }
+            const pspList = Array.isArray(trail.psp_codes) ? trail.psp_codes : [];
+            const skList = Array.isArray(trail.sk_codes) ? trail.sk_codes : [];
+            if (pspList.length > 0 || skList.length > 0) {
+                const accountParts = [];
+                if (pspList.length > 0) accountParts.push(`PSP ${pspList.join(", ")}`);
+                if (skList.length > 0) accountParts.push(`SK ${skList.join(", ")}`);
+                pills.push(`<span class="paper-trail-pill">${escapeHtml(accountParts.join(" / "))}</span>`);
+            }
+
+            const milestones = Array.isArray(trail.milestones) ? trail.milestones : [];
+            const stepsHtml = milestones.map(ms => {
+                const isHyp = ms.edge_status === "hypothesis";
+                const badgeHtml = isHyp
+                    ? `<span class="trail-badge-hypothesis">~ Automatischer Hinweis</span>`
+                    : `<span class="trail-badge-extracted">✓ Amtlicher Beleg</span>`;
+                const toHtml = ms.tagesordnung ? `<span class="trail-tag-to">${escapeHtml(ms.tagesordnung)}</span>` : "";
+                const msPsp = Array.isArray(ms.psp_codes) && ms.psp_codes.length > 0 ? `<span class="trail-tag-account">PSP ${escapeHtml(ms.psp_codes.join(", "))}</span>` : "";
+                const msSk = Array.isArray(ms.sk_codes) && ms.sk_codes.length > 0 ? `<span class="trail-tag-account">SK ${escapeHtml(ms.sk_codes.join(", "))}</span>` : "";
+                const refText = ms.vorlage_ref ? `Vorlage ${escapeHtml(ms.vorlage_ref)}` : "";
+                const amtText = typeof ms.amount_eur === "number" ? formatEurDe(ms.amount_eur) : "";
+                const deltaText = typeof ms.delta_eur === "number" ? `(${ms.delta_eur > 0 ? "+" : ""}${formatEurDe(ms.delta_eur)})` : "";
+                const rawSrcUrl = String(ms.source_url || "").trim();
+                const safeUrl = rawSrcUrl && (rawSrcUrl.startsWith("http:") || rawSrcUrl.startsWith("https:")) ? rawSrcUrl : "";
+                const shaShort = ms.content_sha256 ? `sha256:${escapeHtml(String(ms.content_sha256).slice(0, 12))}…` : "";
+                const rationaleHtml = isHyp && ms.match_rationale
+                    ? `<div class="paper-trail-rationale">${escapeHtml(ms.match_rationale)}</div>`
+                    : "";
+                return `
+                    <article class="paper-trail-step${isHyp ? " is-hypothesis" : ""}">
+                        <div class="paper-trail-step-top">
+                            <span class="paper-trail-step-date">${escapeHtml(formatDateDe(ms.date))}</span>
+                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                ${toHtml}
+                                ${badgeHtml}
+                            </div>
+                        </div>
+                        <div class="paper-trail-step-title">${escapeHtml(ms.title)}</div>
+                        <div class="paper-trail-step-summary">${escapeHtml(ms.summary)}</div>
+                        ${rationaleHtml}
+                        <div class="paper-trail-step-meta">
+                            ${refText ? `<span>${refText}</span>` : ""}
+                            ${amtText ? `<span>${escapeHtml(amtText)} ${escapeHtml(deltaText)}</span>` : ""}
+                            ${msPsp}
+                            ${msSk}
+                            ${safeUrl ? `<a class="trail-pdf-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Original-PDF öffnen ↗</a>` : ""}
+                            ${shaShort ? `<span class="trail-sha" title="${escapeHtml(ms.content_sha256 || "")}">${shaShort}</span>` : ""}
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            host.innerHTML = `
+                <div class="paper-trail-card">
+                    <div class="paper-trail-header">
+                        <div>
+                            <div class="paper-trail-kicker">Aktenverlauf · Amt ${escapeHtml(trail.amt_code || "")}</div>
+                            <h3 class="paper-trail-title">${escapeHtml(trail.title)}</h3>
+                            ${trail.subtitle ? `<div class="paper-trail-subtitle">${escapeHtml(trail.subtitle)}</div>` : ""}
+                        </div>
+                        <div class="paper-trail-header-actions">
+                            <button type="button" class="btn btn-sm" id="copyTrailLinkBtn">Link kopieren</button>
+                            <button type="button" class="btn btn-sm" id="closePaperTrailBtn">✕ Schließen</button>
+                        </div>
+                    </div>
+                    ${arcText ? `<div class="paper-trail-cost-arc">${arcText}<span class="paper-trail-cost-delta">${escapeHtml(deltaPctLabel)}</span></div>` : ""}
+                    ${pills.length > 0 ? `<div class="paper-trail-kpi-pills">${pills.join("")}</div>` : ""}
+                    <div class="paper-trail-timeline">${stepsHtml}</div>
+                </div>
+            `;
+            host.style.display = "block";
+
+            const closeBtn = document.getElementById("closePaperTrailBtn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", () => {
+                    state.activeTrailId = null;
+                    renderPaperTrailCard(ags, null);
+                    if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
+                });
+            }
+            const copyBtn = document.getElementById("copyTrailLinkBtn");
+            if (copyBtn) {
+                copyBtn.addEventListener("click", () => {
+                    syncStateToUri({ push: false });
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(window.location.href).then(() => {
+                            const old = copyBtn.textContent;
+                            copyBtn.textContent = "✓ Kopiert";
+                            setTimeout(() => { copyBtn.textContent = old; }, 1600);
+                        }).catch(() => {});
+                    }
+                });
+            }
         }
 
         function renderBudgetContextView() {
@@ -3981,6 +4381,13 @@ python -m http.server 8000</pre>
                     };
                     renderBudgetContextView();
                     renderBudgetTreemap(ags);
+                    if (nodeLevel === "amt") {
+                        const matchedTrails = getTrailsForBudgetNode(ags, node.item);
+                        if (matchedTrails.length > 0) {
+                            state.activeTrailId = matchedTrails[0].id;
+                            renderPaperTrailCard(ags, state.activeTrailId);
+                        }
+                    }
                     if (typeof syncStateToUri === "function") syncStateToUri({ push: true });
                 });
 
@@ -4841,6 +5248,9 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                 if (state.budgetViewExplicit || viewMode !== getDefaultBudgetView()) {
                     params.set("view", viewMode);
                 }
+                if (state.activeTrailId) {
+                    params.set("trail", state.activeTrailId);
+                }
             }
             if (state.selectedId && !window.suppressEntityUriSync) {
                 params.set("entity", state.selectedId);
@@ -4891,6 +5301,8 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                     if (searchInput) searchInput.value = "";
                     state.selectedId = null;
                     state.selectedBudgetNode = null;
+                    state.activeTrailId = null;
+                    renderPaperTrailCard("06414000", null);
                     currentTreemapPath = [];
                     switchBottomTab("documents", { skipUriSync: true });
                     applyFiltersAndRender();
@@ -4975,6 +5387,7 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
 
                 const paneParam = params.get("pane");
                 const explicitPane = ["map", "data", "inspector", "filters"].includes(paneParam) ? paneParam : null;
+                const trailParam = params.get("trail");
                 
                 const tab = params.get("tab") || "documents";
                 if (["documents", "inventory", "budget"].includes(tab)) {
@@ -4991,9 +5404,11 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                         if (typeof loadTerritory === "function") {
                             await loadTerritory(targetAgs);
                         }
+                        const availTrails = (state.paperTrails && state.paperTrails[targetAgs]) || [];
+                        const requestedTrail = trailParam ? availTrails.find(tr => tr.id === trailParam) : null;
                         const tree = state.budgetTrees[targetAgs];
                         if (tree) {
-                            const amt = urnAmt || params.get("amt");
+                            const amt = urnAmt || params.get("amt") || (requestedTrail ? requestedTrail.amt_code : null);
                             const dez = urnDez || params.get("dez");
                             currentTreemapPath = [];
                             let foundAmtNode = null;
@@ -5028,8 +5443,16 @@ ${metric}: ${(node.val / 1e6).toFixed(1)} Mio. €
                             }
                             if (foundAmtNode && typeof showAmtInspector === "function") {
                                 showAmtInspector(foundAmtNode, tree);
-                                if (window.innerWidth <= 768 && !explicitPane) switchMobilePane("inspector");
+                                if (window.innerWidth <= 768 && !explicitPane && !requestedTrail) switchMobilePane("inspector");
                             }
+                        }
+                        if (requestedTrail) {
+                            state.activeTrailId = requestedTrail.id;
+                            renderPaperTrailCard(targetAgs, requestedTrail.id);
+                            if (window.innerWidth <= 768 && !explicitPane) switchMobilePane("data");
+                        } else if (fromPopstate) {
+                            state.activeTrailId = null;
+                            renderPaperTrailCard(targetAgs, null);
                         }
                     }
                 }
