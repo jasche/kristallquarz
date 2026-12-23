@@ -1,0 +1,57 @@
+{
+  "civic_questions_template": [
+    "Wie hoch sind die Gesamtverbindlichkeiten und Garantien in den zugeordneten Beteiligungen oder Eigenbetrieben?",
+    "Ist ein konsolidierter Gesamtabschluss maschinenlesbar veröffentlicht?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "municipal_guarantee_or_transfer_to_off_budget_entity == true",
+      "consolidated_reporting_gap == true"
+    ],
+    "gear2_soft_signals": [
+      "sondervermoegen_or_beteiligungsgesellschaft_refs",
+      "missing_beteiligungsbericht_dataset"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Branchenübliche Ausgliederungen (z. B. kommunale Stadtwerke oder Wohnungsbaugesellschaften) nach § HGO/Eigenbetriebsrecht berücksichtigen.",
+    "Prüfen, ob ein konsolidierter Jahresabschluss lediglich zeitversetzt veröffentlicht wird."
+  ],
+  "family": "structural",
+  "intent": "Surface financial commitments shifted into municipal subsidiaries or special funds where consolidated observability is reduced.",
+  "name": {
+    "de": "Extrahaushalt & Konzern-Blindfleck",
+    "en": "Shadow Offloading"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:RiskAllocation",
+    "kq:GovernanceContext"
+  ],
+  "pattern_id": "PAT-ST-03",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "ris_oparl"
+    ],
+    "required_layers": {
+      "beteiligungen": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ],
+      "haushalt_csv": [
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,51 @@
+{
+  "civic_questions_template": [
+    "Welcher Anteil der Mehraufwendungen entfällt auf bundes- oder landesgesetzlich übertragene Pflichtaufgaben?",
+    "Wie hoch ist die entsprechende Gegenfinanzierung durch Zuweisungen oder KFA-Mittel?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "mandatory_office_expenditure_growth_pct > revenue_transfer_growth_pct",
+      "net_deficit_expansion_eur > 0"
+    ],
+    "gear2_soft_signals": [
+      "sgb_or_rechtsanspruch_budget_lines",
+      "konnexitaet_or_pflichtaufgabe_mentions"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Einmalige Nachzahlungen, Stichtagsverschiebungen im kommunalen Finanzausgleich oder Tarifabschlüsse herausrechnen.",
+    "Bundes- und Landesfördermittel auf späteren Zahlungseingang prüfen."
+  ],
+  "family": "structural",
+  "intent": "Measure widening funding gaps where statutory mandates drive municipal expenditure faster than offsetting transfers.",
+  "name": {
+    "de": "Konnexitäts-Falle",
+    "en": "Mandate Squeeze"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-ST-04",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "open_data"
+    ],
+    "required_layers": {
+      "haushalt_csv": [
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

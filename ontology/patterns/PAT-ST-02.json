@@ -1,0 +1,57 @@
+{
+  "civic_questions_template": [
+    "Wer trägt nach Ende der Miet- oder Vertragslaufzeit den Restwert der öffentlich finanzierten Einbauten?",
+    "Enthält der Vertrag Kostendeckel, Rückübertragungs- oder Ablöseklauseln?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "asset_ownership == PRIVATE",
+      "cost_cap_present == false"
+    ],
+    "gear2_soft_signals": [
+      "nonprofit_or_private_operator_on_capex_grant",
+      "umbau_in_mietobjekt_terms"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Langfristige Zweckbindungsklauseln (z. B. 15–25 Jahre Miet- und Belegungsrecht) und Fördervorgaben prüfen.",
+    "Wirtschaftlichkeitsvergleich zwischen Kauf/Eigenbau und Anmietung in Bestandsgebieten einbeziehen."
+  ],
+  "family": "structural",
+  "intent": "Flag public capital expenditure or uncapped overrun risk invested into assets owned by third parties.",
+  "name": {
+    "de": "Öffentliches Risiko, fremdes Eigentum",
+    "en": "Asymmetric Capex"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:RiskAllocation",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-ST-02",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "beteiligungen"
+    ],
+    "required_layers": {
+      "haushalt_csv": [
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ],
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

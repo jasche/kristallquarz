@@ -1,0 +1,54 @@
+{
+  "civic_questions_template": [
+    "Welche einzelnen Kostenänderungen erklären den Anstieg zwischen Ausgangsbeschluss und aktuellem Nachtrag?",
+    "Wurde für die Gesamtdifferenz eine kumulierte Neubewertung der Wirtschaftlichkeit im zuständigen Fachausschuss vorgelegt?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "linked_events_count >= 2",
+      "delta_eur > 0 and relative_increase_pct >= 10.0",
+      "shared_vorlage_or_beschluss_or_psp_ref == true"
+    ],
+    "gear2_soft_signals": [
+      "street_address_range_overlap",
+      "repeated_mehrbedarf_title_terms"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 2,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Allgemeine Baupreisindex-Entwicklung zwischen Ausgangs- und Nachtragsjahr gegenrechnen.",
+    "Gesetzliche Brandschutz-, Energie- oder Sicherheitsauflagen im Bestandsbau prüfen.",
+    "Sachliche Erweiterungen von Kapazität, Fläche oder Ausstattungsstandard gegenüber dem Erstbeschluss abgleichen."
+  ],
+  "family": "lifecycle",
+  "intent": "Detect multi-step incremental cost escalations across chained resolutions sharing the same commitment anchor.",
+  "name": {
+    "de": "Scheibchen-Nachtrag",
+    "en": "Salami Escalation"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-LC-01",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "haushalt_csv"
+    ],
+    "required_layers": {
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

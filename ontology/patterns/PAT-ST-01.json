@@ -1,0 +1,51 @@
+{
+  "civic_questions_template": [
+    "Stehen den laufenden Abschreibungen und Unterhaltungsbedarfen ausreichende Ersatzinvestitionen im Haushaltsplan gegenüber?",
+    "Welche Priorisierungsliste dokumentiert aufgeschobene Sanierungsmaßnahmen?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "maintenance_or_reinvestment_below_depreciation == true",
+      "multi_year_budget_balance_deterioration == true"
+    ],
+    "gear2_soft_signals": [
+      "sanierungsstau_or_instandhaltung_keywords",
+      "deferred_capex_items_across_budget_years"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Zyklische Großinvestitionen (z. B. Neubaujahr gefolgt von normalem Unterhalt) über mindestens drei Jahre glätten.",
+    "Externe Förderprogramme oder ausgelagerte Vermögenswerte (Eigenbetriebe) separat herausrechnen."
+  ],
+  "family": "structural",
+  "intent": "Detect persistent under-investment in maintenance relative to asset depreciation across multi-year municipal budgets.",
+  "name": {
+    "de": "Substanzverzehr",
+    "en": "Substance Erosion"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-ST-01",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "open_data"
+    ],
+    "required_layers": {
+      "haushalt_csv": [
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

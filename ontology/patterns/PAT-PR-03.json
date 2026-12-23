@@ -1,0 +1,48 @@
+{
+  "civic_questions_template": [
+    "Wann plant die Kommune die Veröffentlichung einer standardisierten OParl-Schnittstelle bzw. maschinenlesbarer Haushalts-CSVs?",
+    "Welche Dokumente sind ausschließlich als nicht durchsuchbare Scans oder hinter Session-Portalen verfügbar?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "core_layer_maturity in ['L0_BLIND', 'L1_SILO_PDF']",
+      "exclude_transient_probe_error == true"
+    ],
+    "gear2_soft_signals": [
+      "pdf_text_empty_ratio_high",
+      "missing_open_data_portal_registration"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Vorübergehende Netzwerkfehler (PROBE_ERROR / HTTP 403/404/429/5xx) strikt von bestätigten L0_BLIND-Lücken trennen.",
+    "Kleinere Gemeinden mit geringen IT-Ressourcen und laufender Verbundumstellung sachlich einordnen."
+  ],
+  "family": "procedural",
+  "intent": "Record verified technical observability gaps (non-API silos or confirmed L0_BLIND layers) distinct from transient probe errors.",
+  "name": {
+    "de": "Daten-Nebel",
+    "en": "Observability Shield"
+  },
+  "participants": [
+    "kq:GovernanceContext"
+  ],
+  "pattern_id": "PAT-PR-03",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "ris_oparl",
+      "haushalt_csv",
+      "open_data",
+      "beteiligungen"
+    ],
+    "required_layers": {}
+  },
+  "version": "0.1.0"
+}

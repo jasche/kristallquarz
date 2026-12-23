@@ -1,4 +1,7 @@
 {
+  "core_modules": [
+    "core/commitments.json"
+  ],
   "jurisdiction_stack": [
     "core",
     "eu",
@@ -7,5 +10,21 @@
     "de-he-wiesbaden"
   ],
   "name": "civic-core-ontology",
-  "ontology_version": "0.1.0"
+  "ontology_version": "0.1.0",
+  "pattern_catalog": {
+    "cards": [
+      "patterns/PAT-LC-01.json",
+      "patterns/PAT-LC-02.json",
+      "patterns/PAT-LC-03.json",
+      "patterns/PAT-PR-01.json",
+      "patterns/PAT-PR-02.json",
+      "patterns/PAT-PR-03.json",
+      "patterns/PAT-ST-01.json",
+      "patterns/PAT-ST-02.json",
+      "patterns/PAT-ST-03.json",
+      "patterns/PAT-ST-04.json"
+    ],
+    "directory": "patterns",
+    "schema": "../schemas/pattern_card.schema.json"
+  }
 }

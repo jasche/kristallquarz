@@ -187,10 +187,49 @@ def validate_index_html(root: Path) -> int:
 
 def validate_required_crystal_files(root: Path) -> int:
     errors = 0
-    for req in ("LICENSE", "GOVERNANCE.md", "LICENSING.md", "overlays/example-civic/overlay.json"):
+    for req in (
+        "LICENSE",
+        "GOVERNANCE.md",
+        "LICENSING.md",
+        "overlays/example-civic/overlay.json",
+        "ontology/core/commitments.json",
+        "schemas/pattern_card.schema.json",
+    ):
         p = root / req
         if not p.exists():
             print(f"[FAIL] Missing required crystal file: {req}", file=sys.stderr)
+            errors += 1
+
+    patterns_dir = root / "ontology" / "patterns"
+    if not patterns_dir.exists():
+        print("[FAIL] Missing ontology/patterns directory", file=sys.stderr)
+        return errors + 1
+    cards = sorted(patterns_dir.glob("PAT-*.json"))
+    if not cards:
+        print("[FAIL] No PAT-*.json cards found in ontology/patterns/", file=sys.stderr)
+        return errors + 1
+    for card_path in cards:
+        try:
+            card = json.loads(card_path.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[FAIL] Invalid JSON in {card_path.name}: {e}", file=sys.stderr)
+            errors += 1
+            continue
+        if card.get("family") not in ("lifecycle", "structural", "procedural"):
+            print(f"[FAIL] Invalid family in {card_path.name}", file=sys.stderr)
+            errors += 1
+        guards = card.get("false_positive_guards")
+        if not isinstance(guards, list) or len(guards) == 0:
+            print(f"[FAIL] Missing false_positive_guards in {card_path.name}", file=sys.stderr)
+            errors += 1
+        prereq = card.get("prerequisites") or {}
+        if not isinstance(prereq.get("required_layers"), dict) or prereq.get("if_unmet_status") != "PATTERN_BLIND":
+            print(f"[FAIL] Invalid prerequisites in {card_path.name}", file=sys.stderr)
+            errors += 1
+        ev = card.get("evidence_contract") or {}
+        req_fields = ev.get("required_fields") or []
+        if not (isinstance(req_fields, list) and "source_url" in req_fields and "content_sha256" in req_fields):
+            print(f"[FAIL] Weak evidence_contract in {card_path.name}", file=sys.stderr)
             errors += 1
     return errors
 

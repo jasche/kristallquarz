@@ -1,0 +1,57 @@
+{
+  "civic_questions_template": [
+    "Wie hoch waren die laufenden Miet- oder Bereithaltungskosten während der Verzögerung zwischen geplantem und tatsächlichem Betriebsbeginn?",
+    "Welche vertraglichen Verzugsregelungen oder Mietbeginn-Klauseln bestehen?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "actual_start > planned_start",
+      "recurring_obligation_active_during_delay == true"
+    ],
+    "gear2_soft_signals": [
+      "betriebsbeginn_or_fertigstellung_shifted",
+      "mietzahlung_or_vorhalte_in_document_text"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 2,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Verzögerungen durch behördliche Genehmigungsverfahren, Denkmalschutz oder Lieferketten prüfen.",
+    "Überbrückende Mietfreie Zeiträume oder Vertragsstrafen zugunsten der Kommune abgleichen."
+  ],
+  "family": "lifecycle",
+  "intent": "Identify schedule slips occurring while recurring lease, financing, or standby obligations continue accruing.",
+  "name": {
+    "de": "Verzug bei laufender Miete",
+    "en": "Slip-with-Carry"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:FinancialEvent",
+    "kq:RiskAllocation"
+  ],
+  "pattern_id": "PAT-LC-03",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "open_data"
+    ],
+    "required_layers": {
+      "haushalt_csv": [
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ],
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

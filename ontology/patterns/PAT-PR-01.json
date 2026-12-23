@@ -1,0 +1,52 @@
+{
+  "civic_questions_template": [
+    "Wurde die Vorlage vorab in einem Fachausschuss inhaltlich beraten, bevor sie unter Tagesordnung II aufgerufen wurde?",
+    "Welche Frist lag zwischen Vorlagenversand und Sitzungstermin?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "procedure_mode == CONSENT_TO_II",
+      "amount_eur >= 250000 or delta_eur >= 100000"
+    ],
+    "gear2_soft_signals": [
+      "short_lead_time_between_publication_and_vote",
+      "multiple_large_items_bundled_on_to_ii"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Einstimmige Vorberatung in den Fachausschüssen (Tagesordnung II als reguläres Geschäftsordnungsinstrument) prüfen.",
+    "Fristwahrende Wiederholungsbeschlüsse ohne neue finanzielle Belastung abgrenzen."
+  ],
+  "family": "procedural",
+  "intent": "Flag high-value financial approvals routed through consent agendas (e.g. TO II) without plenary debate.",
+  "name": {
+    "de": "TO-II-Durchwinken",
+    "en": "Consent-Agenda Stealth"
+  },
+  "participants": [
+    "kq:GovernanceContext",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-PR-01",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "haushalt_csv"
+    ],
+    "required_layers": {
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

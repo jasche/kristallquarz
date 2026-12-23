@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Schema for declarative GoF public spending pattern cards under ontology/patterns/.",
+  "properties": {
+    "civic_questions_template": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "detection": {
+      "additionalProperties": false,
+      "properties": {
+        "gear1_hard_rules": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "gear2_soft_signals": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "gear1_hard_rules",
+        "gear2_soft_signals"
+      ],
+      "type": "object"
+    },
+    "evidence_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "min_receipts": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "required_fields": {
+          "allOf": [
+            {
+              "contains": {
+                "const": "source_url"
+              }
+            },
+            {
+              "contains": {
+                "const": "content_sha256"
+              }
+            }
+          ],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min_receipts",
+        "required_fields"
+      ],
+      "type": "object"
+    },
+    "false_positive_guards": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "family": {
+      "enum": [
+        "lifecycle",
+        "structural",
+        "procedural"
+      ],
+      "type": "string"
+    },
+    "intent": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "name": {
+      "additionalProperties": false,
+      "properties": {
+        "de": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "de",
+        "en"
+      ],
+      "type": "object"
+    },
+    "participants": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "pattern_id": {
+      "pattern": "^PAT-(LC|ST|PR)-\\d{2}$",
+      "type": "string"
+    },
+    "prerequisites": {
+      "additionalProperties": false,
+      "properties": {
+        "if_unmet_status": {
+          "const": "PATTERN_BLIND"
+        },
+        "optional_layers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required_layers": {
+          "additionalProperties": {
+            "items": {
+              "enum": [
+                "UNSCANNED",
+                "L0_BLIND",
+                "L1_SILO_PDF",
+                "L2_AGGREGIERT",
+                "L3_OPEN_API"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "if_unmet_status",
+        "optional_layers",
+        "required_layers"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "civic_questions_template",
+    "detection",
+    "evidence_contract",
+    "false_positive_guards",
+    "family",
+    "intent",
+    "name",
+    "participants",
+    "pattern_id",
+    "prerequisites",
+    "version"
+  ],
+  "title": "KristallquarzPatternCard",
+  "type": "object"
+}

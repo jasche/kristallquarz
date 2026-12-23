@@ -1,0 +1,185 @@
+{
+  "@context": "../../schemas/context.jsonld",
+  "@id": "urn:kristallquarz:ontology:core:commitments",
+  "classes": {
+    "kq:Commitment": {
+      "description": "Persistent multi-year municipal financial obligation anchored to a territory and budget node.",
+      "properties": {
+        "account_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "actual_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ags": {
+          "pattern": "^[0-9]{8}$",
+          "type": "string"
+        },
+        "budget_node_ref": {
+          "pattern": "^urn:kristallquarz:",
+          "type": "string"
+        },
+        "commitment_id": {
+          "type": "string"
+        },
+        "planned_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "risk_allocation": {
+          "$ref": "#/classes/kq:RiskAllocation"
+        },
+        "service_metrics": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "commitment_id",
+        "ags",
+        "budget_node_ref",
+        "account_codes"
+      ]
+    },
+    "kq:FinancialEvent": {
+      "description": "Immutable primary-source financial resolution, supplement, corridor update, or settlement.",
+      "properties": {
+        "amount_eur": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "delta_eur": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "event_role": {
+          "enum": [
+            "PLANNING_GRANT",
+            "PRE_COMMITMENT_FEE",
+            "BASELINE_APPROVAL",
+            "RISK_CORRIDOR_UPDATE",
+            "AMENDMENT_SUPPLEMENT",
+            "RECURRING_OBLIGATION",
+            "ACTUAL_SETTLEMENT"
+          ],
+          "type": "string"
+        },
+        "risk_corridor_pct": {
+          "properties": {
+            "high": {
+              "type": "integer"
+            },
+            "low": {
+              "type": "integer"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "supersedes_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source_url",
+        "content_sha256",
+        "event_role"
+      ]
+    },
+    "kq:GovernanceContext": {
+      "description": "Procedural context under which a commitment event was deliberated or adopted.",
+      "properties": {
+        "body_ref": {
+          "type": "string"
+        },
+        "plausibility_checked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "procedure_mode": {
+          "enum": [
+            "DEBATED_TO_I",
+            "CONSENT_TO_II",
+            "COMMITTEE_ONLY",
+            "EXECUTIVE_DECISION",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "body_ref",
+        "procedure_mode"
+      ]
+    },
+    "kq:RiskAllocation": {
+      "description": "Allocation of ownership, duration, and cost-overrun exposure across public and external parties.",
+      "properties": {
+        "asset_ownership": {
+          "enum": [
+            "PUBLIC",
+            "PRIVATE",
+            "MIXED",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        },
+        "cost_cap_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "lease_term_years": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "recipient_type": {
+          "enum": [
+            "MUNICIPAL_ENTITY",
+            "NONPROFIT_PROVIDER",
+            "PRIVATE_CONTRACTOR",
+            "PUBLIC_UTILITY",
+            "UNKNOWN"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipient_type",
+        "asset_ownership"
+      ]
+    }
+  },
+  "name": "commitment-seed-ontology",
+  "version": "0.1.0"
+}

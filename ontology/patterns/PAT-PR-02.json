@@ -1,0 +1,52 @@
+{
+  "civic_questions_template": [
+    "Wurde die Vergabe oder Zahlung im Rahmen einer Eilentscheidung ausgelöst und falls ja, welche Frist drohte zu verstreichen?",
+    "Welche Änderungen wären zum Zeitpunkt der parlamentarischen Abstimmung rechtlich noch möglich gewesen?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "approval_date > contract_or_payment_date",
+      "retroactive_marker_present == true"
+    ],
+    "gear2_soft_signals": [
+      "nachtraegliche_genehmigung_or_eilentscheidung_terms",
+      "ueberplanmaessige_ausgabe_already_committed"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Gefahrenabwehr, unabweisbare Instandsetzungen oder gesetzliche Sofortmaßnahmen von regulären Beschaffungen trennen.",
+    "Rechtzeitige Vorinformation des Haupt- bzw. Finanzausschusses prüfen."
+  ],
+  "family": "procedural",
+  "intent": "Detect council resolutions seeking retroactive approval for obligations already incurred or disbursed.",
+  "name": {
+    "de": "Rückwirkende Absegnung",
+    "en": "Retroactive Rubber-Stamp"
+  },
+  "participants": [
+    "kq:GovernanceContext",
+    "kq:FinancialEvent"
+  ],
+  "pattern_id": "PAT-PR-02",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "haushalt_csv"
+    ],
+    "required_layers": {
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,54 @@
+{
+  "civic_questions_template": [
+    "Welche Prüfergebnisse (z. B. Plausibilitätsprüfung oder DIN-276-Schätzung) lagen zum Zeitpunkt der ersten Bindung vor?",
+    "Welche Maßnahmen wurden getroffen, um die ausgewiesene Risikobandbreite vor Vergabe einzugrenzen?"
+  ],
+  "detection": {
+    "gear1_hard_rules": [
+      "risk_corridor_high_pct >= 50 or risk_corridor_span_pct >= 60",
+      "plausibility_check_after_baseline_approval == true"
+    ],
+    "gear2_soft_signals": [
+      "vorbehalt_or_kostenschaetzung_in_title",
+      "early_pre_commitment_fee_before_final_scope"
+    ]
+  },
+  "evidence_contract": {
+    "min_receipts": 1,
+    "required_fields": [
+      "content_sha256",
+      "source_url"
+    ]
+  },
+  "false_positive_guards": [
+    "Frühzeitige Machbarkeits- und Planungsfreigaben mit ausdrücklichem Rückholvorbehalt von endgültigen Bauaufträgen trennen.",
+    "Gesetzlich oder förderrechtlich erforderliche Fristen für Förderanträge prüfen.",
+    "Volatilität der Gewerkemärkte im Erstellungszeitraum berücksichtigen."
+  ],
+  "family": "lifecycle",
+  "intent": "Flag commitments approved or advanced while cost uncertainty corridors remain wide or plausibility checks lag baseline approvals.",
+  "name": {
+    "de": "Beschluss vor Prüfung",
+    "en": "Premature Lock-In"
+  },
+  "participants": [
+    "kq:Commitment",
+    "kq:FinancialEvent",
+    "kq:GovernanceContext"
+  ],
+  "pattern_id": "PAT-LC-02",
+  "prerequisites": {
+    "if_unmet_status": "PATTERN_BLIND",
+    "optional_layers": [
+      "haushalt_csv"
+    ],
+    "required_layers": {
+      "ris_oparl": [
+        "L1_SILO_PDF",
+        "L2_AGGREGIERT",
+        "L3_OPEN_API"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

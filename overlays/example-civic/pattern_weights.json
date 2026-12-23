@@ -1,0 +1,20 @@
+{
+  "actor_id": "example-civic",
+  "ontology_version_pin": "0.1.0",
+  "priority_thresholds": {
+    "min_delta_eur": 50000,
+    "min_priority_score": 5.0
+  },
+  "weights": {
+    "PAT-LC-01": 1.0,
+    "PAT-LC-02": 0.9,
+    "PAT-LC-03": 0.85,
+    "PAT-PR-01": 0.85,
+    "PAT-PR-02": 0.9,
+    "PAT-PR-03": 0.6,
+    "PAT-ST-01": 0.8,
+    "PAT-ST-02": 0.9,
+    "PAT-ST-03": 0.75,
+    "PAT-ST-04": 0.7
+  }
+}
