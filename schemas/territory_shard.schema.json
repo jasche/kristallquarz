@@ -122,6 +122,12 @@
           ],
           "type": "object"
         },
+        "false_positive_guards": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "id": {
           "type": "string"
         },
@@ -130,6 +136,17 @@
             "$ref": "#/$defs/paper_trail_milestone"
           },
           "type": "array"
+        },
+        "produktgruppe_ref": {
+          "oneOf": [
+            {
+              "pattern": "^urn:kristallquarz:",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "psp_codes": {
           "items": {

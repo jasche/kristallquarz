@@ -3558,6 +3558,11 @@
           }
         ]
       },
+      "false_positive_guards": [
+        "Gesetzliche Brandschutz- und Bauauflagen bei der Umnutzung von Bestands-/Gewerbeflächen zur Kindertagesstätte prüfen.",
+        "Allgemeine Baupreisindex-Entwicklung (Statistisches Bundesamt) zwischen Ausgangsbeschluss 2022 und Nachtrag 2026 gegenrechnen.",
+        "Leistungsumfang und Gruppen-/Platzkapazität (82 Plätze, Ausstattungsstandard) auf sachliche Änderungen gegenüber 2022 abgleichen."
+      ],
       "id": "kita-helenenstrasse",
       "milestones": [
         {
@@ -3660,9 +3665,7 @@
             "high": 76,
             "low": -16
           },
-          "sk_codes": [
-            "842380"
-          ],
+          "sk_codes": [],
           "source_url": "https://piwi.wiesbaden.de/dokument/v/3747044",
           "summary": "Abschließender Beschluss der Stadtverordnetenversammlung zum Mehrbedarf Brandschutz.",
           "tagesordnung": "TO II",
@@ -3670,6 +3673,7 @@
           "vorlage_ref": "25-V-51-0036"
         }
       ],
+      "produktgruppe_ref": "urn:kristallquarz:de:06414000:budget:amt:51:pg:06.04",
       "psp_codes": [
         "5.51.0095"
       ],
@@ -3680,8 +3684,8 @@
       "sk_codes": [
         "842380"
       ],
-      "subtitle": "Helenenstraße 14–18 · Träger: Terminal for Kids gGmbH",
-      "title": "Kita Helenenstraße (\"Flotte Ente\")"
+      "subtitle": "Ausbau Kinderbetreuung 48/90 · Träger: Terminal for Kids gGmbH · Amt 51",
+      "title": "Kita Helenenstraße 14–18 / 14–16 („Flotte Ente“)"
     }
   ],
   "source_endpoints": [

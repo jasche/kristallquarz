@@ -116,6 +116,14 @@ def validate_sample_manifest(root: Path) -> int:
                     if not str(trail.get("amt_ref") or "").startswith("urn:kristallquarz:"):
                         print(f"[FAIL] Shard {rel} paper_trail has invalid amt_ref", file=sys.stderr)
                         return 1
+                    pg_ref = trail.get("produktgruppe_ref")
+                    if pg_ref is not None and not str(pg_ref).startswith("urn:kristallquarz:"):
+                        print(f"[FAIL] Shard {rel} paper_trail has invalid produktgruppe_ref", file=sys.stderr)
+                        return 1
+                    guards = trail.get("false_positive_guards")
+                    if guards is not None and (not isinstance(guards, list) or not all(isinstance(g, str) for g in guards)):
+                        print(f"[FAIL] Shard {rel} paper_trail has invalid false_positive_guards", file=sys.stderr)
+                        return 1
                     for ms in trail.get("milestones") or []:
                         if not isinstance(ms, dict) or "raw_payload" in ms:
                             print(f"[FAIL] Shard {rel} paper_trail milestone invalid or leaked raw_payload", file=sys.stderr)
